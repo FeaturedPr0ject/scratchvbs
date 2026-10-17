@@ -81,7 +81,7 @@
             if (token.charAt(0) === "@") {
                 const username = token.slice(1);
                 const link = makeNode("a", "", token);
-                link.href = "./users.html?user=" + encodeURIComponent(username);
+                link.href = "./users.html?username=" + encodeURIComponent(username);
                 link.target = "_blank";
                 link.rel = "noopener noreferrer";
                 target.appendChild(link);
