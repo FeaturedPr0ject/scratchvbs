@@ -36,6 +36,7 @@ Explore Scratch is an unofficial, responsive web application for exploring publi
 - **Featured page** — the same featured collections are also accessible at `featured.html`; user lookup stays separate at `users.html`.
 - **Message count lookup** — request the count endpoint and show a count when the API returns a readable value.
 - **Responsive interface** — layouts adapt to desktop and mobile screens, with 4:3 project thumbnails.
+- **Account Profile & Settings** — a Scratch 3-style, purple/neutral account layout with saved accent-color and color-intensity preferences across pages; no green theme preset.
 - **Same-origin API proxy** — Vercel Functions forward requests to Scratch's API to work around browser CORS restrictions.
 - **No frontend framework or build step** — the interface is built with HTML, CSS, and plain JavaScript.
 
@@ -43,7 +44,7 @@ Explore Scratch is an unofficial, responsive web application for exploring publi
 
 Try the live site:
 
-**[Featured homepage](https://scratch-model-realtime.vercel.app/)** · [User lookup](https://scratch-model-realtime.vercel.app/users.html) · [Search projects](https://scratch-model-realtime.vercel.app/search.html)
+**[Featured homepage](https://scratch-model-realtime.vercel.app/)** · [User lookup](https://scratch-model-realtime.vercel.app/users.html) · [Search projects](https://scratch-model-realtime.vercel.app/search.html) · [Account Settings](https://scratch-model-realtime.vercel.app/account.html?tab=settings)
 
 To search for a user, open **Users** and enter a Scratch username such as `ConeUi`. You can also open a user's shared projects directly through the site's **View all** link.
 
@@ -121,6 +122,7 @@ The app uses a same-origin proxy for browser requests to avoid direct frontend C
 │           └── messages/
 │               └── count.js
 ├── js/
+│   ├── account.js
 │   ├── api-data.js
 │   ├── auth.js
 │   ├── common.bundle.js
@@ -132,11 +134,13 @@ The app uses a same-origin proxy for browser requests to avoid direct frontend C
 │   ├── projects-page.js
 │   ├── profile-comments.js
 │   ├── splash.bundle.js
-│   └── splash.intl.js
+│   ├── splash.intl.js
+│   └── theme.js
 ├── styles/
 │   ├── common.css
 │   ├── normalize.min.css
 │   └── scratch-nav.css
+├── account.html
 ├── cookies.html
 ├── featured.html
 ├── index.html
