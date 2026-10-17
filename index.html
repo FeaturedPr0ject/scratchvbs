@@ -1,18 +1,86 @@
 <!doctype html>
-<html>
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Scratch - Imagine, Program, Share</title>
-<link rel="stylesheet" href="https://scratch.mit.edu/common.css">
-<link rel="stylesheet" href="https://scratch.mit.edu/splash.css">
-<script src="https://scratch.mit.edu/js/polyfill.min.js"></script>
+<meta name="theme-color" content="#4c97ff">
+<meta name="description" content="Explore public Scratch profiles and projects.">
+<title>Scratch Explorer</title>
+<style>
+:root{color-scheme:light;--blue:#4c97ff;--blue-dark:#3373cc;--ink:#263238;--muted:#687782;--surface:#fff;--page:#f4f7fb;--line:#e4eaf2;--green:#328554}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--ink);font:16px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+header{background:linear-gradient(125deg,#4c97ff,#6b5ce7);color:white;padding:34px 18px 38px}
+.wrap{width:min(100% - 28px,1000px);margin:0 auto}
+.brand{display:flex;align-items:center;gap:12px}
+.brand-mark{width:44px;height:44px;border-radius:14px;background:white;color:var(--blue);display:grid;place-items:center;font-size:25px;font-weight:900;box-shadow:0 8px 24px #1e4b9b30}
+h1{font-size:clamp(26px,5vw,38px);line-height:1.15;margin:0;letter-spacing:-.04em}
+header p{margin:12px 0 0;color:#f1f5ff}
+.search-panel{background:var(--surface);padding:18px;border:1px solid var(--line);border-radius:18px;box-shadow:0 10px 30px #243d5a0c;margin-top:-20px;position:relative}
+label{display:block;font-weight:700;font-size:14px;margin-bottom:8px}
+.search-row{display:flex;gap:10px}
+input{min-width:0;flex:1;border:1px solid #cdd8e5;border-radius:11px;padding:13px 14px;font:inherit;outline:none}
+input:focus{border-color:var(--blue);box-shadow:0 0 0 3px #4c97ff25}
+button,.button{border:0;border-radius:11px;background:var(--blue);color:white;padding:12px 16px;font:700 14px/1.25 inherit;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;min-height:44px}
+button:hover,.button:hover{background:var(--blue-dark)}
+button:disabled{opacity:.6;cursor:wait}
+.button.secondary{background:#eaf2ff;color:#2458a6}
+main{padding:24px 0 48px}
+.status{min-height:24px;margin:0 0 14px;color:var(--muted)}
+.status.error{color:#b42318}.status.loading{color:var(--blue-dark)}
+.profile-card{display:flex;align-items:flex-start;gap:18px;background:var(--surface);padding:20px;border:1px solid var(--line);border-radius:18px;margin-bottom:28px}
+.avatar{width:90px;height:90px;object-fit:cover;border-radius:20px;background:#edf2f7;flex-shrink:0}
+.profile-details{flex:1;min-width:0}
+.username{font-size:24px;margin:0 0 5px;overflow-wrap:anywhere}
+.muted{color:var(--muted);font-size:14px;margin:5px 0}
+h3{font-size:15px;margin:12px 0 2px}
+.profile-text{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+.profile-card .button{flex-shrink:0}
+.section-heading{display:flex;align-items:center;justify-content:space-between;margin:0 0 14px}
+.section-heading h2{font-size:21px;margin:0;letter-spacing:-.02em}
+.project-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.project-card{background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden;min-width:0;transition:transform .15s ease,box-shadow .15s ease}
+.project-card:hover{transform:translateY(-2px);box-shadow:0 10px 26px #243d5a12}
+.project-image-link{display:block;background:#e8eef6;aspect-ratio:4/3;overflow:hidden}
+.project-image{width:100%;height:100%;display:block;object-fit:cover}
+.image-error{visibility:hidden}
+.project-content{padding:13px}
+.project-title{font-size:16px;line-height:1.35;margin:0 0 7px;overflow-wrap:anywhere}
+.project-stats{min-height:21px;font-size:12px}
+.project-button{margin-top:9px;width:100%;min-height:39px}
+.empty-projects{background:white;border:1px dashed #ccd7e4;border-radius:14px;padding:18px}
+footer{padding:20px 0 28px;color:var(--muted);font-size:12px;text-align:center}
+footer a{color:var(--blue-dark)}
+@media(max-width:700px){.project-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.profile-card{flex-wrap:wrap}.profile-card .button{width:100%}.search-row{flex-direction:column}.search-row button{width:100%}}
+@media(max-width:430px){.project-grid{grid-template-columns:1fr}.project-card{display:grid;grid-template-columns:40% 1fr}.project-image-link{height:100%;aspect-ratio:auto;min-height:140px}.project-content{padding:12px}.project-stats{font-size:11px}.avatar{width:72px;height:72px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;scroll-behavior:auto!important}}
+</style>
 </head>
 <body>
-<div id="app"></div>
+<header>
+<div class="wrap">
+<div class="brand"><div class="brand-mark" aria-hidden="true">S</div><div><h1 id="page-title">Scratch Explorer</h1><p id="page-subtitle">Explore public Scratch profiles and projects.</p></div></div>
+</div>
+</header>
+<div class="wrap">
+<section class="search-panel" aria-label="Search Scratch users">
+<form id="search-form">
+<label id="search-label" for="username">Scratch username</label>
+<div class="search-row"><input id="username" name="username" autocomplete="off" maxlength="50" placeholder="Enter a Scratch username" required><button id="search-button" type="submit">Find user</button></div>
+</form>
+</section>
+</div>
+<main class="wrap">
+<p id="status" class="status" role="status" aria-live="polite">Search for a Scratch username to get started.</p>
+<div id="profile"></div>
+<section>
+<div class="section-heading"><h2 id="project-heading">Shared projects</h2></div>
+<div id="projects" class="project-grid"></div>
+</section>
+</main>
+<footer><div class="wrap">Uses the public <a href="https://api.scratch.mit.edu/" target="_blank" rel="noopener noreferrer">Scratch API</a>. Not affiliated with or endorsed by Scratch.</div></footer>
 <script src="./js/common.bundle.js"></script>
 <script src="./js/splash.intl.js"></script>
 <script src="./js/splash.bundle.js"></script>
-<script src="./js/page.js"></script>
 </body>
 </html>
