@@ -54,7 +54,7 @@
         return i18n.t("error");
     }
 
-    function addProfile(user, items, activities) {
+    function addProfile(user, items, activities, messageCount) {
         profile.replaceChildren();
         const shell = element("section", "profile-shell");
         const top = element("div", "profile-top");
@@ -66,6 +66,11 @@
         topDetails.appendChild(element("h2", "username", user.username));
         topDetails.appendChild(element("div", "profile-meta", "Scratcher | Joined " + relativeDate(user.history?.joined)));
         if (user.profile?.country) topDetails.appendChild(element("div", "profile-meta", user.profile.country));
+        if (Number.isFinite(messageCount) && messageCount >= 0) {
+            topDetails.appendChild(element("div", "profile-meta", (i18n.locale === "vi" ? "Thông báo: " : "Messages: ") + messageCount.toLocaleString()));
+        } else {
+            topDetails.appendChild(element("div", "profile-meta", i18n.locale === "vi" ? "Thông báo: không thể tải" : "Messages: unavailable"));
+        }
         top.append(avatar, topDetails);
 
         const columns = element("div", "profile-columns");
@@ -184,9 +189,15 @@
             const user = result.user;
             let items = [];
             let activities = [];
+            let messageCount = null;
             try { items = await api.getProjects(user.username, 25); } catch (error) {}
             try { activities = await api.getActivity(user.username); } catch (error) {}
-            addProfile(user, items, activities);
+            try {
+                const messageData = await api.getMessageCount(user.username);
+                const count = typeof messageData === "number" ? messageData : Number(messageData?.count);
+                if (Number.isFinite(count) && count >= 0) messageCount = count;
+            } catch (error) {}
+            addProfile(user, items, activities, messageCount);
             const details = element("details", "json-details");
             const summary = element("summary", "", "View raw API JSON");
             const json = element("pre");
