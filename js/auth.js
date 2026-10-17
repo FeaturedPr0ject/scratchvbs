@@ -12,6 +12,12 @@
     const status = document.getElementById("sign-in-status");
     const continueButton = document.getElementById("sign-in-continue");
     const signOutButton = document.getElementById("sign-in-out");
+    const globalSearchInput = document.querySelector(".scratch-topbar-search input[name='q']");
+
+    if (globalSearchInput) {
+        const currentQuery = new URLSearchParams(window.location.search).get("q");
+        if (currentQuery && !globalSearchInput.value) globalSearchInput.value = currentQuery;
+    }
 
     if (!wrap || !toggle || !panel) return;
 
