@@ -73,7 +73,9 @@
                     image.removeAttribute("src");
                 };
 
-                card.appendChild(image);
+                const imageFrame = node("span", "project-image-frame");
+                imageFrame.appendChild(image);
+                card.appendChild(imageFrame);
                 card.appendChild(node("span", "project-title", project.title || "Untitled project"));
                 card.appendChild(node("span", "project-author", "by " + (project.author?.username || user.username)));
                 grid.appendChild(card);
