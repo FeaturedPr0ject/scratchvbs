@@ -28,7 +28,7 @@
     }
 
     function getUser(username) {
-        return request("/users/" + encode(username));
+        return request("/users/" + encode(username) + "/");
     }
 
     function getProjects(username, limit) {
