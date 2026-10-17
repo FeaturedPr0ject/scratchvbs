@@ -52,6 +52,29 @@
         return Math.floor(days / 365) + " year ago";
     }
 
+    function activityIcon(type) {
+        const paths = {
+            "project-love": "M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z",
+            "project-favorite": "m12 2.5 2.9 6 6.6 1-4.8 4.7 1.1 6.6-5.8-3.1-5.8 3.1 1.1-6.6-4.8-4.7 6.6-1Z",
+            "user-follow": "M16 21v-1.7c0-2.2-2-4-4.5-4h-4c-2.5 0-4.5 1.8-4.5 4V21m6.5-9a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm7-4v6m-3-3h6",
+            "studio-follow": "M3 5.5h18v13H3zM7 3v5m10-5v5M7 16h3m3 0h4",
+            "project-share": "M4 12V5h16v14H4v-7m0 0h11m-4-4 4 4-4 4",
+            "project-remix": "M7 7h11l-3-3m3 3-3 3M17 17H6l3 3m-3-3 3-3",
+            "studio-add": "M4 4h16v16H4zM12 8v8m-4-4h8",
+            "studio-curator": "M12 3 14.5 8.2 20 9l-4 3.8.9 5.5-4.9-2.6-4.9 2.6.9-5.5L4 9l5.5-.8Z"
+        };
+        const ns = "http://www.w3.org/2000/svg";
+        const svg = document.createElementNS(ns, "svg");
+        svg.setAttribute("viewBox", "0 0 24 24");
+        svg.setAttribute("aria-hidden", "true");
+        const pathNode = document.createElementNS(ns, "path");
+        pathNode.setAttribute("d", paths[type] || "M4 4h16v16H4z");
+        svg.appendChild(pathNode);
+        const wrapper = element("span", "activity-icon");
+        wrapper.appendChild(svg);
+        return wrapper;
+    }
+
     function errorMessage(error) {
         if (error.message === "NOT_FOUND" || error.message === "HTTP_404") return i18n.t("notFound");
         if (error.message === "RATE_LIMIT" || error.message === "HTTP_429") return i18n.t("rateLimit");
@@ -109,16 +132,25 @@
         if (Array.isArray(activities) && activities.length) {
             activities.slice(0, 4).forEach(function (item) {
                 const li = element("li", "activity-item");
-                li.appendChild(element("span", "activity-icon", item.type === "loveproject" ? "♥" : item.type === "favoriteproject" ? "★" : item.type === "followuser" ? "♟" : "▣"));
+                li.appendChild(activityIcon(item.type));
                 const content = element("div");
                 const title = item.title || item.message || (item.type ? item.type.replace(/([a-z])([A-Z])/g, "$1 $2") : "Scratch activity");
-                content.appendChild(element("div", "", title));
-                if (item.datetime) content.appendChild(element("div", "activity-time", relativeDate(item.datetime)));
+                if (item.url) {
+                    const link = element("a", "activity-link", title);
+                    link.href = item.url;
+                    link.target = "_blank";
+                    link.rel = "noopener noreferrer";
+                    content.appendChild(link);
+                } else {
+                    content.appendChild(element("div", "activity-description", title));
+                }
+                const timestamp = item.time || (item.datetime ? relativeDate(item.datetime) : "");
+                if (timestamp) content.appendChild(element("div", "activity-time", timestamp));
                 li.appendChild(content);
                 activityList.appendChild(li);
             });
         } else {
-            activityList.appendChild(element("li", "activity-item", "Recent public activity is unavailable from the API."));
+            activityList.appendChild(element("li", "activity-item activity-unavailable", "No public activity is available right now."));
         }
         activityColumn.appendChild(activityList);
         columns.append(aboutColumn, wipColumn, activityColumn);
