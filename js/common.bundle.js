@@ -49,7 +49,7 @@
     }
 
     function getProject(projectId) {
-        return request("/projects/" + encode(projectId));
+        return requestUrl("/api/projects/" + encode(projectId));
     }
 
     function avatarUrl(username, size) {
