@@ -53,7 +53,7 @@
             card.target = "_blank";
             card.rel = "noopener noreferrer";
 
-            const image = create("img", "featured-thumbnail");
+            const image = create("img", kind === "studio" ? "featured-thumbnail featured-studio-thumbnail" : "featured-thumbnail");
             image.src = absoluteUrl(item.thumbnail_url);
             image.alt = item.title || title;
             image.loading = "lazy";
