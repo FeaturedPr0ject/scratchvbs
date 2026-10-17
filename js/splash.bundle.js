@@ -8,7 +8,6 @@
     const status = document.getElementById("status");
     const profile = document.getElementById("profile");
     const projects = document.getElementById("projects");
-    const rawJson = document.getElementById("raw-json");
     const projectHeading = document.getElementById("project-heading");
     const viewAll = document.getElementById("view-all-projects");
     let carouselOffset = 0;
@@ -138,7 +137,7 @@
         projects.style.transform = "translateX(0)";
         carouselOffset = 0;
         projectCount = Array.isArray(items) ? items.length : 0;
-        viewAll.href = "https://api.scratch.mit.edu/users/" + encodeURIComponent(username) + "/projects/";
+        viewAll.href = "./projects.html?user=" + encodeURIComponent(username);
         if (!projectCount) {
             projects.appendChild(element("p", "muted empty-projects", i18n.t("noProjects")));
             return;
@@ -182,7 +181,6 @@
         status.className = "status loading";
         profile.replaceChildren();
         projects.replaceChildren();
-        rawJson.replaceChildren();
         form.querySelector("button").disabled = true;
         try {
             const result = await window.ScratchData.fetchUser(clean);
@@ -198,12 +196,6 @@
                 if (Number.isFinite(count) && count >= 0) messageCount = count;
             } catch (error) {}
             addProfile(user, items, activities, messageCount);
-            const details = element("details", "json-details");
-            const summary = element("summary", "", "View raw API JSON");
-            const json = element("pre");
-            json.textContent = JSON.stringify(result.raw, null, 2);
-            details.append(summary, json);
-            rawJson.appendChild(details);
             status.textContent = "";
             status.className = "status";
             history.replaceState(null, "", "?user=" + encodeURIComponent(user.username));
