@@ -10,8 +10,6 @@
     const grid = document.getElementById("results-grid");
     const empty = document.getElementById("empty-results");
     const loadMoreButton = document.getElementById("load-more");
-    const jsonOutput = document.getElementById("json-output");
-    const copyJsonButton = document.getElementById("copy-json");
 
     const PAGE_SIZE = 20;
     let currentQuery = "";
@@ -20,7 +18,6 @@
     let loading = false;
     let resultCount = 0;
     let hasMore = false;
-    let lastPayload = null;
 
     const params = new URLSearchParams(window.location.search);
     const initialQuery = (params.get("q") || "").trim();
@@ -175,8 +172,6 @@
                 throw new Error("Scratch returned an invalid JSON response.");
             }
 
-            lastPayload = payload;
-            jsonOutput.textContent = JSON.stringify(payload, null, 2);
             const projects = getProjectList(payload);
 
             if (!response.ok) {
@@ -226,22 +221,6 @@
 
     loadMoreButton.addEventListener("click", function () {
         search(currentQuery, true);
-    });
-
-    copyJsonButton.addEventListener("click", async function () {
-        if (lastPayload === null) {
-            setStatus("Search for projects before copying JSON.");
-            return;
-        }
-        try {
-            await navigator.clipboard.writeText(JSON.stringify(lastPayload, null, 2));
-            copyJsonButton.textContent = "Copied";
-            setTimeout(function () {
-                copyJsonButton.textContent = "Copy JSON";
-            }, 1400);
-        } catch (error) {
-            setStatus("Clipboard access is unavailable. Select and copy the JSON text manually.", true);
-        }
     });
 
     if (initialQuery) search(initialQuery, false);
