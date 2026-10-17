@@ -13,13 +13,16 @@ export default async function handler(req, res) {
         return res.status(400).json({ error: "INVALID_USERNAME" });
     }
 
-    if (type !== "user" && type !== "projects") {
+    if (type !== "user" && type !== "projects" && type !== "activity") {
         return res.status(400).json({ error: "INVALID_TYPE" });
     }
 
+    const limit = Math.max(1, Math.min(Number(req.query.limit) || 25, 40));
     const path = type === "user"
         ? "/users/" + encodeURIComponent(username) + "/"
-        : "/users/" + encodeURIComponent(username) + "/projects?limit=12&offset=0";
+        : type === "activity"
+            ? "/users/" + encodeURIComponent(username) + "/activity"
+            : "/users/" + encodeURIComponent(username) + "/projects?limit=" + limit + "&offset=0";
 
     try {
         const upstream = await fetch("https://api.scratch.mit.edu" + path, {
