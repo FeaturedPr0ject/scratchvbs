@@ -202,11 +202,9 @@
 
     function extractComments(html) {
         const doc = new DOMParser().parseFromString(html, "text/html");
-        let nodes = directCommentNodes(doc.body);
-        if (!nodes.length) {
-            const likelyRoot = doc.querySelector("#comments, .comments-list, .comment-list, .comments");
-            if (likelyRoot) nodes = directCommentNodes(likelyRoot);
-        }
+        const likelyRoot = doc.querySelector("#comments, .comments-list, .comment-list, #comments-list");
+        let nodes = likelyRoot ? directCommentNodes(likelyRoot) : directCommentNodes(doc.body);
+        if (!nodes.length && likelyRoot !== doc.body) nodes = directCommentNodes(doc.body);
         return nodes.map(parseCommentNode).filter(comment => comment.username && comment.content);
     }
 
@@ -269,6 +267,7 @@
             return;
         }
         requestNumber += 1;
+        loading = false;
         currentUsername = clean;
         currentPage = 1;
         shownCount = 0;
