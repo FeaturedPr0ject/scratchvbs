@@ -83,7 +83,7 @@
             panelTitle.textContent = currentUser ? "Account" : "Sign in";
             panelTitle.hidden = Boolean(currentUser);
         }
-        if (accountProfileLink) accountProfileLink.href = "./account.html?tab=profile";
+        if (accountProfileLink) accountProfileLink.href = currentUser ? "./users.html?username=" + encodeURIComponent(currentUser) : "./users.html";
         toggle.setAttribute("aria-label", currentUser ? "Account: " + currentUser : "Sign in");
         if (accountAvatar) {
             if (currentUser) {
