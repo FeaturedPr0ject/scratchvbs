@@ -126,7 +126,8 @@ The app uses a same-origin proxy for browser requests to avoid direct frontend C
 │   └── splash.intl.js
 ├── styles/
 │   ├── common.css
-│   └── normalize.min.css
+│   ├── normalize.min.css
+│   └── scratch-nav.css
 ├── cookies.html
 ├── featured.html
 ├── index.html
