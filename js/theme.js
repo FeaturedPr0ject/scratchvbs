@@ -95,15 +95,15 @@
             .scratch-global-header .sign-in-panel{border-color:var(--user-accent-dark)!important}
             .scratch-global-header .sign-in-action{color:var(--user-accent-dark)!important}
             .scratch-nav-link[aria-current="page"]{border-color:#ffffff70!important}
-            .search-row button,.load-more,.action-editor,.utility-button,.comments-refresh,.comments-more,.profile-comments-refresh,.profile-comments-more,.cookie-notice .cookie-button.accept,.account-save-button,.account-reset-button,.account-section-tab[aria-selected="true"]{background:var(--user-accent)!important;border-color:var(--user-accent)!important}
+            .search-row button,.load-more,.action-editor,.utility-button,.comments-refresh,.comments-more,.profile-comments-refresh,.profile-comments-more,.cookie-notice .cookie-button.accept,.account-save-button{background:var(--user-accent)!important;border-color:var(--user-accent)!important;color:#fff!important}
             .search-row button:hover,.load-more:hover,.action-editor:hover,.utility-button:hover,.comments-refresh:hover,.comments-more:hover,.profile-comments-refresh:hover,.profile-comments-more:hover,.account-save-button:hover{background:var(--user-accent-dark)!important;border-color:var(--user-accent-dark)!important}
             .featured-card,.featured-title,.featured-creator,.project-carousel-head a,.project-title,.project-byline a,.comment-author,.comment-body a,.profile-comment-author,.profile-comment-content a,.back-bottom,.project-author,.results-head a{color:var(--user-accent-dark)!important}
             .featured-arrow:hover,.featured-arrow:focus{border-color:var(--user-accent)!important;color:var(--user-accent-dark)!important;background:var(--user-accent-pale)!important}
             .search-row input:focus{border-color:var(--user-accent)!important;box-shadow:0 0 0 3px color-mix(in srgb,var(--user-accent) 18%,transparent)!important}
             .account-workspace{background:var(--user-accent)!important}
-            .account-section-tab[aria-selected="true"]{color:var(--user-accent-dark)!important;background:#fff!important;border-color:#fff!important}
+            .account-reset-button{background:transparent!important;border-color:#ffffffb3!important;color:#fff!important}
+            .account-reset-button:hover{background:var(--user-accent-dark)!important;border-color:var(--user-accent-dark)!important}
             .account-swatch[aria-pressed="true"]{outline:3px solid var(--user-accent-dark)!important;outline-offset:3px}
-            .account-color-track{background:linear-gradient(90deg,#b8b8b8,var(--user-accent))!important}
         `;
 
         if (persist) {
