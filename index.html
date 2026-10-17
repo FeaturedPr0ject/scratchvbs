@@ -20,7 +20,21 @@ html{scroll-behavior:smooth}
 ::-webkit-scrollbar-corner{background:#eee8f8}
 header{background:#855cd6;color:white;padding:10px 18px 12px;border-bottom:4px solid #6941a5}
 .wrap{width:min(100% - 28px,1000px);margin:0 auto}
-.brand{display:flex;align-items:center;justify-content:space-between;gap:12px}.brand>div{min-width:0;flex:1}.sign-in-link{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:8px 18px;border:1px solid #ffffff70;border-radius:9px;color:#fff;font-weight:700;font-size:15px;text-decoration:none;white-space:nowrap;transition:background .15s ease,border-color .15s ease}.sign-in-link:hover{background:#ffffff20;border-color:#fff}.sign-in-link:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.brand{display:flex;align-items:center;justify-content:space-between;gap:12px}.brand>div{min-width:0;flex:1}
+.sign-in-wrap{position:relative;flex:0 0 auto;z-index:20}
+.sign-in-link{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:8px 18px;border:1px solid #ffffff70;border-radius:9px;color:#fff;background:transparent;font:inherit;font-weight:700;font-size:15px;line-height:1.25;cursor:pointer;white-space:nowrap;transition:background .15s ease,border-color .15s ease}
+.sign-in-link:hover{background:#ffffff20;border-color:#fff}
+.sign-in-link:focus-visible,.sign-in-action:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.sign-in-panel{position:absolute;top:calc(100% + 15px);right:0;width:min(292px,calc(100vw - 34px));padding:19px 18px 16px;background:#855cd6;border:1px solid #6941a5;border-radius:6px;color:#fff;box-shadow:0 8px 24px #24133a40;z-index:40}
+.sign-in-panel[hidden],.sign-in-panel [hidden]{display:none!important}
+.sign-in-panel:before{content:"";position:absolute;top:-9px;right:24px;width:16px;height:16px;background:#855cd6;border-top:1px solid #6941a5;border-left:1px solid #6941a5;transform:rotate(45deg)}
+.sign-in-panel h2{position:relative;margin:0 0 12px;color:#fff;font-size:18px;line-height:1.3}
+.sign-in-panel p{position:relative;font-size:13px;line-height:1.45;margin:0 0 10px;color:#fff}
+.sign-in-panel .sign-in-note{color:#eee5ff;font-size:12px}
+.sign-in-action{position:relative;width:100%;min-height:42px;margin-top:8px;padding:10px 12px;background:#fff;color:#855cd6;border:0;border-radius:8px;font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+.sign-in-action:hover{background:#f0e9ff;color:#6941a5}
+.sign-in-status{font-size:12px!important;margin:10px 0 0!important;color:#fff;overflow-wrap:anywhere}
+@media(max-width:700px){.brand{gap:10px}.sign-in-link{min-height:38px;padding:7px 12px;font-size:14px}.sign-in-panel{right:0;width:min(292px,calc(100vw - 28px))}}
 .brand-mark{width:94px;height:68px;object-fit:contain;display:block;flex:0 0 auto;filter:drop-shadow(0 2px 3px #38206b55)}
 h1{font-size:clamp(22px,3.2vw,31px);line-height:1.15;margin:0;letter-spacing:-.035em;font-weight:800}
 header p{margin:5px 0 0;color:#f1f5ff;font-size:14px}
@@ -129,7 +143,22 @@ footer a{color:var(--blue-dark)}
 <body>
 <header>
 <div class="wrap">
-<div class="brand"><img class="brand-mark" src="https://scratch.mit.edu/images/logo_sm.png" alt="Scratch" onerror="this.onerror=null;this.src='https://scratch.mit.edu/images/logo.png'"><div><h1 id="page-title">Scratch Explorer</h1><p id="page-subtitle">Explore public Scratch profiles and projects.</p></div><a class="sign-in-link" href="https://scratch.mit.edu/login/" target="_blank" rel="noopener noreferrer" aria-label="Sign in to Scratch">Sign in</a></div>
+<div class="brand"><img class="brand-mark" src="https://scratch.mit.edu/images/logo_sm.png" alt="Scratch" onerror="this.onerror=null;this.src='https://scratch.mit.edu/images/logo.png'"><div><h1 id="page-title">Scratch Explorer</h1><p id="page-subtitle">Explore public Scratch profiles and projects.</p></div><div class="sign-in-wrap">
+<button class="sign-in-link" id="sign-in-toggle" type="button" aria-expanded="false" aria-controls="sign-in-panel">Sign in</button>
+<section class="sign-in-panel" id="sign-in-panel" aria-label="Sign in" hidden>
+<h2>Sign in</h2>
+<div id="sign-in-anonymous">
+<p>Verify your Scratch identity to sign in to Scratch Explorer.</p>
+<p class="sign-in-note">Verification is handled by Scratch Auth, a community service. Never enter your Scratch password on this website.</p>
+<button class="sign-in-action" id="sign-in-continue" type="button">Continue with Scratch Auth</button>
+</div>
+<div id="sign-in-authenticated" hidden>
+<p id="sign-in-welcome">Signed in</p>
+<button class="sign-in-action" id="sign-in-out" type="button">Sign out</button>
+</div>
+<p class="sign-in-status" id="sign-in-status" role="status" aria-live="polite"></p>
+</section>
+</div></div>
 </div>
 </header>
 <div class="wrap">
