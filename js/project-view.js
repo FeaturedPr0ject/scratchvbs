@@ -104,7 +104,7 @@
             setText("stat-favorites", formatCount(stats.favorites));
             setText("stat-remixes", formatCount(stats.remixes));
             setText("stat-views", formatCount(stats.views));
-            setText("project-shared", project.history && project.history.shared ? "© " + formatDate(project.history.shared) : "");
+            setText("project-shared", project.history && project.history.shared ? formatDate(project.history.shared) : "");
 
             status.textContent = "";
             status.hidden = true;
