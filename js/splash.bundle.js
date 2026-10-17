@@ -48,7 +48,7 @@
 
         const card = element("section", "profile-card");
         const avatar = element("img", "avatar");
-        avatar.src = api.avatarUrl(user.username, 90);
+        avatar.src = (user.profile && user.profile.images && user.profile.images["90x90"]) || api.avatarUrl(user.username, 90);
         avatar.alt = user.username + " avatar";
         avatar.loading = "lazy";
         avatar.onerror = function () {
