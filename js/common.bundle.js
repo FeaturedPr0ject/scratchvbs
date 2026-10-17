@@ -1,7 +1,7 @@
 (function (global) {
     "use strict";
 
-    const API_BASE = "https://api.scratch.mit.edu";
+    const API_BASE = "/api/scratch";
     const UPLOADS_BASE = "https://uploads.scratch.mit.edu";
 
     async function request(path) {
@@ -28,12 +28,12 @@
     }
 
     function getUser(username) {
-        return request("/users/" + encode(username) + "/");
+        return request("?type=user&username=" + encode(username));
     }
 
     function getProjects(username, limit) {
         const count = Math.max(1, Math.min(Number(limit) || 12, 40));
-        return request("/users/" + encode(username) + "/projects?limit=" + count + "&offset=0");
+        return request("?type=projects&username=" + encode(username) + "&limit=" + count);
     }
 
     function getProject(projectId) {
