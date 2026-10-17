@@ -56,6 +56,10 @@
             const image = create("img", kind === "studio" ? "featured-thumbnail featured-studio-thumbnail" : "featured-thumbnail");
             image.src = absoluteUrl(item.thumbnail_url);
             image.alt = item.title || title;
+            if (kind !== "studio") {
+                image.width = 480;
+                image.height = 360;
+            }
             image.loading = "lazy";
             image.onerror = function () {
                 image.onerror = null;
