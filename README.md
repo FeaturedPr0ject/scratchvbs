@@ -12,7 +12,7 @@
 [![JavaScript](https://img.shields.io/badge/JavaScript-ES6%2B-F7DF1E?style=for-the-badge&logo=javascript&logoColor=111111)](https://developer.mozilla.org/en-US/docs/Web/JavaScript)
 [![Vercel](https://img.shields.io/badge/Deploy-Vercel-000000?style=for-the-badge&logo=vercel&logoColor=white)](https://vercel.com/)
 
-[**Live Demo**](https://scratch-model-realtime.vercel.app/) · [Report a Bug](https://github.com/FeaturedPr0ject/scratch-model-realtime/issues) · [Request a Feature](https://github.com/FeaturedPr0ject/scratch-model-realtime/issues)
+[**Live Demo**](https://scratch-model-realtime.vercel.app/) · [**Search Projects**](https://scratch-model-realtime.vercel.app/search.html) · [Report a Bug](https://github.com/FeaturedPr0ject/scratch-model-realtime/issues) · [Request a Feature](https://github.com/FeaturedPr0ject/scratch-model-realtime/issues)
 
 </div>
 
