@@ -78,7 +78,11 @@
         } else {
             toggle.textContent = label;
         }
-        if (panelTitle) panelTitle.textContent = currentUser ? "Account" : "Sign in";
+        panel.classList.toggle("is-authenticated", Boolean(currentUser));
+        if (panelTitle) {
+            panelTitle.textContent = currentUser ? "Account" : "Sign in";
+            panelTitle.hidden = Boolean(currentUser);
+        }
         if (accountProfileLink) accountProfileLink.href = "./account.html?tab=profile";
         toggle.setAttribute("aria-label", currentUser ? "Account: " + currentUser : "Sign in");
         if (accountAvatar) {
@@ -93,7 +97,7 @@
         }
         anonymous.hidden = Boolean(currentUser);
         authenticated.hidden = !currentUser;
-        welcome.textContent = currentUser ? "Signed in as " + currentUser : "";
+        if (welcome) welcome.textContent = currentUser ? "Signed in as " + currentUser : "";
     }
 
     function setPanelOpen(open) {
