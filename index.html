@@ -3,32 +3,34 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#4c97ff">
+<meta name="theme-color" content="#4d97ff">
 <meta name="description" content="Explore public Scratch profiles and projects.">
 <title>Scratch Explorer</title>
+<link rel="stylesheet" href="./styles/normalize.min.css">
+<link rel="stylesheet" href="./styles/common.css">
 <style>
-:root{color-scheme:light;--blue:#4c97ff;--blue-dark:#3373cc;--ink:#263238;--muted:#687782;--surface:#fff;--page:#f4f7fb;--line:#e4eaf2;--green:#328554}
+:root{color-scheme:light;--blue:#4d97ff;--blue-dark:#3373cc;--scratch-orange:#ffab19;--ink:#575e75;--muted:#707b8c;--surface:#fff;--page:#f9f9f9;--line:#e5e5e5;--green:#328554}
 *{box-sizing:border-box}
 body{margin:0;background:var(--page);color:var(--ink);font:16px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-header{background:linear-gradient(125deg,#4c97ff,#6b5ce7);color:white;padding:34px 18px 38px}
+header{background:#4d97ff;color:white;padding:28px 18px 34px;border-bottom:4px solid #3373cc}
 .wrap{width:min(100% - 28px,1000px);margin:0 auto}
 .brand{display:flex;align-items:center;gap:12px}
-.brand-mark{width:44px;height:44px;border-radius:14px;background:white;color:var(--blue);display:grid;place-items:center;font-size:25px;font-weight:900;box-shadow:0 8px 24px #1e4b9b30}
+.brand-mark{width:58px;height:42px;object-fit:contain;display:block;filter:drop-shadow(0 2px 2px #24508030)}
 h1{font-size:clamp(26px,5vw,38px);line-height:1.15;margin:0;letter-spacing:-.04em}
 header p{margin:12px 0 0;color:#f1f5ff}
-.search-panel{background:var(--surface);padding:18px;border:1px solid var(--line);border-radius:18px;box-shadow:0 10px 30px #243d5a0c;margin-top:-20px;position:relative}
+.search-panel{background:var(--surface);padding:18px;border:1px solid var(--line);border-radius:12px;box-shadow:0 2px 0 #00000008;margin-top:-20px;position:relative}
 label{display:block;font-weight:700;font-size:14px;margin-bottom:8px}
 .search-row{display:flex;gap:10px}
 input{min-width:0;flex:1;border:1px solid #cdd8e5;border-radius:11px;padding:13px 14px;font:inherit;outline:none}
 input:focus{border-color:var(--blue);box-shadow:0 0 0 3px #4c97ff25}
-button,.button{border:0;border-radius:11px;background:var(--blue);color:white;padding:12px 16px;font:inherit;font-weight:700;font-size:14px;line-height:1.25;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;min-height:44px}
+button,.button{border:0;border-radius:8px;background:var(--blue);color:white;padding:12px 16px;font:inherit;font-weight:700;font-size:14px;line-height:1.25;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;min-height:44px}
 button:hover,.button:hover{background:var(--blue-dark)}
 button:disabled{opacity:.6;cursor:wait}
 .button.secondary{background:#eaf2ff;color:#2458a6}
 main{padding:24px 0 48px}
 .status{min-height:24px;margin:0 0 14px;color:var(--muted)}
 .status.error{color:#b42318}.status.loading{color:var(--blue-dark)}
-.profile-card{display:flex;align-items:flex-start;gap:18px;background:var(--surface);padding:20px;border:1px solid var(--line);border-radius:18px;margin-bottom:28px}
+.profile-card{display:flex;align-items:flex-start;gap:18px;background:var(--surface);padding:20px;border:1px solid var(--line);border-radius:12px;margin-bottom:28px}
 .avatar{width:90px;height:90px;object-fit:cover;border-radius:20px;background:#edf2f7;flex-shrink:0}
 .profile-details{flex:1;min-width:0}
 .username{font-size:24px;margin:0 0 5px;overflow-wrap:anywhere}
@@ -39,7 +41,7 @@ h3{font-size:15px;margin:12px 0 2px}
 .section-heading{display:flex;align-items:center;justify-content:space-between;margin:0 0 14px}
 .section-heading h2{font-size:21px;margin:0;letter-spacing:-.02em}
 .project-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-.project-card{background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden;min-width:0;transition:transform .15s ease,box-shadow .15s ease}
+.project-card{background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden;min-width:0;transition:transform .15s ease,box-shadow .15s ease}
 .project-card:hover{transform:translateY(-2px);box-shadow:0 10px 26px #243d5a12}
 .project-image-link{display:block;background:#e8eef6;aspect-ratio:4/3;overflow:hidden}
 .project-image{width:100%;height:100%;display:block;object-fit:cover}
@@ -48,7 +50,11 @@ h3{font-size:15px;margin:12px 0 2px}
 .project-title{font-size:16px;line-height:1.35;margin:0 0 7px;overflow-wrap:anywhere}
 .project-stats{min-height:21px;font-size:12px}
 .project-button{margin-top:9px;width:100%;min-height:39px}
-.empty-projects{background:white;border:1px dashed #ccd7e4;border-radius:14px;padding:18px}
+.empty-projects{background:white;border:1px dashed #ccd7e4;border-radius:12px;padding:18px}
+.json-details{margin:0 0 26px;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.json-details summary{cursor:pointer;padding:12px 16px;font-weight:700;color:var(--blue-dark)}
+.json-details pre{margin:0;padding:16px;max-height:420px;overflow:auto;background:#f5f5f5;color:#333;font:12px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+.brand-mark-fallback{font-size:20px;font-weight:900}
 footer{padding:20px 0 28px;color:var(--muted);font-size:12px;text-align:center}
 footer a{color:var(--blue-dark)}
 @media(max-width:700px){.project-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.profile-card{flex-wrap:wrap}.profile-card .button{width:100%}.search-row{flex-direction:column}.search-row button{width:100%}}
@@ -59,7 +65,7 @@ footer a{color:var(--blue-dark)}
 <body>
 <header>
 <div class="wrap">
-<div class="brand"><div class="brand-mark" aria-hidden="true">S</div><div><h1 id="page-title">Scratch Explorer</h1><p id="page-subtitle">Explore public Scratch profiles and projects.</p></div></div>
+<div class="brand"><img class="brand-mark" src="https://scratch.mit.edu/images/logo_sm.png" alt="Scratch" onerror="this.onerror=null;this.src='https://scratch.mit.edu/images/logo.png'"><div><h1 id="page-title">Scratch Explorer</h1><p id="page-subtitle">Explore public Scratch profiles and projects.</p></div></div>
 </div>
 </header>
 <div class="wrap">
@@ -73,6 +79,7 @@ footer a{color:var(--blue-dark)}
 <main class="wrap">
 <p id="status" class="status" role="status" aria-live="polite">Search for a Scratch username to get started.</p>
 <div id="profile"></div>
+<div id="raw-json"></div>
 <section>
 <div class="section-heading"><h2 id="project-heading">Shared projects</h2></div>
 <div id="projects" class="project-grid"></div>
