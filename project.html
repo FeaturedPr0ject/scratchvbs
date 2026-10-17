@@ -58,6 +58,40 @@ button{font:inherit;cursor:pointer}
 .utility-button{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:39px;padding:8px 13px;border:0;border-radius:24px;color:#fff;background:var(--purple);font-size:13px;font-weight:700;text-decoration:none;white-space:nowrap}
 .utility-button:hover{background:var(--purple-dark);color:#fff;text-decoration:none}
 .utility-status{min-height:20px;text-align:right;color:#68748a;font-size:12px;margin:6px 0 0}
+.comments-section{margin:26px 0 18px;padding:18px;background:var(--panel);border:1px solid #d9e4fc;border-radius:10px}
+.comments-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
+.comments-heading h2{margin:0;color:#536579;font-size:22px;line-height:1.3}
+.comments-count{font-size:14px;font-weight:400;color:#75839a;margin-left:5px}
+.comments-refresh,.comments-more{display:inline-flex;align-items:center;justify-content:center;min-height:36px;padding:8px 13px;border:1px solid #d0dcf5;border-radius:8px;background:#fff;color:var(--purple);font-size:13px;font-weight:700;cursor:pointer}
+.comments-refresh:hover,.comments-more:hover{background:#f5f1ff;border-color:#bba7ed}
+.comments-refresh:disabled,.comments-more:disabled{opacity:.55;cursor:wait}
+.comments-status{margin:0 0 14px;color:#72809a;font-size:14px}
+.comments-status:empty{display:none}
+.comments-status.error{color:#a33c4a}
+.comments-list{display:grid;gap:18px}
+.comment-item{display:grid;grid-template-columns:48px minmax(0,1fr);gap:12px;align-items:start;min-width:0}
+.comment-avatar-link{display:block;width:48px;height:48px;border-radius:5px;overflow:hidden;background:#dce8fb;border:1px solid #c9d9f7}
+.comment-avatar{display:block;width:100%;height:100%;object-fit:cover}
+.comment-main{min-width:0}
+.comment-author{display:inline-block;margin:0 0 4px;color:var(--purple);font-size:14px;font-weight:700;line-height:1.25;overflow-wrap:anywhere}
+.comment-bubble{position:relative;padding:12px 11px 9px;border:1px solid #dedede;border-radius:8px;background:#fff;color:#50627d;min-width:0}
+.comment-bubble:before{content:"";position:absolute;top:-6px;left:10px;width:10px;height:10px;background:#fff;border-left:1px solid #dedede;border-top:1px solid #dedede;transform:rotate(45deg)}
+.comment-body{position:relative;white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word;font-size:14px;line-height:1.5}
+.comment-body a{color:var(--purple);font-weight:500;overflow-wrap:anywhere}
+.comment-meta{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:11px;min-height:18px}
+.comment-time{color:#94a0b4;font-size:11px;line-height:1.2}
+.comment-actions{display:flex;align-items:center;gap:10px}
+.comment-reply{display:inline-flex;align-items:center;gap:5px;border:0;padding:2px 0;background:transparent;color:var(--purple);font-size:11px;font-weight:700;cursor:pointer}
+.comment-reply:hover{text-decoration:underline}
+.comment-reply svg{display:block;width:13px;height:13px;fill:currentColor}
+.comment-replies{display:grid;gap:15px;margin:16px 0 0 14px;padding-left:16px;border-left:2px solid #d4e2fb}
+.comment-replies[hidden]{display:none!important}
+.comment-reply-empty{margin:10px 0 0;color:#8794a9;font-size:12px}
+.comment-reply-link{color:var(--purple);font-weight:700}
+.comments-more-wrap{display:flex;justify-content:center;margin:20px 0 0}
+.comments-empty{padding:22px 14px;border:1px dashed #cad9f3;border-radius:8px;background:#f4f7ff;color:#7b89a1;text-align:center;font-size:14px}
+@media(max-width:520px){.comments-section{margin:22px 0 14px;padding:12px}.comments-heading h2{font-size:19px}.comment-item{grid-template-columns:38px minmax(0,1fr);gap:9px}.comment-avatar-link{width:38px;height:38px}.comment-bubble{padding:10px 9px 8px}.comment-body{font-size:13px}.comment-replies{margin-left:6px;padding-left:10px}}
+
 .project-disclaimer{margin:32px 0 0;border-top:1px solid var(--line);padding-top:14px;color:#8a8a8a;font-size:12px}
 .back-bottom{display:inline-block;margin-top:14px;font-size:14px;font-weight:700}
 @media(max-width:760px){.site-nav{gap:12px}.site-logo{font-size:16px}.site-logo img{width:65px}.project-wrap{width:min(100% - 22px,650px);margin-top:16px}.project-heading{display:grid;gap:14px}.project-title{font-size:25px}.project-actions{justify-content:flex-start;flex-wrap:wrap}.project-layout{grid-template-columns:1fr;gap:22px}.player-frame{max-width:560px}.detail-content{height:160px}.detail-content.notes{height:160px}.stat-date{margin-left:0}.project-utilities{justify-content:flex-start}.utility-status{text-align:left}}
@@ -149,11 +183,21 @@ button{font:inherit;cursor:pointer}
 <button class="utility-button" id="copy-project-link" type="button"><img class="utility-icon" src="https://scratch.mit.edu/svgs/project/copy-link-white.svg" alt=""> Copy Link</button>
 </div>
 <p class="utility-status" id="utility-status" role="status" aria-live="polite"></p>
+<section class="comments-section" id="project-comments" aria-labelledby="comments-heading">
+<div class="comments-heading">
+<h2 id="comments-heading">Comments <span class="comments-count" id="comments-count"></span></h2>
+<button class="comments-refresh" id="comments-refresh" type="button">Refresh</button>
+</div>
+<p class="comments-status" id="comments-status" role="status" aria-live="polite">Loading comments…</p>
+<div class="comments-list" id="comments-list"></div>
+<div class="comments-more-wrap"><button class="comments-more" id="comments-more" type="button" hidden>Load more comments</button></div>
+</section>
 <p class="project-disclaimer">Scratch projects are hosted and run by Scratch. Project icon artwork loads from Scratch’s public SVG assets. Scratch Explorer is an independent community project and is not affiliated with or endorsed by the Scratch Team.</p>
 <a class="back-bottom" href="./">Back to Scratch Explorer</a>
 </main>
 <script src="./js/common.bundle.js"></script>
 <script src="./js/project-view.js"></script>
+<script src="./js/comments.js"></script>
 <script src="./js/auth.js"></script>
 </body>
 </html>
