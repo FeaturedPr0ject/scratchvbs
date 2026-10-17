@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#855cd6">
+<meta name="description" content="Explore Scratch's featured projects, studios, and Scratch Design Studio picks.">
+<title>Featured | Explore Scratch</title>
+<link rel="stylesheet" href="./styles/normalize.min.css">
+<style>
+:root{color-scheme:light;--purple:#855cd6;--purple-dark:#6941a5;--ink:#575e75;--muted:#707b8c;--page:#f9f9f9;--line:#ddd}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--page);color:var(--ink);font:16px/1.5 "Helvetica Neue",Helvetica,Arial,sans-serif;scrollbar-color:#855cd6 #eee8f8;scrollbar-width:thin}
+::-webkit-scrollbar{width:11px;height:11px}
+::-webkit-scrollbar-track{background:#eee8f8;border-radius:10px}
+::-webkit-scrollbar-thumb{background:linear-gradient(180deg,#9b79e7,#7445c4);border:2px solid #eee8f8;border-radius:10px}
+.site-header{position:relative;z-index:10;background:var(--purple);color:#fff;padding:10px 18px 12px;border-bottom:4px solid var(--purple-dark)}
+.wrap{width:min(100% - 28px,1120px);margin:0 auto}
+.brand{display:flex;align-items:center;gap:14px}
+.brand-mark{width:84px;height:62px;object-fit:contain;display:block;flex:0 0 auto;filter:drop-shadow(0 2px 3px #38206b55)}
+.brand-copy{min-width:0;flex:1}
+h1{font-size:clamp(23px,3vw,31px);line-height:1.15;margin:0;letter-spacing:-.035em;font-weight:800}
+.brand-copy p{margin:5px 0 0;color:#f1f5ff;font-size:14px}
+.brand-nav{display:flex;align-items:center;gap:5px;flex:0 0 auto}
+.brand-nav a{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:8px 12px;border:1px solid transparent;border-radius:8px;color:#fff;font-size:14px;font-weight:700;text-decoration:none;white-space:nowrap}
+.brand-nav a:hover{background:#ffffff19;text-decoration:none}
+.brand-nav a[aria-current="page"]{background:#ffffff22;border-color:#ffffff5c}
+.sign-in-wrap{position:relative;flex:0 0 auto;margin-left:4px;z-index:100}
+.sign-in-link{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:8px 18px;border:1px solid #ffffff70;border-radius:9px;color:#fff;background:transparent;font:inherit;font-weight:700;font-size:15px;line-height:1.25;cursor:pointer;white-space:nowrap;transition:background .15s ease,border-color .15s ease}
+.sign-in-link:hover{background:#ffffff20;border-color:#fff}
+.sign-in-link:focus-visible,.sign-in-action:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.sign-in-panel{position:absolute;top:calc(100% + 15px);right:0;width:min(292px,calc(100vw - 34px));padding:19px 18px 16px;background:var(--purple);border:1px solid var(--purple-dark);border-radius:6px;color:#fff;box-shadow:0 8px 24px #24133a40;z-index:40}
+.sign-in-panel[hidden],.sign-in-panel [hidden]{display:none!important}
+.sign-in-panel:before{content:"";position:absolute;top:-9px;right:24px;width:16px;height:16px;background:var(--purple);border-top:1px solid var(--purple-dark);border-left:1px solid var(--purple-dark);transform:rotate(45deg)}
+.sign-in-panel h2{position:relative;margin:0 0 12px;color:#fff;font-size:18px;line-height:1.3}
+.sign-in-panel p{position:relative;font-size:13px;line-height:1.45;margin:0 0 10px;color:#fff}
+.sign-in-panel .sign-in-note{color:#eee5ff;font-size:12px}
+.sign-in-action{position:relative;width:100%;min-height:42px;margin-top:8px;padding:10px 12px;background:#fff;color:var(--purple);border:0;border-radius:8px;font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+.sign-in-action:hover{background:#f0e9ff;color:var(--purple-dark)}
+.sign-in-status{font-size:12px!important;margin:10px 0 0!important;color:#fff;overflow-wrap:anywhere}
+main{padding:24px 0 38px;min-height:65vh}
+.page-intro{margin:0 0 18px}
+.page-intro h2{margin:0;color:#536579;font-size:22px;line-height:1.3}
+.page-intro p{margin:5px 0 0;color:var(--muted);font-size:14px}
+.featured-sections{display:grid;gap:22px;margin:0 0 30px}
+.featured-section{background:#fff;border:1px solid #d8d8d8;border-radius:10px;box-shadow:0 2px 4px #0000000d;overflow:hidden;min-width:0}
+.featured-header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:9px 22px;background:#f3f3f3;border-bottom:1px solid #ddd}
+.featured-header h2{font-size:20px;line-height:1.3;margin:0;color:#536579}
+.featured-visit{font-size:14px;color:var(--purple);text-decoration:none;white-space:nowrap}
+.featured-visit:hover{text-decoration:underline}
+.featured-body{display:flex;align-items:center;gap:8px;padding:12px 10px}
+.featured-arrow{flex:0 0 30px;width:30px;min-width:30px;min-height:36px;height:36px;padding:0;border:2px solid #c6c6c6;border-radius:50%;background:#fff;color:#aaa;font-size:22px;line-height:1}
+.featured-arrow:hover{border-color:var(--purple);background:#f4efff;color:var(--purple)}
+.featured-arrow:disabled{opacity:.35;cursor:default}
+.featured-viewport{min-width:0;flex:1;overflow:hidden}
+.featured-track{display:flex;gap:26px;overflow-x:auto;scrollbar-width:none;scroll-behavior:smooth;padding:0 2px 4px}
+.featured-track::-webkit-scrollbar{display:none}
+.featured-card{flex:0 0 182px;min-width:0;color:var(--purple);text-decoration:none;overflow:hidden}
+.featured-card:hover .featured-title{text-decoration:underline}
+.featured-media{position:relative;display:block;width:100%;aspect-ratio:4/3;overflow:hidden;border:1px solid #ddd;background:#f2f2f2}
+.featured-thumbnail{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain;object-position:center;border:0;background:#f2f2f2}
+.featured-title{display:block;font-size:16px;line-height:1.25;font-weight:700;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.featured-creator{display:block;font-size:14px;line-height:1.25;color:var(--purple);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.featured-loading,.featured-error{padding:16px 22px;color:#777;font-size:14px}
+footer{padding:20px 0 28px;color:var(--muted);font-size:12px;text-align:center;border-top:1px solid #ededed}
+footer a{color:var(--purple-dark)}
+.cookie-notice{position:fixed;right:18px;bottom:18px;z-index:1000;width:min(540px,calc(100vw - 36px));padding:18px;background:#fff;border:1px solid #ded5f1;border-radius:14px;box-shadow:0 12px 36px #2d174329;color:#575e75}
+.cookie-notice[hidden]{display:none!important}
+.cookie-notice h2{font-size:17px;line-height:1.3;margin:0 0 6px;color:#44365f}
+.cookie-notice p{font-size:13px;line-height:1.5;margin:0}
+.cookie-notice a{color:#6941a5}
+.cookie-actions{display:flex;gap:8px;justify-content:flex-end;margin-top:14px}
+.cookie-notice .cookie-button{min-height:38px;padding:8px 12px;border:1px solid var(--purple);border-radius:8px;font:inherit;font-weight:700;font-size:13px;white-space:nowrap}
+.cookie-notice .cookie-button.essential{background:#fff;color:var(--purple-dark)}
+.cookie-notice .cookie-button.accept{background:var(--purple);color:#fff}
+@media(max-width:850px){.wrap{width:min(100% - 22px,1120px)}.brand{gap:9px}.brand-mark{width:65px;height:54px}.brand-nav a{padding:8px 9px;font-size:13px}.sign-in-link{padding:8px 12px}.featured-card{flex-basis:158px}.featured-track{gap:18px}}
+@media(max-width:650px){.site-header{padding:8px 12px 10px}.brand{flex-wrap:wrap}.brand-mark{width:62px;height:49px}.brand-copy{flex:1;min-width:120px}.brand-nav{order:3;width:100%;justify-content:center}.sign-in-wrap{margin-left:auto}.brand-copy p{font-size:12px}.sign-in-link{min-height:38px;padding:7px 10px;font-size:13px}.sign-in-panel{width:min(292px,calc(100vw - 24px))}.featured-header{padding:9px 12px}.featured-header h2{font-size:17px}.featured-body{gap:4px;padding:8px 5px}.featured-arrow{flex-basis:25px;width:25px;min-width:25px;height:30px;min-height:30px;font-size:18px}.featured-track{gap:14px}.featured-card{flex-basis:142px}.featured-title{font-size:14px}.featured-creator{font-size:12px}.cookie-notice{left:12px;right:12px;bottom:12px;width:auto;padding:15px}.cookie-actions{display:grid;grid-template-columns:1fr 1fr}.cookie-notice .cookie-button{white-space:normal;padding:8px 7px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="site-header">
+<div class="wrap">
+<div class="brand">
+<img class="brand-mark" src="https://scratch.mit.edu/images/logo_sm.png" alt="Scratch" onerror="this.onerror=null;this.src='https://scratch.mit.edu/images/logo.png'">
+<div class="brand-copy"><h1>Explore Scratch</h1><p>Featured projects, studios, and community picks.</p></div>
+<nav class="brand-nav" aria-label="Main navigation">
+<a href="./">Explore Users</a>
+<a href="./featured.html" aria-current="page">Featured</a>
+</nav>
+<div class="sign-in-wrap">
+<button class="sign-in-link" id="sign-in-toggle" type="button" aria-expanded="false" aria-controls="sign-in-panel">Sign in</button>
+<section class="sign-in-panel" id="sign-in-panel" aria-label="Sign in" hidden>
+<h2>Sign in</h2>
+<div id="sign-in-anonymous">
+<p>Verify your Scratch identity to sign in to Scratch Explorer.</p>
+<p class="sign-in-note">Verification is handled by Scratch Auth, a community service. Never enter your Scratch password on this website.</p>
+<button class="sign-in-action" id="sign-in-continue" type="button">Continue with Scratch Auth</button>
+</div>
+<div id="sign-in-authenticated" hidden>
+<p id="sign-in-welcome">Signed in</p>
+<button class="sign-in-action" id="sign-in-out" type="button">Sign out</button>
+</div>
+<p class="sign-in-status" id="sign-in-status" role="status" aria-live="polite"></p>
+</section>
+</div>
+</div>
+</div>
+</header>
+<main class="wrap">
+<div class="page-intro"><h2>Featured Scratch Community</h2><p>Explore projects and studios picked by the Scratch community.</p></div>
+<div id="featured-sections" class="featured-sections" aria-label="Featured Scratch community content"><p class="featured-loading">Loading featured content…</p></div>
+</main>
+<footer><div class="wrap">Featured content is loaded from the public <a href="https://api.scratch.mit.edu/proxy/featured" target="_blank" rel="noopener noreferrer">Scratch Featured API</a>. Scratch Explorer is an independent community project.</div></footer>
+<section class="cookie-notice" id="cookie-notice" aria-label="Cookie preferences" aria-describedby="cookie-notice-copy" hidden>
+<div class="cookie-notice-copy"><h2>Cookies &amp; browser storage</h2><p id="cookie-notice-copy">We use a small preference cookie to remember your choice and browser storage for your sign-in username. This site does not use advertising or analytics cookies. <a href="./cookies.html">Learn more</a></p></div>
+<div class="cookie-actions"><button class="cookie-button essential" id="cookie-essential" type="button">Essential only</button><button class="cookie-button accept" id="cookie-accept" type="button">Allow cookies</button></div>
+</section>
+<script src="./js/cookie-consent.js"></script>
+<script src="./js/featured.js"></script>
+<script src="./js/auth.js"></script>
+</body>
+</html>
