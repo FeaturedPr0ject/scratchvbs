@@ -18,13 +18,11 @@ export default async function handler(req, res) {
     const limit = Number.isFinite(rawLimit) && rawLimit > 0 ? Math.min(Math.floor(rawLimit), 40) : 20;
     const offset = Number.isFinite(rawOffset) && rawOffset >= 0 ? Math.min(Math.floor(rawOffset), 10000) : 0;
 
-    const upstreamUrl = new URL("https://api.scratch.mit.edu/search/projects");
-    upstreamUrl.searchParams.set("q", query);
-    upstreamUrl.searchParams.set("limit", String(limit));
-    upstreamUrl.searchParams.set("offset", String(offset));
+    const upstreamUrl = "https://api.scratch.mit.edu/search/projects?q=" +
+        encodeURIComponent(query) + "&limit=" + limit + "&offset=" + offset;
 
     try {
-        const upstream = await fetch(upstreamUrl.toString(), {
+        const upstream = await fetch(upstreamUrl, {
             headers: {
                 "Accept": "application/json",
                 "User-Agent": "Scratch-Explorer/1.0"
