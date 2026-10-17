@@ -28,6 +28,7 @@ Explore Scratch is an unofficial, responsive web application for exploring publi
 
 - **User lookup** — search for a Scratch username and view its public profile.
 - **Profile details** — display the account name, avatar, join date, country, bio, and status when those fields are available.
+- **Shared projects** — browse project thumbnails and titles in a horizontal carousel or open the dedicated all-projects page.
 - **Project detail viewer** — open project cards in a dedicated detail page with the official Scratch iframe player, instructions, notes and credits, author information, and public statistics.
 - **Featured community content** — load Featured Projects, Featured Studios, and Scratch Design Studio sections from Scratch's featured endpoint.
 - **Message count lookup** — request the count endpoint and show a count when the API returns a readable value.
