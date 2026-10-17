@@ -15,11 +15,15 @@
     let projectCount = 0;
 
     document.title = i18n.t("title");
-    document.getElementById("page-title").textContent = i18n.t("title");
-    document.getElementById("page-subtitle").textContent = i18n.t("subtitle");
-    document.getElementById("search-label").textContent = i18n.t("searchLabel");
+    const pageTitle = document.getElementById("page-title");
+    const pageSubtitle = document.getElementById("page-subtitle");
+    const searchLabel = document.getElementById("search-label");
+    const searchButton = document.getElementById("search-button");
+    if (pageTitle) pageTitle.textContent = i18n.t("title");
+    if (pageSubtitle) pageSubtitle.textContent = i18n.t("subtitle");
+    if (searchLabel) searchLabel.textContent = i18n.t("searchLabel");
     input.placeholder = i18n.t("searchPlaceholder");
-    document.getElementById("search-button").textContent = i18n.t("searchButton");
+    if (searchButton) searchButton.textContent = i18n.t("searchButton");
     projectHeading.textContent = i18n.locale === "vi" ? "Dự án đã chia sẻ" : "Shared Projects";
 
     function element(tag, className, text) {
