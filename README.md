@@ -1,0 +1,190 @@
+<div align="center">
+
+# Explore Scratch
+
+**A lightweight Scratch profile and project explorer powered by the public Scratch API.**
+
+[![License: MIT](https://img.shields.io/github/license/FeaturedPr0ject/scratch-model-realtime?style=for-the-badge&color=855CD6)](LICENSE)
+[![Last Commit](https://img.shields.io/github/last-commit/FeaturedPr0ject/scratch-model-realtime?style=for-the-badge&color=855CD6)](https://github.com/FeaturedPr0ject/scratch-model-realtime/commits/main)
+[![Repo Size](https://img.shields.io/github/repo-size/FeaturedPr0ject/scratch-model-realtime?style=for-the-badge&color=855CD6)](https://github.com/FeaturedPr0ject/scratch-model-realtime)
+[![HTML5](https://img.shields.io/badge/HTML5-Markup-E34F26?style=for-the-badge&logo=html5&logoColor=white)](https://developer.mozilla.org/en-US/docs/Web/HTML)
+[![CSS3](https://img.shields.io/badge/CSS3-Styles-663399?style=for-the-badge&logo=css3&logoColor=white)](https://developer.mozilla.org/en-US/docs/Web/CSS)
+[![JavaScript](https://img.shields.io/badge/JavaScript-ES6%2B-F7DF1E?style=for-the-badge&logo=javascript&logoColor=111111)](https://developer.mozilla.org/en-US/docs/Web/JavaScript)
+[![Vercel](https://img.shields.io/badge/Deploy-Vercel-000000?style=for-the-badge&logo=vercel&logoColor=white)](https://vercel.com/)
+
+[**Live Demo**](https://scratch-model-realtime.vercel.app/) · [Report a Bug](https://github.com/FeaturedPr0ject/scratch-model-realtime/issues) · [Request a Feature](https://github.com/FeaturedPr0ject/scratch-model-realtime/issues)
+
+</div>
+
+---
+
+## Overview
+
+Explore Scratch is an unofficial, responsive web application for exploring public Scratch user profiles, shared projects, and featured community content. It uses Scratch's public API and lightweight Vercel serverless functions to relay API responses to the browser without relying on direct cross-origin requests from the frontend.
+
+> This project is an independent community tool. It is not affiliated with, endorsed by, or an official product of Scratch or the Scratch Team.
+
+## Features
+
+- **User lookup** — search for a Scratch username and view its public profile.
+- **Profile details** — display the account name, avatar, join date, country, bio, and status when those fields are available.
+- **Shared projects** — browse project thumbnails and titles in a horizontal carousel or open the dedicated all-projects page.
+- **Featured community content** — load Featured Projects, Featured Studios, and Scratch Design Studio sections from Scratch's featured endpoint.
+- **Message count lookup** — request the count endpoint and show a count when the API returns a readable value.
+- **Responsive interface** — layouts adapt to desktop and mobile screens, with 4:3 project thumbnails.
+- **Same-origin API proxy** — Vercel Functions forward requests to Scratch's API to work around browser CORS restrictions.
+- **No frontend framework or build step** — the interface is built with HTML, CSS, and plain JavaScript.
+
+## Preview
+
+Try the live site:
+
+**[scratch-model-realtime.vercel.app](https://scratch-model-realtime.vercel.app/)**
+
+To search for a user, enter a Scratch username such as `ConeUi`. You can also open a user's shared projects directly through the site's **View all** link.
+
+## Tech Stack
+
+| Technology | Purpose |
+| --- | --- |
+| HTML5 | Page structure |
+| CSS3 | Responsive styling and layout |
+| Vanilla JavaScript | API requests, JSON processing, and UI rendering |
+| Scratch Public API | Public profiles, projects, featured content, and message counts |
+| Vercel Functions | Same-origin API proxy endpoints |
+| Shields.io | Repository badges in this README |
+
+## How It Works
+
+The browser calls endpoints hosted on the same origin as the application. The corresponding Vercel Functions request data from `api.scratch.mit.edu` and return the response to the frontend.
+
+```text
+Browser
+  ├── Profile lookup ───────────> /api/scratch?type=user&username=ConeUi
+  ├── Featured content ─────────> /api/featured
+  ├── Shared projects ──────────> /api/users/ConeUi/projects
+  └── Message count ────────────> /api/users/ConeUi/messages/count
+                                      |
+                                      v
+                              Scratch Public API
+```
+
+Responses may depend on Scratch API availability, rate limits, and the data made public by Scratch. The proxy does not bypass account permissions or make private data public.
+
+## API Routes
+
+These are the app's own same-origin endpoints. They forward requests to Scratch; they are not new Scratch API endpoints.
+
+| App endpoint | Purpose |
+| --- | --- |
+| `GET /api/featured` | Retrieve featured community content from `/proxy/featured`. |
+| `GET /api/scratch?type=user&username={username}` | Retrieve a public user profile. |
+| `GET /api/scratch?type=activity&username={username}` | Request a user's activity feed. Availability depends on Scratch's API response. |
+| `GET /api/users/{username}/projects?limit=25&offset=0` | Retrieve shared projects with pagination parameters. |
+| `GET /api/users/{username}/messages/count` | Request the public message-count endpoint. The returned format and availability are controlled by Scratch. |
+
+### Example: Scratch's public API
+
+The following URL is the upstream Scratch endpoint for a user profile:
+
+```text
+https://api.scratch.mit.edu/users/ConeUi
+```
+
+The app uses a same-origin proxy for browser requests to avoid direct frontend CORS failures.
+
+## Project Structure
+
+```text
+.
+├── api/
+│   ├── featured.js
+│   ├── scratch.js
+│   └── users/
+│       └── [username]/
+│           ├── projects.js
+│           └── messages/
+│               └── count.js
+├── js/
+│   ├── api-data.js
+│   ├── common.bundle.js
+│   ├── featured.js
+│   ├── projects-page.js
+│   ├── splash.bundle.js
+│   └── splash.intl.js
+├── styles/
+│   ├── common.css
+│   └── normalize.min.css
+├── index.html
+├── projects.html
+├── LICENSE
+└── README.md
+```
+
+## Run Locally
+
+The deployed site is available without installing anything. To run the project locally with its Vercel API functions:
+
+1. Install [Node.js](https://nodejs.org/) and the [Vercel CLI](https://vercel.com/docs/cli).
+2. Clone the repository:
+
+   ```bash
+   git clone https://github.com/FeaturedPr0ject/scratch-model-realtime.git
+   cd scratch-model-realtime
+   ```
+
+3. Start Vercel's local development environment:
+
+   ```bash
+   npx vercel dev
+   ```
+
+4. Open the local URL printed by the CLI.
+
+The API proxy routes need to run for profile and project requests to work. Opening `index.html` directly as a `file://` URL will not provide the Vercel API routes.
+
+## Deploy on Vercel
+
+1. Import this repository into [Vercel](https://vercel.com/new).
+2. Keep the project as a static frontend with the `api/` serverless functions.
+3. Deploy from the `main` branch.
+4. Open the deployment URL and test a known public Scratch username.
+
+This repository does not currently require a frontend build command or a package installation step. Vercel Functions run the files under `api/` as server-side endpoints.
+
+## Troubleshooting
+
+- **Featured content does not load:** check the deployment's `/api/featured` response and confirm Scratch's upstream endpoint is available.
+- **User or project lookup fails:** check the relevant `/api/` request in the browser's Network panel and review its HTTP status.
+- **Rate limit errors:** wait and try again later. Avoid repeatedly sending the same request.
+- **Changes do not appear:** wait for the latest Vercel deployment to finish, then hard-refresh with `Ctrl + F5`.
+- **Message count is unavailable:** Scratch controls that endpoint's response and availability; the site cannot guarantee a count for every user.
+
+## Contributing
+
+Suggestions, bug reports, and pull requests are welcome.
+
+1. Fork the repository.
+2. Create a feature branch.
+3. Make a focused change and test it locally with `npx vercel dev`.
+4. Open a pull request with a clear summary of the change.
+
+For bugs or ideas, use [GitHub Issues](https://github.com/FeaturedPr0ject/scratch-model-realtime/issues).
+
+## License
+
+This project is licensed under the [MIT License](LICENSE).
+
+## Credits
+
+- [Scratch](https://scratch.mit.edu/) for the public platform and API.
+- [Shields.io](https://shields.io/) for repository badges.
+- [Vercel](https://vercel.com/) for hosting and serverless functions.
+
+---
+
+<div align="center">
+
+Made for exploring the Scratch community · Not affiliated with Scratch
+
+</div>
