@@ -81,7 +81,7 @@
             if (token.charAt(0) === "@") {
                 const username = token.slice(1);
                 const link = makeNode("a", "", token);
-                link.href = "https://scratch.mit.edu/users/" + encodeURIComponent(username) + "/";
+                link.href = "./users.html?user=" + encodeURIComponent(username);
                 link.target = "_blank";
                 link.rel = "noopener noreferrer";
                 target.appendChild(link);
@@ -128,7 +128,7 @@
         article.dataset.commentId = commentId;
 
         const avatarLink = makeNode("a", "comment-avatar-link");
-        avatarLink.href = "https://scratch.mit.edu/users/" + encodeURIComponent(authorInfo.username) + "/";
+        avatarLink.href = "./users.html?user=" + encodeURIComponent(authorInfo.username);
         avatarLink.target = "_blank";
         avatarLink.rel = "noopener noreferrer";
         avatarLink.setAttribute("aria-label", authorInfo.username + " Scratch profile");
@@ -148,7 +148,7 @@
 
         const main = makeNode("div", "comment-main");
         const author = makeNode("a", "comment-author", authorInfo.username);
-        author.href = "https://scratch.mit.edu/users/" + encodeURIComponent(authorInfo.username) + "/";
+        author.href = "./users.html?user=" + encodeURIComponent(authorInfo.username);
         author.target = "_blank";
         author.rel = "noopener noreferrer";
         main.appendChild(author);
