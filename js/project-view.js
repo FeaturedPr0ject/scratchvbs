@@ -110,7 +110,7 @@
             if (project.author && project.author.username) {
                 const username = String(project.author.username);
                 author.textContent = username;
-                author.href = api.profileUrl(username);
+                author.href = "./users.html?user=" + encodeURIComponent(username);
                 loadAuthorAvatar(username);
             } else {
                 author.textContent = "Unknown Scratch user";
