@@ -48,10 +48,12 @@
             const isStudio = kind === "studio";
             const destination = isStudio
                 ? "https://scratch.mit.edu/studios/" + encodeURIComponent(item.id) + "/"
-                : "https://scratch.mit.edu/projects/" + encodeURIComponent(item.id) + "/";
+                : "./project.html?id=" + encodeURIComponent(item.id);
             card.href = destination;
-            card.target = "_blank";
-            card.rel = "noopener noreferrer";
+            if (isStudio) {
+                card.target = "_blank";
+                card.rel = "noopener noreferrer";
+            }
 
             const media = create("span", "featured-media");
             const image = create("img", "featured-thumbnail");
