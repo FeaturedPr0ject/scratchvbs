@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#855cd6">
+<meta name="description" content="View shared Scratch projects.">
+<title>Shared Projects | Scratch Explorer</title>
+<link rel="stylesheet" href="./styles/normalize.min.css">
+<style>
+:root{color-scheme:light;--purple:#855cd6;--purple-dark:#6941a5;--ink:#575e75;--muted:#777;--line:#ddd;--page:#fbfbfb}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--ink);font:14px/1.35 Arial,Helvetica,sans-serif}
+.wrap{width:min(100% - 32px,1080px);margin:16px auto 32px}
+.profile-box,.projects-box{background:#fff;border:1px solid var(--line);box-shadow:0 2px 4px #00000012;border-radius:10px;overflow:hidden}
+.profile-header{min-height:88px;display:flex;align-items:center;gap:12px;padding:10px 18px;background:#f7f7f7;border-bottom:1px solid var(--line)}
+.avatar{width:64px;height:64px;object-fit:cover;background:#eee;flex:0 0 auto}
+.heading{min-width:0;font-size:24px;font-weight:700;color:#444;overflow-wrap:anywhere}
+.heading a{color:var(--purple);text-decoration:none}
+.heading a:hover{text-decoration:underline}
+.status{margin:14px 18px;color:#777}
+.status.error{color:#b42318}
+.projects-header{display:flex;justify-content:space-between;align-items:center;padding:12px 22px;background:#f7f7f7;border-bottom:1px solid var(--line)}
+.projects-header h2{font-size:17px;margin:0;color:#444}
+.projects-header a{color:var(--purple);text-decoration:none}
+.project-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px 26px;padding:12px 18px 18px}
+.project-card{min-width:0;color:var(--purple);text-decoration:none}
+.project-card:hover .project-title{text-decoration:underline}
+.project-image{display:block;width:100%;aspect-ratio:1/1;object-fit:cover;border:1px solid #ddd;background:#eee}
+.project-title{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px;font-size:13px;line-height:1.2}
+.project-author{display:block;color:#666;font-size:12px}
+.empty{margin:16px;padding:20px;border:1px dashed #ddd;color:#777}
+@media(max-width:820px){.project-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px 18px}}
+@media(max-width:620px){.wrap{width:calc(100% - 18px);margin:9px auto 20px}.profile-header{padding:10px}.avatar{width:54px;height:54px}.heading{font-size:20px}.project-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding:10px}}
+@media(max-width:390px){.project-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<main class="wrap">
+<section class="profile-box">
+<header class="profile-header">
+<img id="user-avatar" class="avatar" src="https://scratch.mit.edu/images/avatars/default.png" alt="Scratch avatar">
+<div id="page-heading" class="heading"><a href="./">Scratch</a> » Shared Projects</div>
+</header>
+<p id="status" class="status" role="status" aria-live="polite">Loading Scratch projects…</p>
+</section>
+<section class="projects-box" style="margin-top:20px">
+<header class="projects-header">
+<h2 id="projects-heading">Shared Projects</h2>
+<a id="profile-link" href="https://scratch.mit.edu/" target="_blank" rel="noopener noreferrer">Open Scratch profile</a>
+</header>
+<div id="project-grid" class="project-grid"></div>
+</section>
+</main>
+<script src="./js/common.bundle.js"></script>
+<script src="./js/api-data.js"></script>
+<script src="./js/projects-page.js"></script>
+</body>
+</html>
