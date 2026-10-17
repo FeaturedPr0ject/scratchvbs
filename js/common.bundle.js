@@ -36,6 +36,10 @@
         return request("?type=projects&username=" + encode(username) + "&limit=" + count);
     }
 
+    function getActivity(username) {
+        return request("?type=activity&username=" + encode(username));
+    }
+
     function getProject(projectId) {
         return request("/projects/" + encode(projectId));
     }
@@ -60,6 +64,7 @@
         request: request,
         getUser: getUser,
         getProjects: getProjects,
+        getActivity: getActivity,
         getProject: getProject,
         avatarUrl: avatarUrl,
         thumbnailUrl: thumbnailUrl,
