@@ -127,11 +127,5 @@
         }
     });
 
-    function reloadEmbed() {
-        iframe.src = iframe.src;
-    }
-
-    document.getElementById("green-flag").addEventListener("click", reloadEmbed);
-    document.getElementById("restart-project").addEventListener("click", reloadEmbed);
     loadProject();
 })();
