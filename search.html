@@ -84,6 +84,7 @@ footer a{color:var(--purple-dark)}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 <link rel="stylesheet" href="./styles/scratch-nav.css">
+<script src="./js/theme.js"></script>
 </head>
 <body>
 <header class="scratch-global-header">
@@ -111,6 +112,10 @@ footer a{color:var(--purple-dark)}
 <button class="sign-in-action" id="sign-in-continue" type="button">Continue with Scratch Auth</button>
 </div>
 <div id="sign-in-authenticated" hidden>
+<nav class="account-menu-links" aria-label="Account pages">
+<a id="account-profile-link" href="./account.html?tab=profile">Profile</a>
+<a href="./account.html?tab=settings">Settings</a>
+</nav>
 <p id="sign-in-welcome">Signed in</p>
 <button class="sign-in-action" id="sign-in-out" type="button">Sign out</button>
 </div>
