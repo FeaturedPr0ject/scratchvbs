@@ -147,13 +147,14 @@
         form.querySelector("button").disabled = true;
 
         try {
-            const user = await api.getUser(clean);
+            const result = await window.ScratchData.fetchUser(clean);
+            const user = result.user;
             addProfile(user);
 
             const details = element("details", "json-details");
             const summary = element("summary", "", "View raw API JSON");
             const json = element("pre");
-            json.textContent = JSON.stringify(user, null, 2);
+            json.textContent = JSON.stringify(result.raw, null, 2);
             details.append(summary, json);
             rawJson.appendChild(details);
 
