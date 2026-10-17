@@ -4,8 +4,8 @@
     const API_BASE = "/api/scratch";
     const UPLOADS_BASE = "https://uploads.scratch.mit.edu";
 
-    async function request(path) {
-        const response = await fetch(API_BASE + path, {
+    async function requestUrl(url) {
+        const response = await fetch(url, {
             method: "GET",
             headers: { "Accept": "application/json" }
         });
@@ -23,6 +23,10 @@
         return response.json();
     }
 
+    function request(path) {
+        return requestUrl(API_BASE + path);
+    }
+
     function encode(value) {
         return encodeURIComponent(String(value || "").trim());
     }
@@ -33,7 +37,7 @@
 
     function getProjects(username, limit) {
         const count = Math.max(1, Math.min(Number(limit) || 12, 40));
-        return request("?type=projects&username=" + encode(username) + "&limit=" + count);
+        return requestUrl("/api/users/" + encode(username) + "/projects?limit=" + count + "&offset=0");
     }
 
     function getActivity(username) {
