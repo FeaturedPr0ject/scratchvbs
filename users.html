@@ -235,6 +235,11 @@ footer a{color:var(--blue-dark)}
 <main class="wrap">
 <p id="status" class="status" role="status" aria-live="polite">Search for a Scratch username to get started.</p>
 <div id="profile"></div>
+<section class="project-carousel user-projects" id="user-projects">
+<div class="project-carousel-head"><h2 id="project-heading">Shared Projects</h2><a id="view-all-projects" href="#">View all</a></div>
+<div class="project-carousel-body"><button id="projects-prev" class="carousel-arrow" type="button" aria-label="Previous projects">‹</button><div class="project-viewport"><div id="projects" class="project-grid"></div></div><button id="projects-next" class="carousel-arrow" type="button" aria-label="Next projects">›</button></div>
+</section>
+
 <section class="profile-comments" id="profile-comments" aria-labelledby="profile-comments-title" hidden>
 <div class="profile-comments-head">
 <h2 id="profile-comments-title">Profile Comments <span class="profile-comments-count" id="profile-comments-count"></span></h2>
@@ -243,10 +248,6 @@ footer a{color:var(--blue-dark)}
 <p class="profile-comments-status" id="profile-comments-status" role="status" aria-live="polite"></p>
 <div class="profile-comments-list" id="profile-comments-list"></div>
 <div class="profile-comments-more-wrap"><button class="profile-comments-more" id="profile-comments-more" type="button" hidden>Load more comments</button></div>
-</section>
-<section class="project-carousel user-projects" id="user-projects">
-<div class="project-carousel-head"><h2 id="project-heading">Shared Projects</h2><a id="view-all-projects" href="#">View all</a></div>
-<div class="project-carousel-body"><button id="projects-prev" class="carousel-arrow" type="button" aria-label="Previous projects">‹</button><div class="project-viewport"><div id="projects" class="project-grid"></div></div><button id="projects-next" class="carousel-arrow" type="button" aria-label="Next projects">›</button></div>
 </section>
 </main>
 <footer><div class="wrap">Uses the public <a href="https://api.scratch.mit.edu/" target="_blank" rel="noopener noreferrer">Scratch API</a> to explore public user profiles and shared projects. Not affiliated with or endorsed by Scratch.</div></footer>
