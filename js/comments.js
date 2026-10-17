@@ -243,6 +243,21 @@
         if (state.loaded) return;
         if (state.loading) return;
 
+        if (Number(comment && comment.reply_count || 0) === 0) {
+            container.replaceChildren();
+            const empty = makeNode("p", "comment-reply-empty", "No replies yet. You can reply on Scratch.");
+            const officialReplyLink = makeNode("a", "comment-reply-link", "Open project");
+            officialReplyLink.href = "https://scratch.mit.edu/projects/" + encodeURIComponent(activeProjectId) + "/";
+            officialReplyLink.target = "_blank";
+            officialReplyLink.rel = "noopener noreferrer";
+            empty.appendChild(document.createTextNode(" "));
+            empty.appendChild(officialReplyLink);
+            container.appendChild(empty);
+            state.loaded = true;
+            replyStates.set(commentId, state);
+            return;
+        }
+
         state.loading = true;
         replyStates.set(commentId, state);
         container.replaceChildren(makeNode("p", "comment-reply-empty", "Loading replies…"));
@@ -281,6 +296,7 @@
                 state.loaded = false;
                 state.loading = false;
                 replyStates.set(commentId, state);
+                container.hidden = true;
                 toggleReplies(comment, article, button);
             });
             container.appendChild(retry);
