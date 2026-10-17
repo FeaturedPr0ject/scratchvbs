@@ -26,7 +26,7 @@ button{font:inherit;cursor:pointer}
 .project-wrap{width:min(100% - 32px,1120px);margin:20px auto 44px}
 .project-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:18px;margin-bottom:24px}
 .project-ident{display:flex;align-items:center;gap:15px;min-width:0}
-.project-thumb{width:60px;height:54px;object-fit:cover;border-radius:5px;background:#e6e6e6;flex:0 0 auto}
+.author-avatar{width:60px;height:54px;object-fit:cover;border-radius:5px;background:#e6e6e6;flex:0 0 auto}
 .project-title{font-size:30px;font-weight:500;line-height:1.18;margin:0;color:#536579;overflow-wrap:anywhere}
 .project-byline{margin-top:3px;font-size:14px;color:#777}
 .project-byline a{font-weight:700}
@@ -61,7 +61,7 @@ button{font:inherit;cursor:pointer}
 .project-disclaimer{margin:32px 0 0;border-top:1px solid var(--line);padding-top:14px;color:#8a8a8a;font-size:12px}
 .back-bottom{display:inline-block;margin-top:14px;font-size:14px;font-weight:700}
 @media(max-width:760px){.site-nav{gap:12px}.site-logo{font-size:16px}.site-logo img{width:65px}.project-wrap{width:min(100% - 22px,650px);margin-top:16px}.project-heading{display:grid;gap:14px}.project-title{font-size:25px}.project-actions{justify-content:flex-start;flex-wrap:wrap}.project-layout{grid-template-columns:1fr;gap:22px}.player-frame{max-width:560px}.detail-content{height:160px}.detail-content.notes{height:160px}.stat-date{margin-left:0}.project-utilities{justify-content:flex-start}.utility-status{text-align:left}}
-@media(max-width:420px){.site-nav{width:calc(100% - 20px);min-height:52px}.site-logo img{width:55px;height:36px}.site-logo{gap:6px;font-size:14px}.site-nav-links{gap:2px}.site-nav-links a{padding:7px 6px;font-size:12px}.project-ident{align-items:flex-start;gap:10px}.project-thumb{width:48px;height:44px}.project-title{font-size:22px}.action-button{flex:1;padding:10px;font-size:13px}.project-actions{gap:8px}.project-stats{gap:13px}.stat{gap:5px;font-size:15px}.stat-icon{font-size:21px}.utility-button{font-size:12px;padding:8px 11px}}
+@media(max-width:420px){.site-nav{width:calc(100% - 20px);min-height:52px}.site-logo img{width:55px;height:36px}.site-logo{gap:6px;font-size:14px}.site-nav-links{gap:2px}.site-nav-links a{padding:7px 6px;font-size:12px}.project-ident{align-items:flex-start;gap:10px}.author-avatar{width:48px;height:44px}.project-title{font-size:22px}.action-button{flex:1;padding:10px;font-size:13px}.project-actions{gap:8px}.project-stats{gap:13px}.stat{gap:5px;font-size:15px}.stat-icon{font-size:21px}.utility-button{font-size:12px;padding:8px 11px}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
 </style>
 </head>
@@ -76,7 +76,7 @@ button{font:inherit;cursor:pointer}
 <p id="project-status" role="status" aria-live="polite" class="detail-empty">Loading project details…</p>
 <section class="project-heading" aria-label="Project heading">
 <div class="project-ident">
-<img id="project-thumb" class="project-thumb" src="https://uploads.scratch.mit.edu/projects/thumbnails/1391552209.png" alt="">
+<img id="author-avatar" class="author-avatar" src="https://scratch.mit.edu/images/avatars/default.png" alt="Scratch author avatar">
 <div>
 <h1 id="project-title" class="project-title">Loading Scratch project…</h1>
 <div class="project-byline">by <a id="project-author" href="https://scratch.mit.edu/" target="_blank" rel="noopener noreferrer">Scratch user</a></div>
