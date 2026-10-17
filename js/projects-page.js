@@ -61,9 +61,7 @@
             projectsHeading.textContent = "Shared Projects (" + items.length + ")";
             items.forEach(function (project) {
                 const card = node("a", "project-card");
-                card.href = api.projectUrl(project.id);
-                card.target = "_blank";
-                card.rel = "noopener noreferrer";
+                card.href = "./project.html?id=" + encodeURIComponent(project.id);
 
                 const image = node("img", "project-image");
                 image.src = api.thumbnailUrl(project.id);
