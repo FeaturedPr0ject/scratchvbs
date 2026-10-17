@@ -75,7 +75,7 @@ footer a{color:var(--blue-dark)}
 .profile-column h2{font-size:20px;margin:0 0 6px;color:#444}
 .profile-placeholder{border:2px dashed #ccc;min-height:118px;display:flex;align-items:center;justify-content:center;text-align:center;padding:12px;color:#aaa;white-space:pre-wrap;overflow-wrap:anywhere}
 .wip-project{display:block;color:#855cd6;text-decoration:none}
-.wip-project img{display:block;width:100%;max-height:240px;object-fit:cover;border:1px solid #ddd}
+.wip-project img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border:1px solid #ddd}
 .activity-list{list-style:none;padding:0;margin:0}
 .activity-item{display:flex;gap:10px;padding:7px 0;font-size:13px;line-height:1.25}
 .activity-icon{color:#666;min-width:17px;font-size:15px}
@@ -90,7 +90,7 @@ footer a{color:var(--blue-dark)}
 .project-viewport{overflow:hidden;flex:1;min-width:0}
 .project-grid{display:flex;gap:26px;transition:transform .2s ease}
 .project-card{flex:0 0 calc((100% - 104px)/5);border:0;border-radius:0;box-shadow:none!important;transform:none!important;background:transparent}
-.project-image-link{aspect-ratio:1/1;background:#eee}
+.project-image-link{aspect-ratio:4/3;background:#eee}
 .project-content{padding:5px 0}
 .project-title{font-size:13px;color:#855cd6;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;margin:0}
 .project-stats{display:none}
@@ -113,7 +113,7 @@ footer a{color:var(--blue-dark)}
 .featured-track::-webkit-scrollbar{display:none}
 .featured-card{flex:0 0 162px;min-width:0;color:#855cd6;text-decoration:none;overflow:hidden}
 .featured-card:hover .featured-title{text-decoration:underline}
-.featured-thumbnail{display:block;width:100%;aspect-ratio:1/1;object-fit:cover;border:1px solid #ddd;background:#f2f2f2}
+.featured-thumbnail{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border:1px solid #ddd;background:#f2f2f2}.featured-studio-thumbnail{aspect-ratio:16/9}
 .featured-title{display:block;font-size:16px;line-height:1.25;font-weight:700;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .featured-creator{display:block;font-size:14px;line-height:1.25;color:#855cd6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .featured-loading,.featured-error{padding:16px 22px;color:#777;font-size:14px}
@@ -142,11 +142,11 @@ footer a{color:var(--blue-dark)}
 <main class="wrap">
 <p id="status" class="status" role="status" aria-live="polite">Search for a Scratch username to get started.</p>
 <div id="profile"></div>
-<div id="featured-sections" class="featured-sections" aria-label="Featured Scratch community content"><p class="featured-loading">Loading featured content…</p></div>
 <section class="project-carousel user-projects" id="user-projects">
 <div class="project-carousel-head"><h2 id="project-heading">Shared Projects</h2><a id="view-all-projects" href="#">View all</a></div>
 <div class="project-carousel-body"><button id="projects-prev" class="carousel-arrow" type="button" aria-label="Previous projects">‹</button><div class="project-viewport"><div id="projects" class="project-grid"></div></div><button id="projects-next" class="carousel-arrow" type="button" aria-label="Next projects">›</button></div>
 </section>
+<div id="featured-sections" class="featured-sections" aria-label="Featured Scratch community content"><p class="featured-loading">Loading featured content…</p></div>
 </main>
 <footer><div class="wrap">Uses the public <a href="https://api.scratch.mit.edu/" target="_blank" rel="noopener noreferrer">Scratch API</a>. Featured content is loaded from the <a href="https://api.scratch.mit.edu/proxy/featured" target="_blank" rel="noopener noreferrer">Featured API</a>. Not affiliated with or endorsed by Scratch.</div></footer>
 <script src="./js/common.bundle.js"></script>
