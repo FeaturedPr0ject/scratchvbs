@@ -7,6 +7,7 @@
 .scratch-nav-link[aria-current="page"]{color:#fff;text-decoration:none}
 .scratch-topbar-search{display:flex;align-items:center;position:relative;flex:1 1 300px;min-width:180px;max-width:420px;height:42px;margin:0 10px 0 2px;padding:0;border:1px solid transparent;border-radius:5px;background:#7651bb;box-shadow:none}
 .scratch-topbar-search:focus-within{background:#6d48b4;border-color:#b59ae8;box-shadow:0 0 0 2px #ffffff20}
+.scratch-topbar-search[data-current="page"]{border-color:#b59ae8;background:#6d48b4}
 .scratch-topbar-search button{flex:0 0 42px;width:42px;height:40px;margin:0;padding:0;border:0;background:transparent url("https://scratch.mit.edu/images/nav-search-glass.png") no-repeat center center;background-size:16px 16px;cursor:pointer;box-shadow:none}
 .scratch-topbar-search input{display:block;flex:1;min-width:0;height:40px;margin:0;padding:0 12px 0 0;border:0!important;outline:0!important;border-radius:0;background:transparent!important;box-shadow:none!important;color:#fff;font:400 16px/1.2 "Helvetica Neue",Helvetica,Arial,sans-serif}
 .scratch-topbar-search input::placeholder{color:#e8defa;opacity:1}
