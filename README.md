@@ -30,13 +30,14 @@ Explore Scratch is an unofficial, responsive web application for exploring publi
 - **User lookup** — open `users.html` to search for a Scratch username and view its public profile.
 - **Profile comments** — display public comments on a Scratch profile, including authors, avatars, content, available timestamps, replies, and paginated loading.
 - **Profile details** — display the account name, avatar, join date, country, bio, and status when those fields are available.
+- **Public activity feed** — proxy Scratch's legacy user-activity HTML endpoint and render linked activity entries with timestamps and SVG icons when public data is available.
 - **Shared projects** — browse project thumbnails and titles in a horizontal carousel or open the dedicated all-projects page.
 - **Project detail viewer** — open project cards in a dedicated detail page with the official Scratch iframe player, instructions, notes and credits, author information, public statistics, and a comments feed with lazy-loaded replies.
 - **Project keyword search** — query Scratch's public `/search/projects` endpoint, display project cards, and load more results.
 - **Featured page** — the same featured collections are also accessible at `featured.html`; user lookup stays separate at `users.html`.
 - **Message count lookup** — request the count endpoint and show a count when the API returns a readable value.
 - **Responsive interface** — layouts adapt to desktop and mobile screens, with 4:3 project thumbnails.
-- **Account Profile & Settings** — a Scratch 3-style, purple/neutral account layout with saved accent-color and color-intensity preferences across pages; no green theme preset.
+- **Appearance Settings** — a narrower Scratch-style settings page with saved accent-color preferences and a range slider whose actual track follows the selected theme color.
 - **Same-origin API proxy** — Vercel Functions forward requests to Scratch's API to work around browser CORS restrictions.
 - **No frontend framework or build step** — the interface is built with HTML, CSS, and plain JavaScript.
 
@@ -85,7 +86,7 @@ These are the app's own same-origin endpoints. They forward requests to Scratch;
 | --- | --- |
 | `GET /api/featured` | Retrieve featured community content from `/proxy/featured`. |
 | `GET /api/scratch?type=user&username={username}` | Retrieve a public user profile. |
-| `GET /api/scratch?type=activity&username={username}` | Request a user's activity feed. Availability depends on Scratch's API response. |
+| `GET /api/activity?username={username}&max=40` | Proxy Scratch's public legacy activity-feed HTML endpoint for parsing into linked activity entries. |
 | `GET /api/users/{username}/projects?limit=25&offset=0` | Retrieve shared projects with pagination parameters. |
 | `GET /api/projects/{id}` | Retrieve a public Scratch project’s metadata, instructions, description, and statistics. |
 | `GET /api/comments?username={username}&projectId={id}&limit=20&offset=0` | Retrieve public project comments. Add `replies=1&commentId={commentId}` to retrieve replies to one comment. |
@@ -108,6 +109,7 @@ The app uses a same-origin proxy for browser requests to avoid direct frontend C
 ```text
 .
 ├── api/
+│   ├── activity.js
 │   ├── comments.js
 │   ├── featured.js
 │   ├── projects/
