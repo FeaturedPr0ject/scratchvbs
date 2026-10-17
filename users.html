@@ -189,6 +189,7 @@ footer a{color:var(--blue-dark)}
 @media(max-width:520px){.cookie-notice{left:12px;right:12px;bottom:12px;width:auto;padding:15px}.cookie-notice-inner{display:block}.cookie-actions{display:grid;grid-template-columns:1fr 1fr}.cookie-notice .cookie-button{white-space:normal;padding:8px 7px}}
 </style>
 <link rel="stylesheet" href="./styles/scratch-nav.css">
+<script src="./js/theme.js"></script>
 </head>
 <body>
 <header class="scratch-global-header">
@@ -216,6 +217,10 @@ footer a{color:var(--blue-dark)}
 <button class="sign-in-action" id="sign-in-continue" type="button">Continue with Scratch Auth</button>
 </div>
 <div id="sign-in-authenticated" hidden>
+<nav class="account-menu-links" aria-label="Account pages">
+<a id="account-profile-link" href="./account.html?tab=profile">Profile</a>
+<a href="./account.html?tab=settings">Settings</a>
+</nav>
 <p id="sign-in-welcome">Signed in</p>
 <button class="sign-in-action" id="sign-in-out" type="button">Sign out</button>
 </div>
