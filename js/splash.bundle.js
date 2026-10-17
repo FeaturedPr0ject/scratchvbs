@@ -202,7 +202,7 @@
             addProfile(user, items, activities, messageCount);
             status.textContent = "";
             status.className = "status";
-            history.replaceState(null, "", "?user=" + encodeURIComponent(user.username));
+            history.replaceState(null, "", "?username=" + encodeURIComponent(user.username));
             addProjects(items, user.username);
         } catch (error) {
             status.textContent = errorMessage(error);
@@ -216,6 +216,7 @@
         event.preventDefault();
         search(input.value);
     });
-    const initial = new URLSearchParams(window.location.search).get("user");
+    const queryParams = new URLSearchParams(window.location.search);
+    const initial = queryParams.get("username") || queryParams.get("user") || queryParams.get("users");
     if (initial) { input.value = initial; search(initial); }
 })();
