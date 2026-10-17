@@ -26,12 +26,13 @@ Explore Scratch is an unofficial, responsive web application for exploring publi
 
 ## Features
 
-- **User lookup** — search for a Scratch username and view its public profile.
+- **Featured homepage** — the root page displays Featured Projects, Featured Studios, and Scratch Design Studio.
+- **User lookup** — open `users.html` to search for a Scratch username and view its public profile.
 - **Profile details** — display the account name, avatar, join date, country, bio, and status when those fields are available.
 - **Shared projects** — browse project thumbnails and titles in a horizontal carousel or open the dedicated all-projects page.
 - **Project detail viewer** — open project cards in a dedicated detail page with the official Scratch iframe player, instructions, notes and credits, author information, and public statistics.
-- **Project keyword search** — query Scratch's public `/search/projects` endpoint, display project cards, load more results, and inspect/copy the JSON response.
-- **Separate Featured page** — browse Featured Projects, Featured Studios, and Scratch Design Studio in the dedicated `featured.html` page, separate from user lookup.
+- **Project keyword search** — query Scratch's public `/search/projects` endpoint, display project cards, and load more results.
+- **Featured page** — the same featured collections are also accessible at `featured.html`; user lookup stays separate at `users.html`.
 - **Message count lookup** — request the count endpoint and show a count when the API returns a readable value.
 - **Responsive interface** — layouts adapt to desktop and mobile screens, with 4:3 project thumbnails.
 - **Same-origin API proxy** — Vercel Functions forward requests to Scratch's API to work around browser CORS restrictions.
@@ -41,9 +42,9 @@ Explore Scratch is an unofficial, responsive web application for exploring publi
 
 Try the live site:
 
-**[scratch-model-realtime.vercel.app](https://scratch-model-realtime.vercel.app/)**
+**[Featured homepage](https://scratch-model-realtime.vercel.app/)** · [User lookup](https://scratch-model-realtime.vercel.app/users.html) · [Search projects](https://scratch-model-realtime.vercel.app/search.html)
 
-To search for a user, enter a Scratch username such as `ConeUi`. You can also open a user's shared projects directly through the site's **View all** link.
+To search for a user, open **Users** and enter a Scratch username such as `ConeUi`. You can also open a user's shared projects directly through the site's **View all** link.
 
 ## Tech Stack
 
@@ -62,7 +63,8 @@ The browser calls endpoints hosted on the same origin as the application. The co
 
 ```text
 Browser
-  ├── Profile lookup ───────────> /api/scratch?type=user&username=ConeUi
+  ├── Homepage Featured ────────> index.html → /api/featured
+  ├── User lookup ──────────────> users.html → /api/scratch?type=user&username=ConeUi
   ├── Featured page ────────────> featured.html → /api/featured
   ├── Shared projects ──────────> /api/users/ConeUi/projects
   └── Message count ────────────> /api/users/ConeUi/messages/count
@@ -134,6 +136,7 @@ The app uses a same-origin proxy for browser requests to avoid direct frontend C
 ├── project.html
 ├── projects.html
 ├── search.html
+├── users.html
 ├── LICENSE
 └── README.md
 ```
