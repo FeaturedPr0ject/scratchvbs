@@ -30,7 +30,7 @@ Explore Scratch is an unofficial, responsive web application for exploring publi
 - **User lookup** — open `users.html` to search for a Scratch username and view its public profile.
 - **Profile details** — display the account name, avatar, join date, country, bio, and status when those fields are available.
 - **Shared projects** — browse project thumbnails and titles in a horizontal carousel or open the dedicated all-projects page.
-- **Project detail viewer** — open project cards in a dedicated detail page with the official Scratch iframe player, instructions, notes and credits, author information, and public statistics.
+- **Project detail viewer** — open project cards in a dedicated detail page with the official Scratch iframe player, instructions, notes and credits, author information, public statistics, and a comments feed with lazy-loaded replies.
 - **Project keyword search** — query Scratch's public `/search/projects` endpoint, display project cards, and load more results.
 - **Featured page** — the same featured collections are also accessible at `featured.html`; user lookup stays separate at `users.html`.
 - **Message count lookup** — request the count endpoint and show a count when the API returns a readable value.
@@ -86,6 +86,7 @@ These are the app's own same-origin endpoints. They forward requests to Scratch;
 | `GET /api/scratch?type=activity&username={username}` | Request a user's activity feed. Availability depends on Scratch's API response. |
 | `GET /api/users/{username}/projects?limit=25&offset=0` | Retrieve shared projects with pagination parameters. |
 | `GET /api/projects/{id}` | Retrieve a public Scratch project’s metadata, instructions, description, and statistics. |
+| `GET /api/comments?username={username}&projectId={id}&limit=20&offset=0` | Retrieve public project comments. Add `replies=1&commentId={commentId}` to retrieve replies to one comment. |
 | `GET /api/search/projects?q={query}&limit=20&offset=0` | Proxy public Scratch project keyword search and return its JSON response. |
 | `GET /api/users/{username}/messages/count` | Request the public message-count endpoint. The returned format and availability are controlled by Scratch. |
 
@@ -104,6 +105,7 @@ The app uses a same-origin proxy for browser requests to avoid direct frontend C
 ```text
 .
 ├── api/
+│   ├── comments.js
 │   ├── featured.js
 │   ├── projects/
 │   │   └── [id].js
@@ -120,6 +122,7 @@ The app uses a same-origin proxy for browser requests to avoid direct frontend C
 │   ├── auth.js
 │   ├── common.bundle.js
 │   ├── cookie-consent.js
+│   ├── comments.js
 │   ├── featured.js
 │   ├── project-search.js
 │   ├── project-view.js
