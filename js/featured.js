@@ -1,0 +1,124 @@
+(function () {
+    "use strict";
+
+    const root = document.getElementById("featured-sections");
+    if (!root) return;
+
+    function create(tag, className, text) {
+        const node = document.createElement(tag);
+        if (className) node.className = className;
+        if (text !== undefined) node.textContent = text;
+        return node;
+    }
+
+    function absoluteUrl(value) {
+        if (!value) return "";
+        return value.startsWith("//") ? "https:" + value : value;
+    }
+
+    function renderSection(title, items, kind, studioId) {
+        if (!Array.isArray(items) || items.length === 0) return;
+
+        const section = create("section", "featured-section");
+        const header = create("div", "featured-header");
+        header.appendChild(create("h2", "", title));
+
+        if (studioId) {
+            const visit = create("a", "featured-visit", "Visit the studio");
+            visit.href = "https://scratch.mit.edu/studios/" + encodeURIComponent(studioId) + "/";
+            visit.target = "_blank";
+            visit.rel = "noopener noreferrer";
+            header.appendChild(visit);
+        } else {
+            header.appendChild(create("span", "featured-source", ""));
+        }
+
+        const body = create("div", "featured-body");
+        const previous = create("button", "featured-arrow", "‹");
+        previous.type = "button";
+        previous.setAttribute("aria-label", "Scroll " + title + " backward");
+        const viewport = create("div", "featured-viewport");
+        const track = create("div", "featured-track");
+        const next = create("button", "featured-arrow", "›");
+        next.type = "button";
+        next.setAttribute("aria-label", "Scroll " + title + " forward");
+
+        items.forEach(function (item) {
+            const card = create("a", "featured-card");
+            const isStudio = kind === "studio";
+            const destination = isStudio
+                ? "https://scratch.mit.edu/studios/" + encodeURIComponent(item.id) + "/"
+                : "https://scratch.mit.edu/projects/" + encodeURIComponent(item.id) + "/";
+            card.href = destination;
+            card.target = "_blank";
+            card.rel = "noopener noreferrer";
+
+            const image = create("img", "featured-thumbnail");
+            image.src = absoluteUrl(item.thumbnail_url);
+            image.alt = item.title || title;
+            image.loading = "lazy";
+            image.onerror = function () {
+                image.onerror = null;
+                image.removeAttribute("src");
+                image.alt = "Thumbnail unavailable";
+            };
+            card.appendChild(image);
+            card.appendChild(create("span", "featured-title", item.title || "Untitled"));
+            if (item.creator) card.appendChild(create("span", "featured-creator", item.creator));
+            track.appendChild(card);
+        });
+
+        viewport.appendChild(track);
+        body.append(previous, viewport, next);
+        section.append(header, body);
+        root.appendChild(section);
+
+        function updateButtons() {
+            previous.disabled = track.scrollLeft <= 2;
+            next.disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 2;
+        }
+
+        previous.addEventListener("click", function () {
+            track.scrollBy({ left: -Math.max(300, track.clientWidth * 0.8), behavior: "smooth" });
+        });
+        next.addEventListener("click", function () {
+            track.scrollBy({ left: Math.max(300, track.clientWidth * 0.8), behavior: "smooth" });
+        });
+        track.addEventListener("scroll", updateButtons, { passive: true });
+        window.addEventListener("resize", updateButtons);
+        requestAnimationFrame(updateButtons);
+    }
+
+    async function load() {
+        try {
+            const response = await fetch("/api/featured", {
+                headers: { "Accept": "application/json" }
+            });
+            if (!response.ok) throw new Error("HTTP_" + response.status);
+            const data = await response.json();
+
+            root.replaceChildren();
+
+            renderSection("Featured Projects", data.community_featured_projects, "project");
+            renderSection("Featured Studios", data.community_featured_studios, "studio");
+
+            const studioProjects = Array.isArray(data.scratch_design_studio) ? data.scratch_design_studio : [];
+            const galleryTitle = studioProjects.find(function (item) { return item.gallery_title; });
+            const studioId = (studioProjects.find(function (item) { return item.gallery_id; }) || {}).gallery_id;
+            renderSection(
+                "Scratch Design Studio" + (galleryTitle && galleryTitle.gallery_title ? " - " + galleryTitle.gallery_title : ""),
+                studioProjects,
+                "project",
+                studioId
+            );
+
+            if (!root.children.length) {
+                root.appendChild(create("p", "featured-error", "No featured content is available right now."));
+            }
+        } catch (error) {
+            root.replaceChildren(create("p", "featured-error", "Featured content is temporarily unavailable."));
+        }
+    }
+
+    load();
+})();
