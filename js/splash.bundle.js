@@ -86,9 +86,7 @@
         const wip = firstSharedProject;
         if (wip) {
             const wipLink = element("a", "wip-project");
-            wipLink.href = api.projectUrl(wip.id);
-            wipLink.target = "_blank";
-            wipLink.rel = "noopener noreferrer";
+            wipLink.href = "./project.html?id=" + encodeURIComponent(wip.id);
             const wipImage = element("img");
             wipImage.src = api.thumbnailUrl(wip.id);
             wipImage.alt = wip.title || "Project";
@@ -151,9 +149,7 @@
         items.forEach(function (project) {
             const card = element("article", "project-card");
             const imageLink = element("a", "project-image-link");
-            imageLink.href = api.projectUrl(project.id);
-            imageLink.target = "_blank";
-            imageLink.rel = "noopener noreferrer";
+            imageLink.href = "./project.html?id=" + encodeURIComponent(project.id);
             const image = element("img", "project-image");
             image.src = api.thumbnailUrl(project.id);
             image.alt = project.title || "Scratch project";
