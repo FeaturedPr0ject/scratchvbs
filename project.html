@@ -48,8 +48,8 @@ button{font:inherit;cursor:pointer}
 .detail-empty{color:#78849a;font-style:italic}
 .project-stats{display:flex;flex-wrap:wrap;align-items:center;gap:clamp(14px,2vw,28px);margin-top:14px}
 .stat{display:flex;align-items:center;gap:8px;color:#536579;font-size:17px;font-weight:700}
-.stat-icon{font-size:24px;line-height:1;color:#6d7180}
-.stat-date{font-size:14px;font-weight:400;color:#697181;margin-left:auto}
+.stat-icon{display:block;width:20px;height:20px;object-fit:contain;flex:0 0 auto}.action-icon,.utility-icon{display:block;width:20px;height:20px;object-fit:contain;flex:0 0 auto}
+.stat-date{display:flex;align-items:center;gap:7px;font-size:14px;font-weight:400;color:#697181;margin-left:auto}.stat-date .stat-icon{width:18px;height:18px}
 .project-utilities{display:flex;align-items:center;justify-content:flex-end;gap:8px;flex-wrap:wrap;margin-top:12px}
 .utility-button{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:39px;padding:8px 13px;border:0;border-radius:24px;color:#fff;background:var(--purple);font-size:13px;font-weight:700;text-decoration:none;white-space:nowrap}
 .utility-button:hover{background:var(--purple-dark);color:#fff;text-decoration:none}
@@ -65,7 +65,7 @@ button{font:inherit;cursor:pointer}
 <header class="site-header">
 <nav class="site-nav" aria-label="Main navigation">
 <a class="site-logo" href="./" aria-label="Scratch Explorer home"><img src="https://scratch.mit.edu/images/logo_sm.png" alt=""><span>Explore Scratch</span></a>
-<a class="back-link" href="./">← Explore</a>
+<a class="back-link" href="./">Explore</a>
 </nav>
 </header>
 <main class="project-wrap">
@@ -79,8 +79,8 @@ button{font:inherit;cursor:pointer}
 </div>
 </div>
 <div class="project-actions">
-<a id="project-remix" class="action-button action-remix" href="https://scratch.mit.edu/projects/1391552209/remix/" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">⟳</span> Remix</a>
-<a id="project-editor" class="action-button action-editor" href="https://scratch.mit.edu/projects/1391552209/editor/" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">⤢</span> See inside</a>
+<a id="project-remix" class="action-button action-remix" href="https://scratch.mit.edu/projects/1391552209/remix/" target="_blank" rel="noopener noreferrer"><img class="action-icon" src="https://scratch.mit.edu/svgs/project/remix-white.svg" alt=""> Remix</a>
+<a id="project-editor" class="action-button action-editor" href="https://scratch.mit.edu/projects/1391552209/editor/" target="_blank" rel="noopener noreferrer"><img class="action-icon" src="https://scratch.mit.edu/svgs/project/see-inside-white.svg" alt=""> See inside</a>
 </div>
 </section>
 
@@ -105,20 +105,20 @@ button{font:inherit;cursor:pointer}
 </div>
 
 <section class="project-stats" aria-label="Project statistics">
-<div class="stat"><span class="stat-icon" aria-hidden="true">♡</span><span id="stat-loves">—</span></div>
-<div class="stat"><span class="stat-icon" aria-hidden="true">☆</span><span id="stat-favorites">—</span></div>
-<div class="stat"><span class="stat-icon" aria-hidden="true">◉</span><span id="stat-remixes">—</span></div>
-<div class="stat"><span class="stat-icon" aria-hidden="true">●</span><span id="stat-views">—</span></div>
-<div class="stat-date" id="project-shared"></div>
+<div class="stat"><img class="stat-icon" src="https://scratch.mit.edu/svgs/project/love-gray.svg" alt=""><span id="stat-loves">—</span></div>
+<div class="stat"><img class="stat-icon" src="https://scratch.mit.edu/svgs/project/fav-gray.svg" alt=""><span id="stat-favorites">—</span></div>
+<div class="stat"><img class="stat-icon" src="https://scratch.mit.edu/svgs/project/remix-gray.svg" alt=""><span id="stat-remixes">—</span></div>
+<div class="stat"><img class="stat-icon" src="https://scratch.mit.edu/svgs/project/views-gray.svg" alt=""><span id="stat-views">—</span></div>
+<div class="stat-date"><img class="stat-icon" src="https://scratch.mit.edu/svgs/project/revised-date-gray.svg" alt=""><span id="project-shared"></span></div>
 </section>
 <div class="project-utilities">
-<a class="utility-button" id="project-report" href="https://scratch.mit.edu/projects/1391552209/" target="_blank" rel="noopener noreferrer">⚑ Report on Scratch</a>
-<a class="utility-button" id="project-add-studio" href="https://scratch.mit.edu/projects/1391552209/" target="_blank" rel="noopener noreferrer">＋ Add to Studio</a>
-<button class="utility-button" id="copy-project-link" type="button">↗ Copy Link</button>
+<a class="utility-button" id="project-report" href="https://scratch.mit.edu/projects/1391552209/" target="_blank" rel="noopener noreferrer"><img class="utility-icon" src="https://scratch.mit.edu/svgs/project/report-white.svg" alt=""> Report on Scratch</a>
+<a class="utility-button" id="project-add-studio" href="https://scratch.mit.edu/projects/1391552209/" target="_blank" rel="noopener noreferrer"><img class="utility-icon" src="https://scratch.mit.edu/svgs/project/studio-add-white.svg" alt=""> Add to Studio</a>
+<button class="utility-button" id="copy-project-link" type="button"><img class="utility-icon" src="https://scratch.mit.edu/svgs/project/copy-link-white.svg" alt=""> Copy Link</button>
 </div>
 <p class="utility-status" id="utility-status" role="status" aria-live="polite"></p>
-<p class="project-disclaimer">Scratch projects are hosted and run by Scratch. Scratch Explorer is an independent community project and is not affiliated with or endorsed by the Scratch Team.</p>
-<a class="back-bottom" href="./">← Back to Scratch Explorer</a>
+<p class="project-disclaimer">Scratch projects are hosted and run by Scratch. Project icon artwork loads from Scratch’s public SVG assets. Scratch Explorer is an independent community project and is not affiliated with or endorsed by the Scratch Team.</p>
+<a class="back-bottom" href="./">Back to Scratch Explorer</a>
 </main>
 <script src="./js/common.bundle.js"></script>
 <script src="./js/project-view.js"></script>
