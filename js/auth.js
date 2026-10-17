@@ -6,6 +6,8 @@
     const accountLabel = document.getElementById("scratch-account-label");
     const accountAvatar = document.getElementById("scratch-account-avatar");
     const panel = document.getElementById("sign-in-panel");
+    const panelTitle = document.getElementById("account-panel-title") || (panel && panel.querySelector("h2"));
+    const accountProfileLink = document.getElementById("account-profile-link");
     const anonymous = document.getElementById("sign-in-anonymous");
     const authenticated = document.getElementById("sign-in-authenticated");
     const welcome = document.getElementById("sign-in-welcome");
@@ -76,6 +78,8 @@
         } else {
             toggle.textContent = label;
         }
+        if (panelTitle) panelTitle.textContent = currentUser ? "Account" : "Sign in";
+        if (accountProfileLink) accountProfileLink.href = "./account.html?tab=profile";
         toggle.setAttribute("aria-label", currentUser ? "Account: " + currentUser : "Sign in");
         if (accountAvatar) {
             if (currentUser) {
@@ -100,7 +104,7 @@
     toggle.addEventListener("click", function () {
         setPanelOpen(panel.hidden);
         if (!panel.hidden) {
-            const firstButton = currentUser ? signOutButton : continueButton;
+            const firstButton = currentUser ? (accountProfileLink || signOutButton) : continueButton;
             if (firstButton) firstButton.focus({ preventScroll: true });
         }
     });
