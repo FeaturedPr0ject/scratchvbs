@@ -8,6 +8,7 @@
     const status = document.getElementById("status");
     const profile = document.getElementById("profile");
     const projects = document.getElementById("projects");
+    const rawJson = document.getElementById("raw-json");
     const projectHeading = document.getElementById("project-heading");
 
     document.title = i18n.t("title");
@@ -142,16 +143,30 @@
         status.className = "status loading";
         profile.replaceChildren();
         projects.replaceChildren();
+        rawJson.replaceChildren();
         form.querySelector("button").disabled = true;
 
         try {
             const user = await api.getUser(clean);
-            const items = await api.getProjects(user.username, 12);
             addProfile(user);
-            addProjects(items);
+
+            const details = element("details", "json-details");
+            const summary = element("summary", "", "View raw API JSON");
+            const json = element("pre");
+            json.textContent = JSON.stringify(user, null, 2);
+            details.append(summary, json);
+            rawJson.appendChild(details);
+
             status.textContent = "";
             status.className = "status";
             history.replaceState(null, "", "?user=" + encodeURIComponent(user.username));
+
+            try {
+                const items = await api.getProjects(user.username, 12);
+                addProjects(items);
+            } catch (projectError) {
+                projects.replaceChildren(element("p", "muted empty-projects", i18n.t("noProjects")));
+            }
         } catch (error) {
             status.textContent = errorMessage(error);
             status.className = "status error";
