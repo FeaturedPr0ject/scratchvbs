@@ -44,6 +44,10 @@
         return request("?type=activity&username=" + encode(username));
     }
 
+    function getMessageCount(username) {
+        return requestUrl("/api/users/" + encode(username) + "/messages/count");
+    }
+
     function getProject(projectId) {
         return request("/projects/" + encode(projectId));
     }
@@ -69,6 +73,7 @@
         getUser: getUser,
         getProjects: getProjects,
         getActivity: getActivity,
+        getMessageCount: getMessageCount,
         getProject: getProject,
         avatarUrl: avatarUrl,
         thumbnailUrl: thumbnailUrl,
