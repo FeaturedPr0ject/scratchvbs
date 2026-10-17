@@ -186,6 +186,7 @@
         if (!clean) return input.focus();
         status.textContent = i18n.t("loading");
         status.className = "status loading";
+        if (window.ScratchProfileComments) window.ScratchProfileComments.reset();
         profile.replaceChildren();
         projects.replaceChildren();
         userProjects.classList.remove("is-visible");
@@ -204,6 +205,7 @@
                 if (Number.isFinite(count) && count >= 0) messageCount = count;
             } catch (error) {}
             addProfile(user, items, activities, messageCount);
+            if (window.ScratchProfileComments) window.ScratchProfileComments.load(user.username);
             status.textContent = "";
             status.className = "status";
             history.replaceState(null, "", "?username=" + encodeURIComponent(user.username));
