@@ -21,6 +21,10 @@ html{scroll-behavior:smooth}
 header{background:#855cd6;color:white;padding:10px 18px 12px;border-bottom:4px solid #6941a5}
 .wrap{width:min(100% - 28px,1000px);margin:0 auto}
 .brand{display:flex;align-items:center;justify-content:space-between;gap:12px}.brand>div:not(.sign-in-wrap){min-width:0;flex:1}.sign-in-wrap{margin-left:auto;flex-shrink:0}
+.brand-nav{display:flex;align-items:center;gap:5px;flex:0 0 auto}
+.brand-nav a{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:8px 12px;border:1px solid transparent;border-radius:8px;color:#fff;font-size:14px;font-weight:700;text-decoration:none;white-space:nowrap}
+.brand-nav a:hover{background:#ffffff19;text-decoration:none}
+.brand-nav a[aria-current="page"]{background:#ffffff22;border-color:#ffffff5c}
 .sign-in-wrap{position:relative;flex:0 0 auto;z-index:100}
 .sign-in-link{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:8px 18px;border:1px solid #ffffff70;border-radius:9px;color:#fff;background:transparent;font:inherit;font-weight:700;font-size:15px;line-height:1.25;cursor:pointer;white-space:nowrap;transition:background .15s ease,border-color .15s ease}
 .sign-in-link:hover{background:#ffffff20;border-color:#fff}
@@ -76,6 +80,7 @@ footer{padding:20px 0 28px;color:var(--muted);font-size:12px;text-align:center}
 footer a{color:var(--blue-dark)}
 @media(max-width:700px){header{padding:10px 14px 16px}.brand-mark{width:76px;height:56px}.project-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.profile-card{flex-wrap:wrap}.profile-card .button{width:100%}.search-row{flex-direction:column}.search-row button{width:100%}}
 @media(max-width:430px){.project-grid{grid-template-columns:1fr}.project-card{display:block}.project-image-link{height:auto;aspect-ratio:4 / 3;min-height:0}.project-content{padding:12px}.project-stats{font-size:11px}.avatar{width:72px;height:72px}}
+@media(max-width:700px){.brand{flex-wrap:wrap}.brand>div:not(.sign-in-wrap){flex:1;min-width:120px}.brand-nav{order:3;width:100%;justify-content:center}.brand-nav a{padding:7px 10px;font-size:13px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;scroll-behavior:auto!important}}
 
 .profile-shell{background:#fff;border:1px solid #ddd;border-radius:10px;box-shadow:0 2px 4px #00000012;margin:24px 0 20px;overflow:hidden}
@@ -157,7 +162,7 @@ footer a{color:var(--blue-dark)}
 <body>
 <header>
 <div class="wrap">
-<div class="brand"><img class="brand-mark" src="https://scratch.mit.edu/images/logo_sm.png" alt="Scratch" onerror="this.onerror=null;this.src='https://scratch.mit.edu/images/logo.png'"><div><h1 id="page-title">Scratch Explorer</h1><p id="page-subtitle">Explore public Scratch profiles and projects.</p></div><div class="sign-in-wrap">
+<div class="brand"><img class="brand-mark" src="https://scratch.mit.edu/images/logo_sm.png" alt="Scratch" onerror="this.onerror=null;this.src='https://scratch.mit.edu/images/logo.png'"><div><h1 id="page-title">Scratch Explorer</h1><p id="page-subtitle">Explore public Scratch profiles and projects.</p></div><nav class="brand-nav" aria-label="Main navigation"><a href="./" aria-current="page">Explore Users</a><a href="./featured.html">Featured</a></nav><div class="sign-in-wrap">
 <button class="sign-in-link" id="sign-in-toggle" type="button" aria-expanded="false" aria-controls="sign-in-panel">Sign in</button>
 <section class="sign-in-panel" id="sign-in-panel" aria-label="Sign in" hidden>
 <h2>Sign in</h2>
@@ -190,14 +195,13 @@ footer a{color:var(--blue-dark)}
 <div class="project-carousel-head"><h2 id="project-heading">Shared Projects</h2><a id="view-all-projects" href="#">View all</a></div>
 <div class="project-carousel-body"><button id="projects-prev" class="carousel-arrow" type="button" aria-label="Previous projects">‹</button><div class="project-viewport"><div id="projects" class="project-grid"></div></div><button id="projects-next" class="carousel-arrow" type="button" aria-label="Next projects">›</button></div>
 </section>
-<div id="featured-sections" class="featured-sections" aria-label="Featured Scratch community content"><p class="featured-loading">Loading featured content…</p></div>
 </main>
-<footer><div class="wrap">Uses the public <a href="https://api.scratch.mit.edu/" target="_blank" rel="noopener noreferrer">Scratch API</a>. Featured content is loaded from the <a href="https://api.scratch.mit.edu/proxy/featured" target="_blank" rel="noopener noreferrer">Featured API</a>. Not affiliated with or endorsed by Scratch.</div></footer>
+<footer><div class="wrap">Uses the public <a href="https://api.scratch.mit.edu/" target="_blank" rel="noopener noreferrer">Scratch API</a> to explore public user profiles and shared projects. Not affiliated with or endorsed by Scratch.</div></footer>
 <section class="cookie-notice" id="cookie-notice" aria-label="Cookie preferences" aria-describedby="cookie-notice-copy" hidden>
 <div class="cookie-notice-inner">
 <div class="cookie-notice-copy">
 <h2>Cookies &amp; browser storage</h2>
-<p id="cookie-notice-copy">We use a small preference cookie to remember your choice and essential browser storage for this tab's sign-in state. This site does not use advertising or analytics cookies. <a href="./cookies.html">Learn more</a></p>
+<p id="cookie-notice-copy">We use a small preference cookie to remember your choice and browser storage for your sign-in username. This site does not use advertising or analytics cookies. <a href="./cookies.html">Learn more</a></p>
 </div>
 </div>
 <div class="cookie-actions">
@@ -209,7 +213,6 @@ footer a{color:var(--blue-dark)}
 <script src="./js/common.bundle.js"></script>
 <script src="./js/api-data.js"></script>
 <script src="./js/splash.intl.js"></script>
-<script src="./js/featured.js"></script>
 <script src="./js/splash.bundle.js"></script>
 <script src="./js/auth.js"></script>
 </body>
