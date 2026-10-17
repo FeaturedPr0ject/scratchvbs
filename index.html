@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#855cd6">
 <meta name="description" content="Explore public Scratch profiles and projects.">
-<title>Scratch Explorer</title>
+<title>Explore Scratch</title>
 <link rel="stylesheet" href="./styles/normalize.min.css">
 <link rel="stylesheet" href="./styles/common.css">
 <style>
@@ -18,12 +18,12 @@ html{scroll-behavior:smooth}
 ::-webkit-scrollbar-thumb{background:linear-gradient(180deg,#9b79e7,#7445c4);border:2px solid #eee8f8;border-radius:10px}
 ::-webkit-scrollbar-thumb:hover{background:linear-gradient(180deg,#855cd6,#6034ad)}
 ::-webkit-scrollbar-corner{background:#eee8f8}
-header{background:#855cd6;color:white;padding:12px 18px 18px;border-bottom:4px solid #6941a5}
+header{background:#855cd6;color:white;padding:10px 18px 12px;border-bottom:4px solid #6941a5}
 .wrap{width:min(100% - 28px,1000px);margin:0 auto}
-.brand{display:flex;align-items:center;gap:12px}
+.brand{display:flex;align-items:center;justify-content:flex-start;gap:12px}.brand>div{min-width:0}
 .brand-mark{width:94px;height:68px;object-fit:contain;display:block;flex:0 0 auto;filter:drop-shadow(0 2px 3px #38206b55)}
-h1{font-size:clamp(26px,5vw,38px);line-height:1.15;margin:0;letter-spacing:-.04em}
-header p{margin:12px 0 0;color:#f1f5ff}
+h1{font-size:clamp(22px,3.2vw,31px);line-height:1.15;margin:0;letter-spacing:-.035em;font-weight:800}
+header p{margin:5px 0 0;color:#f1f5ff;font-size:14px}
 .search-panel{background:var(--surface);padding:18px;border:1px solid var(--line);border-radius:12px;box-shadow:0 2px 0 #00000008;margin-top:-20px;position:relative}
 label{display:block;font-weight:700;font-size:14px;margin-bottom:8px}
 .search-row{display:flex;gap:10px}
@@ -96,6 +96,29 @@ footer a{color:var(--blue-dark)}
 .project-stats{display:none}
 .project-button{display:none}
 .project-author{font-size:12px;color:#777;margin:0}
+.user-projects{display:none}
+.user-projects.is-visible{display:block}
+.featured-sections{display:grid;gap:22px;margin:26px 0 30px}
+.featured-section{background:#fff;border:1px solid #d8d8d8;border-radius:10px;box-shadow:0 2px 4px #0000000d;overflow:hidden;min-width:0}
+.featured-header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:9px 22px;background:#f3f3f3;border-bottom:1px solid #ddd}
+.featured-header h2{font-size:20px;line-height:1.3;margin:0;color:#536579}
+.featured-visit{font-size:14px;color:#855cd6;text-decoration:none;white-space:nowrap}
+.featured-visit:hover{text-decoration:underline}
+.featured-body{display:flex;align-items:center;gap:8px;padding:12px 10px}
+.featured-arrow{flex:0 0 30px;width:30px;min-width:30px;min-height:36px;height:36px;padding:0;border:2px solid #c6c6c6;border-radius:50%;background:#fff;color:#aaa;font-size:22px;line-height:1}
+.featured-arrow:hover{border-color:#855cd6;background:#f4efff;color:#855cd6}
+.featured-arrow:disabled{opacity:.35;cursor:default}
+.featured-viewport{min-width:0;flex:1;overflow:hidden}
+.featured-track{display:flex;gap:26px;overflow-x:auto;scrollbar-width:none;scroll-behavior:smooth;padding:0 2px 4px}
+.featured-track::-webkit-scrollbar{display:none}
+.featured-card{flex:0 0 162px;min-width:0;color:#855cd6;text-decoration:none;overflow:hidden}
+.featured-card:hover .featured-title{text-decoration:underline}
+.featured-thumbnail{display:block;width:100%;aspect-ratio:1/1;object-fit:cover;border:1px solid #ddd;background:#f2f2f2}
+.featured-title{display:block;font-size:16px;line-height:1.25;font-weight:700;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.featured-creator{display:block;font-size:14px;line-height:1.25;color:#855cd6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.featured-loading,.featured-error{padding:16px 22px;color:#777;font-size:14px}
+.featured-source{font-size:12px}
+@media(max-width:700px){header{padding:8px 14px 10px}.brand-mark{width:76px;height:56px}.brand{gap:10px}.featured-header{padding:9px 12px}.featured-header h2{font-size:17px}.featured-body{gap:4px;padding:8px 5px}.featured-arrow{flex-basis:25px;width:25px;min-width:25px;height:30px;min-height:30px;font-size:18px}.featured-track{gap:14px}.featured-card{flex-basis:138px}.featured-title{font-size:14px}.featured-creator{font-size:12px}}
 @media(max-width:800px){.profile-columns{grid-template-columns:1fr 1fr}.profile-column:last-child{grid-column:1/-1;border-top:1px solid #ddd}.profile-column:nth-child(2){border-right:0}.project-card{flex-basis:calc((100% - 52px)/3)}}
 @media(max-width:520px){.profile-columns{grid-template-columns:1fr}.profile-column,.profile-column:nth-child(2),.profile-column:last-child{border-right:0;border-top:1px solid #ddd;grid-column:auto}.profile-top{align-items:flex-start;padding:12px}.profile-top .avatar{width:54px;height:54px}.project-card{flex-basis:calc((100% - 26px)/2)}.project-carousel-body{gap:4px;padding:8px}.carousel-arrow{min-width:20px;font-size:25px}}
 </style>
@@ -117,15 +140,17 @@ footer a{color:var(--blue-dark)}
 <main class="wrap">
 <p id="status" class="status" role="status" aria-live="polite">Search for a Scratch username to get started.</p>
 <div id="profile"></div>
-<section class="project-carousel">
+<div id="featured-sections" class="featured-sections" aria-label="Featured Scratch community content"><p class="featured-loading">Loading featured content…</p></div>
+<section class="project-carousel user-projects" id="user-projects">
 <div class="project-carousel-head"><h2 id="project-heading">Shared Projects</h2><a id="view-all-projects" href="#">View all</a></div>
 <div class="project-carousel-body"><button id="projects-prev" class="carousel-arrow" type="button" aria-label="Previous projects">‹</button><div class="project-viewport"><div id="projects" class="project-grid"></div></div><button id="projects-next" class="carousel-arrow" type="button" aria-label="Next projects">›</button></div>
 </section>
 </main>
-<footer><div class="wrap">Uses the public <a href="https://api.scratch.mit.edu/" target="_blank" rel="noopener noreferrer">Scratch API</a>. Not affiliated with or endorsed by Scratch.</div></footer>
+<footer><div class="wrap">Uses the public <a href="https://api.scratch.mit.edu/" target="_blank" rel="noopener noreferrer">Scratch API</a>. Featured content is loaded from the <a href="https://api.scratch.mit.edu/proxy/featured" target="_blank" rel="noopener noreferrer">Featured API</a>. Not affiliated with or endorsed by Scratch.</div></footer>
 <script src="./js/common.bundle.js"></script>
 <script src="./js/api-data.js"></script>
 <script src="./js/splash.intl.js"></script>
+<script src="./js/featured.js"></script>
 <script src="./js/splash.bundle.js"></script>
 </body>
 </html>
