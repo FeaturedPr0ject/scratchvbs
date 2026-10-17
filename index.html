@@ -20,7 +20,7 @@ html{scroll-behavior:smooth}
 ::-webkit-scrollbar-corner{background:#eee8f8}
 header{background:#855cd6;color:white;padding:10px 18px 12px;border-bottom:4px solid #6941a5}
 .wrap{width:min(100% - 28px,1000px);margin:0 auto}
-.brand{display:flex;align-items:center;justify-content:flex-start;gap:12px}.brand>div{min-width:0}
+.brand{display:flex;align-items:center;justify-content:space-between;gap:12px}.brand>div{min-width:0;flex:1}.sign-in-link{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:8px 18px;border:1px solid #ffffff70;border-radius:9px;color:#fff;font-weight:700;font-size:15px;text-decoration:none;white-space:nowrap;transition:background .15s ease,border-color .15s ease}.sign-in-link:hover{background:#ffffff20;border-color:#fff}.sign-in-link:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .brand-mark{width:94px;height:68px;object-fit:contain;display:block;flex:0 0 auto;filter:drop-shadow(0 2px 3px #38206b55)}
 h1{font-size:clamp(22px,3.2vw,31px);line-height:1.15;margin:0;letter-spacing:-.035em;font-weight:800}
 header p{margin:5px 0 0;color:#f1f5ff;font-size:14px}
@@ -129,7 +129,7 @@ footer a{color:var(--blue-dark)}
 <body>
 <header>
 <div class="wrap">
-<div class="brand"><img class="brand-mark" src="https://scratch.mit.edu/images/logo_sm.png" alt="Scratch" onerror="this.onerror=null;this.src='https://scratch.mit.edu/images/logo.png'"><div><h1 id="page-title">Scratch Explorer</h1><p id="page-subtitle">Explore public Scratch profiles and projects.</p></div></div>
+<div class="brand"><img class="brand-mark" src="https://scratch.mit.edu/images/logo_sm.png" alt="Scratch" onerror="this.onerror=null;this.src='https://scratch.mit.edu/images/logo.png'"><div><h1 id="page-title">Scratch Explorer</h1><p id="page-subtitle">Explore public Scratch profiles and projects.</p></div><a class="sign-in-link" href="https://scratch.mit.edu/login/" target="_blank" rel="noopener noreferrer" aria-label="Sign in to Scratch">Sign in</a></div>
 </div>
 </header>
 <div class="wrap">
