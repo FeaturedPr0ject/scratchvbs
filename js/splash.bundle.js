@@ -54,7 +54,7 @@
         return i18n.t("error");
     }
 
-    function addProfile(user, items, activities, messageCount) {
+    function addProfile(user, sharedProjects, activities, messageCount) {
         profile.replaceChildren();
         const shell = element("section", "profile-shell");
         const top = element("div", "profile-top");
@@ -82,8 +82,7 @@
 
         const wipColumn = element("section", "profile-column");
         wipColumn.appendChild(element("h2", "", i18n.locale === "vi" ? "Dự án đang làm" : "Work In Progress"));
-        const sharedProjects = Array.isArray(items) ? items : [];
-        const firstSharedProject = sharedProjects.length ? sharedProjects[0] : null;
+        const firstSharedProject = Array.isArray(sharedProjects) && sharedProjects.length ? sharedProjects[0] : null;
         const wip = firstSharedProject;
         if (wip) {
             const wipLink = element("a", "wip-project");
@@ -93,6 +92,8 @@
             const wipImage = element("img");
             wipImage.src = api.thumbnailUrl(wip.id);
             wipImage.alt = wip.title || "Project";
+            wipImage.width = 480;
+            wipImage.height = 360;
             wipLink.appendChild(wipImage);
             wipLink.appendChild(element("div", "", wip.title || "Untitled project"));
             wipColumn.appendChild(wipLink);
@@ -156,6 +157,8 @@
             const image = element("img", "project-image");
             image.src = api.thumbnailUrl(project.id);
             image.alt = project.title || "Scratch project";
+            image.width = 480;
+            image.height = 360;
             image.loading = "lazy";
             image.onerror = function () { image.removeAttribute("src"); };
             imageLink.appendChild(image);
