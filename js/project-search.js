@@ -19,6 +19,7 @@
     let totalCount = null;
     let loading = false;
     let resultCount = 0;
+    let hasMore = false;
     let lastPayload = null;
 
     const params = new URLSearchParams(window.location.search);
@@ -118,8 +119,7 @@
     }
 
     function updateLoadMore() {
-        const canLoadMore = resultCount > 0 &&
-            (totalCount !== null ? nextOffset < totalCount : resultCount >= nextOffset);
+        const canLoadMore = resultCount > 0 && hasMore;
         loadMoreButton.hidden = !canLoadMore;
         loadMoreButton.disabled = loading;
     }
@@ -201,6 +201,7 @@
             nextOffset += projects.length;
             const foundTotal = getTotal(payload);
             if (foundTotal !== null) totalCount = foundTotal;
+            hasMore = totalCount !== null ? nextOffset < totalCount : projects.length >= PAGE_SIZE;
 
             setStatus(projects.length
                 ? "Loaded " + projects.length + " project" + (projects.length === 1 ? "" : "s") + " from Scratch."
