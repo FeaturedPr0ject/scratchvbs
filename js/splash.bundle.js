@@ -82,7 +82,9 @@
 
         const wipColumn = element("section", "profile-column");
         wipColumn.appendChild(element("h2", "", i18n.locale === "vi" ? "Dự án đang làm" : "Work In Progress"));
-        const wip = items && items[0];
+        const sharedProjects = Array.isArray(items) ? items : [];
+        const firstSharedProject = sharedProjects.length ? sharedProjects[0] : null;
+        const wip = firstSharedProject;
         if (wip) {
             const wipLink = element("a", "wip-project");
             wipLink.href = api.projectUrl(wip.id);
