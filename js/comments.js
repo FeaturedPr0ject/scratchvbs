@@ -66,8 +66,14 @@
         return svg;
     }
 
+    function decodeHtmlEntities(value) {
+        const decoder = document.createElement("textarea");
+        decoder.innerHTML = String(value || "");
+        return decoder.value;
+    }
+
     function addLinkedContent(target, text) {
-        const raw = String(text || "");
+        const raw = decodeHtmlEntities(text);
         const tokenPattern = /https?:\/\/[^\s]+|@[a-zA-Z0-9_-]{1,30}/g;
         let cursor = 0;
         let match;
