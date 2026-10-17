@@ -101,6 +101,35 @@ footer a{color:var(--blue-dark)}
 .activity-icon{color:#666;min-width:17px;font-size:15px}
 .activity-time{font-size:11px;color:#888;margin-top:3px}
 .project-carousel{background:#fff;border:1px solid #ddd;border-radius:10px;box-shadow:0 2px 4px #00000012;overflow:hidden}
+.profile-comments{margin:0 0 20px;background:#eaf1ff;border:1px solid #d7e3fb;border-radius:10px;padding:16px}
+.profile-comments[hidden]{display:none!important}
+.profile-comments-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+.profile-comments-head h2{margin:0;color:#536579;font-size:20px;line-height:1.3}
+.profile-comments-count{color:#78869b;font-size:13px;font-weight:400;margin-left:5px}
+.profile-comments-refresh,.profile-comments-more{display:inline-flex;align-items:center;justify-content:center;min-height:36px;padding:8px 13px;border:1px solid #d0dcf5;border-radius:8px;background:#fff;color:#855cd6;font-size:13px;font-weight:700;cursor:pointer}
+.profile-comments-refresh:hover,.profile-comments-more:hover{background:#f5f1ff;border-color:#bba7ed}
+.profile-comments-refresh:disabled,.profile-comments-more:disabled{opacity:.55;cursor:wait}
+.profile-comments-status{margin:0 0 12px;color:#75839b;font-size:13px}
+.profile-comments-status:empty{display:none}
+.profile-comments-status.error{color:#a33c4a}
+.profile-comments-list{display:grid;gap:16px}
+.profile-comment{display:grid;grid-template-columns:48px minmax(0,1fr);gap:12px;align-items:start;min-width:0}
+.profile-comment-avatar-link{display:block;width:48px;height:48px;overflow:hidden;border:1px solid #c9d9f7;border-radius:5px;background:#dce8fb}
+.profile-comment-avatar{display:block;width:100%;height:100%;object-fit:cover}
+.profile-comment-main{min-width:0}
+.profile-comment-author{display:inline-block;margin:0 0 4px;color:#855cd6;font-size:14px;font-weight:700;line-height:1.25;overflow-wrap:anywhere}
+.profile-comment-bubble{position:relative;padding:12px 11px 9px;border:1px solid #dedede;border-radius:8px;background:#fff;color:#50627d;min-width:0}
+.profile-comment-bubble:before{content:"";position:absolute;top:-6px;left:10px;width:10px;height:10px;background:#fff;border-left:1px solid #dedede;border-top:1px solid #dedede;transform:rotate(45deg)}
+.profile-comment-content{position:relative;white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word;font-size:14px;line-height:1.5}
+.profile-comment-content a{color:#855cd6;overflow-wrap:anywhere}
+.profile-comment-meta{display:flex;align-items:center;justify-content:flex-end;gap:12px;margin-top:10px;min-height:16px}
+.profile-comment-time{color:#94a0b4;font-size:11px;line-height:1.2;margin-right:auto}
+.profile-comment-replies{display:grid;gap:14px;margin:15px 0 0 14px;padding-left:15px;border-left:2px solid #d4e2fb}
+.profile-comment-replies:empty{display:none}
+.profile-comment-empty{padding:20px 14px;border:1px dashed #cad9f3;border-radius:8px;background:#f4f7ff;color:#7b89a1;text-align:center;font-size:14px}
+.profile-comments-more-wrap{display:flex;justify-content:center;margin:18px 0 0}
+@media(max-width:520px){.profile-comments{padding:12px}.profile-comments-head h2{font-size:18px}.profile-comment{grid-template-columns:38px minmax(0,1fr);gap:9px}.profile-comment-avatar-link{width:38px;height:38px}.profile-comment-bubble{padding:10px 9px 8px}.profile-comment-content{font-size:13px}.profile-comment-replies{margin-left:6px;padding-left:10px}}
+
 .project-carousel-head{display:flex;align-items:center;justify-content:space-between;padding:10px 22px;background:#f7f7f7;border-bottom:1px solid #ddd}
 .project-carousel-head h2{font-size:17px;margin:0;color:#444}
 .project-carousel-head a{color:#855cd6;text-decoration:none;font-size:14px}
@@ -206,6 +235,15 @@ footer a{color:var(--blue-dark)}
 <main class="wrap">
 <p id="status" class="status" role="status" aria-live="polite">Search for a Scratch username to get started.</p>
 <div id="profile"></div>
+<section class="profile-comments" id="profile-comments" aria-labelledby="profile-comments-title" hidden>
+<div class="profile-comments-head">
+<h2 id="profile-comments-title">Profile Comments <span class="profile-comments-count" id="profile-comments-count"></span></h2>
+<button class="profile-comments-refresh" id="profile-comments-refresh" type="button">Refresh</button>
+</div>
+<p class="profile-comments-status" id="profile-comments-status" role="status" aria-live="polite"></p>
+<div class="profile-comments-list" id="profile-comments-list"></div>
+<div class="profile-comments-more-wrap"><button class="profile-comments-more" id="profile-comments-more" type="button" hidden>Load more comments</button></div>
+</section>
 <section class="project-carousel user-projects" id="user-projects">
 <div class="project-carousel-head"><h2 id="project-heading">Shared Projects</h2><a id="view-all-projects" href="#">View all</a></div>
 <div class="project-carousel-body"><button id="projects-prev" class="carousel-arrow" type="button" aria-label="Previous projects">‹</button><div class="project-viewport"><div id="projects" class="project-grid"></div></div><button id="projects-next" class="carousel-arrow" type="button" aria-label="Next projects">›</button></div>
@@ -227,6 +265,7 @@ footer a{color:var(--blue-dark)}
 <script src="./js/cookie-consent.js"></script>
 <script src="./js/common.bundle.js"></script>
 <script src="./js/api-data.js"></script>
+<script src="./js/profile-comments.js"></script>
 <script src="./js/splash.intl.js"></script>
 <script src="./js/splash.bundle.js"></script>
 <script src="./js/auth.js"></script>
