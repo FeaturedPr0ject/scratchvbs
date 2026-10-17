@@ -3,8 +3,8 @@
 
     const messages = {
         en: {
-            title: "Scratch Explorer",
-            subtitle: "Explore public Scratch profiles and projects.",
+            title: "Explore Scratch",
+            subtitle: "Find public Scratch profiles and projects.",
             searchLabel: "Scratch username",
             searchPlaceholder: "Enter a Scratch username",
             searchButton: "Find user",
@@ -50,7 +50,7 @@
         }
     };
 
-    const locale = (navigator.language || "en").toLowerCase().startsWith("vi") ? "vi" : "en";
+    const locale = "en";
 
     global.ScratchI18n = {
         locale: locale,
