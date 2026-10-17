@@ -1,0 +1,137 @@
+(function () {
+    "use strict";
+
+    const api = window.ScratchAPI;
+    const params = new URLSearchParams(window.location.search);
+    const defaultProjectId = "1391552209";
+    const projectId = String(params.get("id") || defaultProjectId).trim();
+    const idIsValid = /^\d{1,20}$/.test(projectId);
+
+    const title = document.getElementById("project-title");
+    const author = document.getElementById("project-author");
+    const thumbnail = document.getElementById("project-thumb");
+    const iframe = document.getElementById("project-embed");
+    const instructions = document.getElementById("project-instructions");
+    const description = document.getElementById("project-description");
+    const status = document.getElementById("project-status");
+    const utilityStatus = document.getElementById("utility-status");
+
+    function setText(id, value) {
+        const element = document.getElementById(id);
+        if (element) element.textContent = value;
+    }
+
+    function formatCount(value) {
+        const number = Number(value);
+        return Number.isFinite(number) && number >= 0 ? Math.floor(number).toLocaleString() : "0";
+    }
+
+    function formatDate(value) {
+        if (!value) return "";
+        const date = new Date(value);
+        if (Number.isNaN(date.getTime())) return "";
+        return date.toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric" });
+    }
+
+    function setProjectLinks(id) {
+        const scratchUrl = "https://scratch.mit.edu/projects/" + encodeURIComponent(id) + "/";
+        document.getElementById("project-remix").href = scratchUrl + "remix/";
+        document.getElementById("project-editor").href = scratchUrl + "editor/";
+        document.getElementById("project-report").href = scratchUrl;
+        document.getElementById("project-add-studio").href = scratchUrl;
+        iframe.src = scratchUrl + "embed";
+        thumbnail.src = api.thumbnailUrl(id);
+    }
+
+    function showMetadataUnavailable(message) {
+        status.textContent = message;
+        status.className = "detail-empty";
+        title.textContent = "Scratch project " + projectId;
+        instructions.textContent = "Project instructions could not be loaded. You can still try the embedded project below.";
+        description.textContent = "Project notes and credits could not be loaded.";
+    }
+
+    async function loadProject() {
+        if (!idIsValid) {
+            status.textContent = "Invalid project ID. Open a Scratch project link to view it here.";
+            status.className = "detail-empty";
+            title.textContent = "Project unavailable";
+            instructions.textContent = "The project ID must contain only numbers.";
+            description.textContent = "";
+            iframe.src = "about:blank";
+            return;
+        }
+
+        setProjectLinks(projectId);
+        document.title = "Scratch Project " + projectId + " | Scratch Explorer";
+
+        try {
+            const project = await api.getProject(projectId);
+            if (!project || String(project.id) !== projectId) {
+                showMetadataUnavailable("Scratch returned an unexpected project response.");
+                return;
+            }
+
+            const projectTitle = String(project.title || "Untitled project");
+            title.textContent = projectTitle;
+            document.title = projectTitle + " | Scratch Explorer";
+
+            if (project.author && project.author.username) {
+                const username = String(project.author.username);
+                author.textContent = username;
+                author.href = api.profileUrl(username);
+            } else {
+                author.textContent = "Unknown Scratch user";
+                author.removeAttribute("href");
+            }
+
+            thumbnail.src = project.images && (project.images["282x218"] || project.images["project"]) || api.thumbnailUrl(projectId);
+            thumbnail.onerror = function () {
+                thumbnail.onerror = null;
+                thumbnail.src = api.thumbnailUrl(projectId);
+            };
+            thumbnail.alt = projectTitle + " thumbnail";
+
+            const instructionText = typeof project.instructions === "string" ? project.instructions.trim() : "";
+            const descriptionText = typeof project.description === "string" ? project.description.trim() : "";
+            instructions.textContent = instructionText || "No instructions provided for this project.";
+            instructions.classList.toggle("detail-empty", !instructionText);
+            description.textContent = descriptionText || "No notes or credits provided for this project.";
+            description.classList.toggle("detail-empty", !descriptionText);
+
+            const stats = project.stats && typeof project.stats === "object" ? project.stats : {};
+            setText("stat-loves", formatCount(stats.loves));
+            setText("stat-favorites", formatCount(stats.favorites));
+            setText("stat-remixes", formatCount(stats.remixes));
+            setText("stat-views", formatCount(stats.views));
+            setText("project-shared", project.history && project.history.shared ? "© " + formatDate(project.history.shared) : "");
+
+            status.textContent = "";
+            status.hidden = true;
+        } catch (error) {
+            showMetadataUnavailable(
+                error.message === "NOT_FOUND" || error.message === "HTTP_404"
+                    ? "This Scratch project could not be found or is not public."
+                    : "Project details are temporarily unavailable. The embedded player may still work."
+            );
+        }
+    }
+
+    document.getElementById("copy-project-link").addEventListener("click", async function () {
+        const currentUrl = window.location.href;
+        try {
+            await navigator.clipboard.writeText(currentUrl);
+            utilityStatus.textContent = "Project link copied.";
+        } catch (error) {
+            utilityStatus.textContent = "Copy unavailable here. Copy the page URL from your browser address bar.";
+        }
+    });
+
+    function reloadEmbed() {
+        iframe.src = iframe.src;
+    }
+
+    document.getElementById("green-flag").addEventListener("click", reloadEmbed);
+    document.getElementById("restart-project").addEventListener("click", reloadEmbed);
+    loadProject();
+})();
