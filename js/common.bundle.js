@@ -40,8 +40,61 @@
         return requestUrl("/api/users/" + encode(username) + "/projects?limit=" + count + "&offset=0");
     }
 
-    function getActivity(username) {
-        return request("?type=activity&username=" + encode(username));
+    async function getActivity(username) {
+        const response = await fetch("/api/activity?username=" + encode(username) + "&max=40", {
+            method: "GET",
+            headers: { "Accept": "text/html" }
+        });
+        const markup = await response.text();
+        if (!response.ok) {
+            throw new Error("ACTIVITY_HTTP_" + response.status);
+        }
+
+        const documentFragment = new DOMParser().parseFromString(markup, "text/html");
+        const rows = Array.from(documentFragment.querySelectorAll("li"));
+        const knownTypes = [
+            ["is now following the studio", "studio-follow"],
+            ["was promoted to manager of", "studio-manager"],
+            ["became a curator of", "studio-curator"],
+            ["shared the project", "project-share"],
+            ["is now following", "user-follow"],
+            ["favorited", "project-favorite"],
+            ["loved", "project-love"],
+            ["remixed", "project-remix"],
+            ["joined scratch", "scratch-join"],
+            ["added", "studio-add"]
+        ];
+
+        return rows.map(function (row) {
+            const contentNode = row.querySelector("div");
+            const timeNode = row.querySelector("span.time, .time");
+            if (!contentNode || !timeNode) return null;
+
+            const title = String(contentNode.textContent || "").replace(/\\s+/g, " ").trim();
+            const lowerTitle = title.toLowerCase();
+            const matchedType = knownTypes.find(function (entry) {
+                return lowerTitle.includes(entry[0]);
+            });
+            const anchors = Array.from(contentNode.querySelectorAll("a"));
+            let targetUrl = "";
+            if (anchors.length) {
+                const target = anchors[anchors.length - 1].getAttribute("href") || "";
+                try {
+                    const resolved = new URL(target, "https://scratch.mit.edu/");
+                    if (resolved.protocol === "https:" && (resolved.hostname === "scratch.mit.edu" || resolved.hostname.endsWith(".scratch.mit.edu"))) {
+                        targetUrl = resolved.href;
+                    }
+                } catch (error) {}
+            }
+
+            return {
+                type: matchedType ? matchedType[1] : "activity",
+                title: title || "Scratch activity",
+                message: title || "Scratch activity",
+                time: String(timeNode.textContent || "").replace(/\\s+/g, " ").trim(),
+                url: targetUrl
+            };
+        }).filter(Boolean).slice(0, 6);
     }
 
     function getMessageCount(username) {
