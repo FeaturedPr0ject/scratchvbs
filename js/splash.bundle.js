@@ -10,6 +10,7 @@
     const projects = document.getElementById("projects");
     const projectHeading = document.getElementById("project-heading");
     const viewAll = document.getElementById("view-all-projects");
+    const userProjects = document.getElementById("user-projects");
     let carouselOffset = 0;
     let projectCount = 0;
 
@@ -133,6 +134,7 @@
     }
 
     function addProjects(items, username) {
+        userProjects.classList.add("is-visible");
         projects.replaceChildren();
         projects.style.transform = "translateX(0)";
         carouselOffset = 0;
@@ -181,6 +183,7 @@
         status.className = "status loading";
         profile.replaceChildren();
         projects.replaceChildren();
+        userProjects.classList.remove("is-visible");
         form.querySelector("button").disabled = true;
         try {
             const result = await window.ScratchData.fetchUser(clean);
