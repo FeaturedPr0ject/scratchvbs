@@ -3,6 +3,8 @@
 
     const wrap = document.querySelector(".sign-in-wrap");
     const toggle = document.getElementById("sign-in-toggle");
+    const accountLabel = document.getElementById("scratch-account-label");
+    const accountAvatar = document.getElementById("scratch-account-avatar");
     const panel = document.getElementById("sign-in-panel");
     const anonymous = document.getElementById("sign-in-anonymous");
     const authenticated = document.getElementById("sign-in-authenticated");
@@ -31,9 +33,54 @@
         status.textContent = message;
     }
 
+    let avatarRequestUser = "";
+
+    async function loadAccountAvatar(username) {
+        if (!accountAvatar || !username) return;
+        avatarRequestUser = username;
+        accountAvatar.hidden = true;
+
+        try {
+            const response = await fetch("/api/scratch?type=user&username=" + encodeURIComponent(username), {
+                headers: { "Accept": "application/json" }
+            });
+            if (!response.ok) throw new Error("PROFILE_UNAVAILABLE");
+            const user = await response.json();
+            if (avatarRequestUser !== username || currentUser !== username) return;
+            const images = user && user.profile && user.profile.images;
+            const source = images && (images["90x90"] || images["60x60"] || images["55x55"] || images["32x32"]);
+            if (typeof source !== "string" || !source) throw new Error("AVATAR_UNAVAILABLE");
+
+            accountAvatar.onerror = function () {
+                accountAvatar.onerror = null;
+                accountAvatar.hidden = true;
+            };
+            accountAvatar.src = source;
+            accountAvatar.alt = username + " avatar";
+            accountAvatar.hidden = false;
+        } catch (error) {
+            if (avatarRequestUser === username) accountAvatar.hidden = true;
+        }
+    }
+
     function renderUser() {
-        toggle.textContent = currentUser || "Sign in";
+        const label = currentUser || "Sign in";
+        if (accountLabel) {
+            accountLabel.textContent = label;
+        } else {
+            toggle.textContent = label;
+        }
         toggle.setAttribute("aria-label", currentUser ? "Account: " + currentUser : "Sign in");
+        if (accountAvatar) {
+            if (currentUser) {
+                loadAccountAvatar(currentUser);
+            } else {
+                avatarRequestUser = "";
+                accountAvatar.hidden = true;
+                accountAvatar.removeAttribute("src");
+                accountAvatar.alt = "";
+            }
+        }
         anonymous.hidden = Boolean(currentUser);
         authenticated.hidden = !currentUser;
         welcome.textContent = currentUser ? "Signed in as " + currentUser : "";
