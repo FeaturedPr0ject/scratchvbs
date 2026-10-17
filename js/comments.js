@@ -68,8 +68,14 @@
 
     function decodeHtmlEntities(value) {
         const decoder = document.createElement("textarea");
-        decoder.innerHTML = String(value || "");
-        return decoder.value;
+        let decoded = String(value || "");
+        for (let i = 0; i < 3; i += 1) {
+            decoder.innerHTML = decoded;
+            const next = decoder.value;
+            if (next === decoded) break;
+            decoded = next;
+        }
+        return decoded;
     }
 
     function addLinkedContent(target, text) {
