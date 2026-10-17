@@ -14,7 +14,10 @@
     const saveButton = document.getElementById("account-save-settings");
     const resetButton = document.getElementById("account-reset-settings");
     const settingsStatus = document.getElementById("account-settings-status");
-    const savedUsername = localStorage.getItem("scratchExplorerUsername") || "";
+    let savedUsername = "";
+    try {
+        savedUsername = localStorage.getItem("scratchExplorerUsername") || "";
+    } catch (error) {}
     const usernamePattern = /^[a-zA-Z0-9_-]{1,30}$/;
 
     let selectedSettings = window.ScratchExplorerTheme
