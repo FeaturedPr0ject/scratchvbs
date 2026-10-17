@@ -68,6 +68,8 @@
                 const image = node("img", "project-image");
                 image.src = api.thumbnailUrl(project.id);
                 image.alt = project.title || "Scratch project";
+                image.width = 480;
+                image.height = 360;
                 image.loading = "lazy";
                 image.onerror = function () {
                     image.removeAttribute("src");
