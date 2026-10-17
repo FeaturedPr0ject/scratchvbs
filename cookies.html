@@ -17,6 +17,7 @@ a{color:#6941a5}
 @media(max-width:480px){body{padding:10px}main{padding:20px}}
 </style>
 <link rel="stylesheet" href="./styles/scratch-nav.css">
+<script src="./js/theme.js"></script>
 </head>
 <body>
 <header class="scratch-global-header">
@@ -44,6 +45,10 @@ a{color:#6941a5}
 <button class="sign-in-action" id="sign-in-continue" type="button">Continue with Scratch Auth</button>
 </div>
 <div id="sign-in-authenticated" hidden>
+<nav class="account-menu-links" aria-label="Account pages">
+<a id="account-profile-link" href="./account.html?tab=profile">Profile</a>
+<a href="./account.html?tab=settings">Settings</a>
+</nav>
 <p id="sign-in-welcome">Signed in</p>
 <button class="sign-in-action" id="sign-in-out" type="button">Sign out</button>
 </div>
