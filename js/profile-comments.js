@@ -83,8 +83,20 @@
         return value;
     }
 
+    function decodeHtmlEntities(value) {
+        const decoder = document.createElement("textarea");
+        let decoded = String(value || "");
+        for (let i = 0; i < 3; i += 1) {
+            decoder.innerHTML = decoded;
+            const next = decoder.value;
+            if (next === decoded) break;
+            decoded = next;
+        }
+        return decoded;
+    }
+
     function appendLinkedText(target, rawText) {
-        const text = String(rawText || "").replace(/\u00a0/g, " ");
+        const text = decodeHtmlEntities(rawText).replace(/\u00a0/g, " ");
         const pattern = /https?:\/\/[^\s]+|@[a-zA-Z0-9_-]{1,30}/g;
         let cursor = 0;
         let match;
