@@ -133,7 +133,7 @@
         projects.style.transform = "translateX(0)";
         carouselOffset = 0;
         projectCount = Array.isArray(items) ? items.length : 0;
-        viewAll.href = api.profileUrl(username) + "projects/";
+        viewAll.href = "https://api.scratch.mit.edu/users/" + encodeURIComponent(username) + "/projects/";
         if (!projectCount) {
             projects.appendChild(element("p", "muted empty-projects", i18n.t("noProjects")));
             return;
