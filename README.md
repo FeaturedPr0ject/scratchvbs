@@ -28,7 +28,7 @@ Explore Scratch is an unofficial, responsive web application for exploring publi
 
 - **User lookup** — search for a Scratch username and view its public profile.
 - **Profile details** — display the account name, avatar, join date, country, bio, and status when those fields are available.
-- **Shared projects** — browse project thumbnails and titles in a horizontal carousel or open the dedicated all-projects page.
+- **Project detail viewer** — open project cards in a dedicated detail page with the official Scratch iframe player, instructions, notes and credits, author information, and public statistics.
 - **Featured community content** — load Featured Projects, Featured Studios, and Scratch Design Studio sections from Scratch's featured endpoint.
 - **Message count lookup** — request the count endpoint and show a count when the API returns a readable value.
 - **Responsive interface** — layouts adapt to desktop and mobile screens, with 4:3 project thumbnails.
@@ -81,6 +81,7 @@ These are the app's own same-origin endpoints. They forward requests to Scratch;
 | `GET /api/scratch?type=user&username={username}` | Retrieve a public user profile. |
 | `GET /api/scratch?type=activity&username={username}` | Request a user's activity feed. Availability depends on Scratch's API response. |
 | `GET /api/users/{username}/projects?limit=25&offset=0` | Retrieve shared projects with pagination parameters. |
+| `GET /api/projects/{id}` | Retrieve a public Scratch project’s metadata, instructions, description, and statistics. |
 | `GET /api/users/{username}/messages/count` | Request the public message-count endpoint. The returned format and availability are controlled by Scratch. |
 
 ### Example: Scratch's public API
@@ -99,6 +100,8 @@ The app uses a same-origin proxy for browser requests to avoid direct frontend C
 .
 ├── api/
 │   ├── featured.js
+│   ├── projects/
+│   │   └── [id].js
 │   ├── scratch.js
 │   └── users/
 │       └── [username]/
@@ -107,15 +110,20 @@ The app uses a same-origin proxy for browser requests to avoid direct frontend C
 │               └── count.js
 ├── js/
 │   ├── api-data.js
+│   ├── auth.js
 │   ├── common.bundle.js
+│   ├── cookie-consent.js
 │   ├── featured.js
+│   ├── project-view.js
 │   ├── projects-page.js
 │   ├── splash.bundle.js
 │   └── splash.intl.js
 ├── styles/
 │   ├── common.css
 │   └── normalize.min.css
+├── cookies.html
 ├── index.html
+├── project.html
 ├── projects.html
 ├── LICENSE
 └── README.md
