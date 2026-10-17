@@ -17,8 +17,14 @@
     let currentUser = "";
 
     try {
-        const savedUser = sessionStorage.getItem("scratchExplorerUsername") || "";
-        if (usernamePattern.test(savedUser)) currentUser = savedUser;
+        const savedUser = localStorage.getItem("scratchExplorerUsername") ||
+            sessionStorage.getItem("scratchExplorerUsername") ||
+            "";
+        if (usernamePattern.test(savedUser)) {
+            currentUser = savedUser;
+            localStorage.setItem("scratchExplorerUsername", currentUser);
+        }
+        sessionStorage.removeItem("scratchExplorerUsername");
     } catch (error) {}
 
     function setStatus(message) {
@@ -70,6 +76,7 @@
     signOutButton.addEventListener("click", function () {
         currentUser = "";
         try {
+            localStorage.removeItem("scratchExplorerUsername");
             sessionStorage.removeItem("scratchExplorerUsername");
         } catch (error) {}
         renderUser();
@@ -83,7 +90,8 @@
 
         currentUser = username;
         try {
-            sessionStorage.setItem("scratchExplorerUsername", currentUser);
+            localStorage.setItem("scratchExplorerUsername", currentUser);
+            sessionStorage.removeItem("scratchExplorerUsername");
         } catch (error) {}
 
         renderUser();
