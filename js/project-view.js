@@ -9,7 +9,7 @@
 
     const title = document.getElementById("project-title");
     const author = document.getElementById("project-author");
-    const thumbnail = document.getElementById("project-thumb");
+    const authorAvatar = document.getElementById("author-avatar");
     const iframe = document.getElementById("project-embed");
     const instructions = document.getElementById("project-instructions");
     const description = document.getElementById("project-description");
@@ -40,7 +40,7 @@
         document.getElementById("project-report").href = scratchUrl;
         document.getElementById("project-add-studio").href = scratchUrl;
         iframe.src = scratchUrl + "embed";
-        thumbnail.src = api.thumbnailUrl(id);
+        authorAvatar.src = "https://scratch.mit.edu/images/avatars/default.png";
     }
 
     function showMetadataUnavailable(message) {
@@ -80,17 +80,18 @@
                 const username = String(project.author.username);
                 author.textContent = username;
                 author.href = api.profileUrl(username);
+                authorAvatar.src = api.avatarUrl(username, 60);
+                authorAvatar.alt = username + " Scratch avatar";
+                authorAvatar.onerror = function () {
+                    authorAvatar.onerror = null;
+                    authorAvatar.src = "https://scratch.mit.edu/images/avatars/default.png";
+                };
             } else {
                 author.textContent = "Unknown Scratch user";
                 author.removeAttribute("href");
+                authorAvatar.src = "https://scratch.mit.edu/images/avatars/default.png";
+                authorAvatar.alt = "Scratch author avatar";
             }
-
-            thumbnail.src = project.images && (project.images["282x218"] || project.images["project"]) || api.thumbnailUrl(projectId);
-            thumbnail.onerror = function () {
-                thumbnail.onerror = null;
-                thumbnail.src = api.thumbnailUrl(projectId);
-            };
-            thumbnail.alt = projectTitle + " thumbnail";
 
             const instructionText = typeof project.instructions === "string" ? project.instructions.trim() : "";
             const descriptionText = typeof project.description === "string" ? project.description.trim() : "";
