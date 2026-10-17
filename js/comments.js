@@ -148,7 +148,7 @@
 
         const main = makeNode("div", "comment-main");
         const author = makeNode("a", "comment-author", authorInfo.username);
-        author.href = "./users.html?user=" + encodeURIComponent(authorInfo.username);
+        author.href = "./users.html?username=" + encodeURIComponent(authorInfo.username);
         author.target = "_blank";
         author.rel = "noopener noreferrer";
         main.appendChild(author);
