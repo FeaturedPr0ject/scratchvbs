@@ -30,7 +30,7 @@ Explore Scratch is an unofficial, responsive web application for exploring publi
 - **Profile details** — display the account name, avatar, join date, country, bio, and status when those fields are available.
 - **Shared projects** — browse project thumbnails and titles in a horizontal carousel or open the dedicated all-projects page.
 - **Project detail viewer** — open project cards in a dedicated detail page with the official Scratch iframe player, instructions, notes and credits, author information, and public statistics.
-- **Featured community content** — load Featured Projects, Featured Studios, and Scratch Design Studio sections from Scratch's featured endpoint.
+- **Separate Featured page** — browse Featured Projects, Featured Studios, and Scratch Design Studio in the dedicated `featured.html` page, separate from user lookup.
 - **Message count lookup** — request the count endpoint and show a count when the API returns a readable value.
 - **Responsive interface** — layouts adapt to desktop and mobile screens, with 4:3 project thumbnails.
 - **Same-origin API proxy** — Vercel Functions forward requests to Scratch's API to work around browser CORS restrictions.
@@ -62,7 +62,7 @@ The browser calls endpoints hosted on the same origin as the application. The co
 ```text
 Browser
   ├── Profile lookup ───────────> /api/scratch?type=user&username=ConeUi
-  ├── Featured content ─────────> /api/featured
+  ├── Featured page ────────────> featured.html → /api/featured
   ├── Shared projects ──────────> /api/users/ConeUi/projects
   └── Message count ────────────> /api/users/ConeUi/messages/count
                                       |
@@ -123,6 +123,7 @@ The app uses a same-origin proxy for browser requests to avoid direct frontend C
 │   ├── common.css
 │   └── normalize.min.css
 ├── cookies.html
+├── featured.html
 ├── index.html
 ├── project.html
 ├── projects.html
