@@ -33,6 +33,37 @@
         return date.toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric" });
     }
 
+    function setDefaultAvatar() {
+        authorAvatar.alt = "Default Scratch avatar";
+        authorAvatar.src = "https://uploads.scratch.mit.edu/get_image/user/default_90x90.png";
+        authorAvatar.onerror = function () {
+            authorAvatar.onerror = null;
+            authorAvatar.hidden = true;
+        };
+    }
+
+    async function loadAuthorAvatar(username) {
+        authorAvatar.hidden = false;
+        authorAvatar.alt = username + " Scratch avatar";
+
+        try {
+            const user = await api.getUser(username);
+            const images = user && user.profile && user.profile.images;
+            const avatar = images && (images["60x60"] || images["90x90"] || images["55x55"] || images["32x32"]);
+
+            if (typeof avatar === "string" && avatar) {
+                authorAvatar.onerror = function () {
+                    authorAvatar.onerror = null;
+                    setDefaultAvatar();
+                };
+                authorAvatar.src = avatar;
+                return;
+            }
+        } catch (error) {}
+
+        setDefaultAvatar();
+    }
+
     function setProjectLinks(id) {
         const scratchUrl = "https://scratch.mit.edu/projects/" + encodeURIComponent(id) + "/";
         document.getElementById("project-remix").href = scratchUrl + "remix/";
@@ -40,7 +71,7 @@
         document.getElementById("project-report").href = scratchUrl;
         document.getElementById("project-add-studio").href = scratchUrl;
         iframe.src = scratchUrl + "embed";
-        authorAvatar.src = "https://scratch.mit.edu/images/avatars/default.png";
+        setDefaultAvatar();
     }
 
     function showMetadataUnavailable(message) {
@@ -80,17 +111,11 @@
                 const username = String(project.author.username);
                 author.textContent = username;
                 author.href = api.profileUrl(username);
-                authorAvatar.src = api.avatarUrl(username, 60);
-                authorAvatar.alt = username + " Scratch avatar";
-                authorAvatar.onerror = function () {
-                    authorAvatar.onerror = null;
-                    authorAvatar.src = "https://scratch.mit.edu/images/avatars/default.png";
-                };
+                loadAuthorAvatar(username);
             } else {
                 author.textContent = "Unknown Scratch user";
                 author.removeAttribute("href");
-                authorAvatar.src = "https://scratch.mit.edu/images/avatars/default.png";
-                authorAvatar.alt = "Scratch author avatar";
+                setDefaultAvatar();
             }
 
             const instructionText = typeof project.instructions === "string" ? project.instructions.trim() : "";
