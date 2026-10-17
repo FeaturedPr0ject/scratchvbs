@@ -53,20 +53,28 @@
             card.target = "_blank";
             card.rel = "noopener noreferrer";
 
-            const image = create("img", kind === "studio" ? "featured-thumbnail featured-studio-thumbnail" : "featured-thumbnail");
-            image.src = absoluteUrl(item.thumbnail_url);
+            const media = create("span", "featured-media");
+            const image = create("img", "featured-thumbnail");
+            image.width = 480;
+            image.height = 360;
+            const fallbackThumbnail = item.type === "gallery"
+                ? "https://uploads.scratch.mit.edu/galleries/thumbnails/" + encodeURIComponent(item.id) + ".png"
+                : "https://uploads.scratch.mit.edu/projects/thumbnails/" + encodeURIComponent(item.id) + ".png";
+            image.src = absoluteUrl(item.thumbnail_url) || fallbackThumbnail;
             image.alt = item.title || title;
-            if (kind !== "studio") {
-                image.width = 480;
-                image.height = 360;
-            }
             image.loading = "lazy";
             image.onerror = function () {
-                image.onerror = null;
+                if (image.dataset.fallbackApplied !== "true" && image.src !== fallbackThumbnail) {
+                    image.dataset.fallbackApplied = "true";
+                    image.src = fallbackThumbnail;
+                    return;
+                }
                 image.removeAttribute("src");
                 image.alt = "Thumbnail unavailable";
+                media.classList.add("thumbnail-unavailable");
             };
-            card.appendChild(image);
+            media.appendChild(image);
+            card.appendChild(media);
             card.appendChild(create("span", "featured-title", item.title || "Untitled"));
             if (item.creator) card.appendChild(create("span", "featured-creator", item.creator));
             track.appendChild(card);
