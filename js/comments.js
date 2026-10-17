@@ -128,7 +128,7 @@
         article.dataset.commentId = commentId;
 
         const avatarLink = makeNode("a", "comment-avatar-link");
-        avatarLink.href = "./users.html?user=" + encodeURIComponent(authorInfo.username);
+        avatarLink.href = "./users.html?username=" + encodeURIComponent(authorInfo.username);
         avatarLink.target = "_blank";
         avatarLink.rel = "noopener noreferrer";
         avatarLink.setAttribute("aria-label", authorInfo.username + " Scratch profile");
