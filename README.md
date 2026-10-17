@@ -28,6 +28,7 @@ Explore Scratch is an unofficial, responsive web application for exploring publi
 
 - **Featured homepage** — the root page displays Featured Projects, Featured Studios, and Scratch Design Studio.
 - **User lookup** — open `users.html` to search for a Scratch username and view its public profile.
+- **Profile comments** — display public comments on a Scratch profile, including authors, avatars, content, available timestamps, replies, and paginated loading.
 - **Profile details** — display the account name, avatar, join date, country, bio, and status when those fields are available.
 - **Shared projects** — browse project thumbnails and titles in a horizontal carousel or open the dedicated all-projects page.
 - **Project detail viewer** — open project cards in a dedicated detail page with the official Scratch iframe player, instructions, notes and credits, author information, public statistics, and a comments feed with lazy-loaded replies.
@@ -87,6 +88,7 @@ These are the app's own same-origin endpoints. They forward requests to Scratch;
 | `GET /api/users/{username}/projects?limit=25&offset=0` | Retrieve shared projects with pagination parameters. |
 | `GET /api/projects/{id}` | Retrieve a public Scratch project’s metadata, instructions, description, and statistics. |
 | `GET /api/comments?username={username}&projectId={id}&limit=20&offset=0` | Retrieve public project comments. Add `replies=1&commentId={commentId}` to retrieve replies to one comment. |
+| `GET /api/profile-comments?username={username}&page=1` | Proxy the legacy Scratch profile-comments HTML endpoint for same-origin parsing. |
 | `GET /api/search/projects?q={query}&limit=20&offset=0` | Proxy public Scratch project keyword search and return its JSON response. |
 | `GET /api/users/{username}/messages/count` | Request the public message-count endpoint. The returned format and availability are controlled by Scratch. |
 
@@ -109,6 +111,7 @@ The app uses a same-origin proxy for browser requests to avoid direct frontend C
 │   ├── featured.js
 │   ├── projects/
 │   │   └── [id].js
+│   ├── profile-comments.js
 │   ├── search/
 │   │   └── projects.js
 │   ├── scratch.js
@@ -127,6 +130,7 @@ The app uses a same-origin proxy for browser requests to avoid direct frontend C
 │   ├── project-search.js
 │   ├── project-view.js
 │   ├── projects-page.js
+│   ├── profile-comments.js
 │   ├── splash.bundle.js
 │   └── splash.intl.js
 ├── styles/
