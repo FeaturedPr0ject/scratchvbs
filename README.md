@@ -30,6 +30,7 @@ Explore Scratch is an unofficial, responsive web application for exploring publi
 - **Profile details** — display the account name, avatar, join date, country, bio, and status when those fields are available.
 - **Shared projects** — browse project thumbnails and titles in a horizontal carousel or open the dedicated all-projects page.
 - **Project detail viewer** — open project cards in a dedicated detail page with the official Scratch iframe player, instructions, notes and credits, author information, and public statistics.
+- **Project keyword search** — query Scratch's public `/search/projects` endpoint, display project cards, load more results, and inspect/copy the JSON response.
 - **Separate Featured page** — browse Featured Projects, Featured Studios, and Scratch Design Studio in the dedicated `featured.html` page, separate from user lookup.
 - **Message count lookup** — request the count endpoint and show a count when the API returns a readable value.
 - **Responsive interface** — layouts adapt to desktop and mobile screens, with 4:3 project thumbnails.
@@ -83,6 +84,7 @@ These are the app's own same-origin endpoints. They forward requests to Scratch;
 | `GET /api/scratch?type=activity&username={username}` | Request a user's activity feed. Availability depends on Scratch's API response. |
 | `GET /api/users/{username}/projects?limit=25&offset=0` | Retrieve shared projects with pagination parameters. |
 | `GET /api/projects/{id}` | Retrieve a public Scratch project’s metadata, instructions, description, and statistics. |
+| `GET /api/search/projects?q={query}&limit=20&offset=0` | Proxy public Scratch project keyword search and return its JSON response. |
 | `GET /api/users/{username}/messages/count` | Request the public message-count endpoint. The returned format and availability are controlled by Scratch. |
 
 ### Example: Scratch's public API
@@ -103,6 +105,8 @@ The app uses a same-origin proxy for browser requests to avoid direct frontend C
 │   ├── featured.js
 │   ├── projects/
 │   │   └── [id].js
+│   ├── search/
+│   │   └── projects.js
 │   ├── scratch.js
 │   └── users/
 │       └── [username]/
@@ -115,6 +119,7 @@ The app uses a same-origin proxy for browser requests to avoid direct frontend C
 │   ├── common.bundle.js
 │   ├── cookie-consent.js
 │   ├── featured.js
+│   ├── project-search.js
 │   ├── project-view.js
 │   ├── projects-page.js
 │   ├── splash.bundle.js
@@ -127,6 +132,7 @@ The app uses a same-origin proxy for browser requests to avoid direct frontend C
 ├── index.html
 ├── project.html
 ├── projects.html
+├── search.html
 ├── LICENSE
 └── README.md
 ```
