@@ -59,6 +59,9 @@ class ErrorBoundary extends React.Component {
                 return (
                     <CrashMessageComponent
                         onReload={this.handleReload}
+                        errorMessage={this.state.error && this.state.error.message}
+                        errorStack={this.state.error && this.state.error.stack}
+                        componentStack={this.state.errorInfo && this.state.errorInfo.componentStack}
                     />
                 );
             }
