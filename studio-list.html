@@ -28,9 +28,9 @@ button{font:inherit}
 .studio-list-status{margin:0 0 12px;color:#777;font-size:14px}
 .studio-list-status:empty{display:none}
 .studio-list-status.is-error{color:#a33c4a}
-.studio-list-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px 24px}
+.studio-list-grid{display:grid;grid-template-columns:repeat(4,minmax(0,206px));justify-content:space-between;gap:14px 24px}
 .studio-list-card{display:block;min-width:0;color:var(--user-accent-dark,#855cd6)}
-.studio-list-media{position:relative;display:block;width:100%;aspect-ratio:4/3;overflow:hidden;border:1px solid #d4d4d4;background:#f3f3f3}
+.studio-list-media{position:relative;display:block;width:100%;aspect-ratio:16/10;overflow:hidden;border:1px solid #d4d4d4;background:#f3f3f3}
 .studio-list-thumbnail{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain;object-position:center}
 .studio-list-members{position:absolute;right:4px;bottom:4px;display:flex;align-items:center;justify-content:center;width:34px;height:25px;border-radius:5px;background:#393939d9;color:#fff}
 .studio-list-members svg{display:block;width:22px;height:22px;fill:currentColor}
@@ -40,9 +40,9 @@ button{font:inherit}
 .studio-list-more{min-height:38px;padding:8px 16px;border:1px solid var(--user-accent,#855cd6);border-radius:6px;background:#fff;color:var(--user-accent-dark,#6941a5);font-size:14px;font-weight:700;cursor:pointer}
 .studio-list-more:hover{background:var(--user-accent-pale,#f4efff)}
 .studio-list-more[hidden]{display:none!important}
-.studio-list-back{display:inline-block;margin:0 0 14px;font-size:14px}
-@media(max-width:850px){.studio-list-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.studio-list-content{padding:12px 16px 18px}.studio-list-header{padding:10px 16px}}
-@media(max-width:560px){.studio-list-shell{width:calc(100% - 18px);margin:12px auto 28px}.studio-list-header{gap:9px;min-height:64px;padding:9px 10px}.studio-list-avatar{width:48px;height:48px;flex-basis:48px}.studio-list-heading{font-size:18px}.studio-list-content{padding:10px}.studio-list-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:15px 12px}.studio-list-title{font-size:12px}}
+.studio-list-back{display:none;margin:0 0 14px;font-size:14px}
+@media(max-width:850px){.studio-list-grid{grid-template-columns:repeat(3,minmax(0,206px));justify-content:space-between;gap:16px 18px}.studio-list-content{padding:12px 22px 18px}.studio-list-header{padding:10px 16px}}
+@media(max-width:560px){.studio-list-shell{width:calc(100% - 18px);margin:12px auto 28px}.studio-list-header{gap:9px;min-height:64px;padding:9px 10px}.studio-list-avatar{width:48px;height:48px;flex-basis:48px}.studio-list-heading{font-size:18px}.studio-list-content{padding:10px}.studio-list-grid{grid-template-columns:repeat(2,minmax(0,1fr));justify-content:space-between;gap:15px 12px}.studio-list-title{font-size:12px}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
 </style>
 </head>
@@ -88,6 +88,6 @@ button{font:inherit}
 <footer><div class="wrap">Studio information and thumbnails are provided by Scratch's public pages and API. Scratch Explorer is an independent community project.</div></footer>
 <script src="./js/cookie-consent.js"></script>
 <script src="./js/auth.js?v=20261018-studio-list-1"></script>
-<script src="./js/studio-list.js?v=20261018-studio-list-1"></script>
+<script src="./js/studio-list.js?v=20261018-studio-list-2"></script>
 </body>
 </html>
