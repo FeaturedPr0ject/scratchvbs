@@ -51,11 +51,11 @@ main{padding:24px 0 38px;min-height:65vh}
 .featured-visit{font-size:14px;color:var(--purple);text-decoration:none;white-space:nowrap}
 .featured-visit:hover{text-decoration:underline}
 .featured-body{display:flex;align-items:center;gap:8px;padding:12px 10px}
-.featured-arrow{flex:0 0 30px;width:30px;min-width:30px;min-height:36px;height:36px;padding:0;border:2px solid #c6c6c6;border-radius:50%;background:#fff;color:#aaa;font-size:22px;line-height:1}
-.featured-arrow:hover{border-color:var(--purple);background:#f4efff;color:var(--purple)}
-.featured-arrow:disabled{opacity:.35;cursor:default}
+.featured-arrow{display:flex;align-items:center;justify-content:center;flex:0 0 38px;width:38px;min-width:38px;min-height:38px;height:38px;padding:0;border:0;border-radius:50%;background:transparent;line-height:0;cursor:pointer;transition:transform .2s cubic-bezier(.2,.8,.2,1),opacity .2s ease}
+.featured-arrow img{display:block;width:100%;height:100%;object-fit:contain;pointer-events:none}.featured-arrow:hover:not(:disabled){transform:scale(1.08)}.featured-arrow:active:not(:disabled){transform:scale(.94)}.featured-arrow:focus-visible{outline:2px solid var(--purple);outline-offset:2px}
+.featured-arrow:disabled{opacity:.32;cursor:default;transform:none}
 .featured-viewport{min-width:0;flex:1;overflow:hidden}
-.featured-track{display:flex;gap:26px;overflow-x:auto;scrollbar-width:none;scroll-behavior:smooth;padding:0 2px 4px}
+.featured-track{display:flex;gap:26px;overflow-x:auto;scrollbar-width:none;scroll-behavior:auto;padding:0 2px 4px}
 .featured-track::-webkit-scrollbar{display:none}
 .featured-card{flex:0 0 182px;min-width:0;color:var(--purple);text-decoration:none;overflow:hidden}
 .featured-card:hover .featured-title{text-decoration:underline}
@@ -76,7 +76,7 @@ footer a{color:var(--purple-dark)}
 .cookie-notice .cookie-button.essential{background:#fff;color:var(--purple-dark)}
 .cookie-notice .cookie-button.accept{background:var(--purple);color:#fff}
 @media(max-width:850px){.wrap{width:min(100% - 22px,1120px)}.brand{gap:9px}.brand-mark{width:65px;height:54px}.brand-nav a{padding:8px 9px;font-size:13px}.sign-in-link{padding:8px 12px}.featured-card{flex-basis:158px}.featured-track{gap:18px}}
-@media(max-width:650px){.site-header{padding:8px 12px 10px}.site-header>.wrap{width:calc(100% - 24px);margin:0 12px}.brand{flex-wrap:wrap}.brand-mark{width:62px;height:49px}.brand-copy{flex:1;min-width:120px}.brand-nav{order:3;width:100%;margin-left:0;justify-content:center}.sign-in-wrap{margin-left:auto}.brand-copy p{font-size:12px}.sign-in-link{min-height:38px;padding:7px 10px;font-size:13px}.sign-in-panel{width:min(292px,calc(100vw - 24px))}.featured-header{padding:9px 12px}.featured-header h2{font-size:17px}.featured-body{gap:4px;padding:8px 5px}.featured-arrow{flex-basis:25px;width:25px;min-width:25px;height:30px;min-height:30px;font-size:18px}.featured-track{gap:14px}.featured-card{flex-basis:142px}.featured-title{font-size:14px}.featured-creator{font-size:12px}.cookie-notice{left:12px;right:12px;bottom:12px;width:auto;padding:15px}.cookie-actions{display:grid;grid-template-columns:1fr 1fr}.cookie-notice .cookie-button{white-space:normal;padding:8px 7px}}
+@media(max-width:650px){.site-header{padding:8px 12px 10px}.site-header>.wrap{width:calc(100% - 24px);margin:0 12px}.brand{flex-wrap:wrap}.brand-mark{width:62px;height:49px}.brand-copy{flex:1;min-width:120px}.brand-nav{order:3;width:100%;margin-left:0;justify-content:center}.sign-in-wrap{margin-left:auto}.brand-copy p{font-size:12px}.sign-in-link{min-height:38px;padding:7px 10px;font-size:13px}.sign-in-panel{width:min(292px,calc(100vw - 24px))}.featured-header{padding:9px 12px}.featured-header h2{font-size:17px}.featured-body{gap:4px;padding:8px 5px}.featured-arrow{flex-basis:30px;width:30px;min-width:30px;height:30px;min-height:30px}.featured-track{gap:14px}.featured-card{flex-basis:142px}.featured-title{font-size:14px}.featured-creator{font-size:12px}.cookie-notice{left:12px;right:12px;bottom:12px;width:auto;padding:15px}.cookie-actions{display:grid;grid-template-columns:1fr 1fr}.cookie-notice .cookie-button{white-space:normal;padding:8px 7px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;scroll-behavior:auto!important}}
 </style>
 <link rel="stylesheet" href="./styles/scratch-nav.css?v=20261018-theme-search-2">
@@ -129,7 +129,8 @@ footer a{color:var(--purple-dark)}
 <div class="cookie-actions"><button class="cookie-button essential" id="cookie-essential" type="button">Essential only</button><button class="cookie-button accept" id="cookie-accept" type="button">Allow cookies</button></div>
 </section>
 <script src="./js/cookie-consent.js"></script>
-<script src="./js/featured.js?v=20261018-internal-nav-2"></script>
+<script src="./js/carousel-motion.js?v=20261018-carousel-motion-1"></script>
+<script src="./js/featured.js?v=20261018-carousel-motion-1"></script>
 <script src="./js/auth.js?v=20261018-internal-nav-2"></script>
 </body>
 </html>
