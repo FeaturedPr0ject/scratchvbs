@@ -28,14 +28,14 @@ Explore Scratch is an unofficial, responsive web application for exploring publi
 
 - **Featured homepage** — the root page displays Featured Projects, Featured Studios, and Scratch Design Studio.
 - **Same-tab Explorer navigation** — project, user, and studio cards route to internal Explorer pages instead of opening a new tab or navigating to Scratch. Links to Scratch project/user/studio pages in comments and activity are mapped to local pages where supported.
-- **Studio detail pages** — a Scratch 3-style two-column studio page with official Scratch SVG icons, 4:3 project tiles, and Projects, Comments, Curators, and Activity tabs. Tabs load public data through same-origin Vercel proxies and stay in the current Explorer page.
+- **Studio detail pages** — a Scratch 3-style two-column studio page with official Scratch SVG icons, 4:3 project tiles, and Projects, Comments, Curators, Managers, and Activity tabs. The studio owner appears separately in the sidebar. Tabs load public data through same-origin Vercel proxies and stay in the current Explorer page.
 - **User lookup** — open `users.html` to search for a Scratch username and view its public profile.
 - **Profile comments** — display public comments on a Scratch profile, including authors, avatars, content, available timestamps, replies, and paginated loading.
 - **Profile details** — display the account name, avatar, join date, country, bio, and status when those fields are available.
 - **Public activity feed** — proxy Scratch's legacy user-activity HTML endpoint and render linked activity entries with timestamps and SVG icons when public data is available.
 - **Shared projects** — browse project thumbnails and titles in a horizontal carousel or open the dedicated all-projects page.
 - **Project detail viewer** — open project cards in a dedicated detail page with the official Scratch iframe player, instructions, notes and credits, author information, public statistics, and a comments feed with lazy-loaded replies.
-- **Project keyword search** — query Scratch's public `/search/projects` endpoint, display project cards, and load more results.
+- **Project and studio search** — switch between Projects and Studios from the same search page; results load through separate public Scratch search proxies and open in internal Explorer pages.
 - **Featured page** — the same featured collections are also accessible at `featured.html`; user lookup stays separate at `users.html`.
 - **Message count lookup** — request the count endpoint and show a count when the API returns a readable value.
 - **Responsive interface** — layouts adapt to desktop and mobile screens, with 4:3 project thumbnails.
@@ -95,10 +95,12 @@ These are the app's own same-origin endpoints. They forward requests to Scratch;
 | `GET /api/studios/{id}/projects?limit=24&offset=0` | Retrieve public studio projects with pagination. |
 | `GET /api/studios/{id}/comments?limit=20&offset=0` | Retrieve public studio comments with pagination. |
 | `GET /api/studios/{id}/curators?limit=24&offset=0` | Retrieve public studio curators with pagination. |
+| `GET /api/studios/{id}/managers?limit=24&offset=0` | Retrieve public studio managers with pagination. |
 | `GET /api/studios/{id}/activity?limit=20&dateLimit={timestamp}` | Retrieve studio activity, using `dateLimit` for older entries. |
 | `GET /api/comments?username={username}&projectId={id}&limit=20&offset=0` | Retrieve public project comments. Add `replies=1&commentId={commentId}` to retrieve replies to one comment. |
 | `GET /api/profile-comments?username={username}&page=1` | Proxy the legacy Scratch profile-comments HTML endpoint for same-origin parsing. |
 | `GET /api/search/projects?q={query}&limit=20&offset=0` | Proxy public Scratch project keyword search and return its JSON response. |
+| `GET /api/search/studios?q={query}&limit=20&offset=0` | Proxy public Scratch studio keyword search and return its JSON response. |
 | `GET /api/users/{username}/messages/count` | Request the public message-count endpoint. The returned format and availability are controlled by Scratch. |
 
 ### Example: Scratch's public API
@@ -123,7 +125,8 @@ The app uses a same-origin proxy for browser requests to avoid direct frontend C
 │   │   └── [id].js
 │   ├── profile-comments.js
 │   ├── search/
-│   │   └── projects.js
+│   │   ├── projects.js
+│   │   └── studios.js
 │   ├── scratch.js
 │   ├── studios/
 │   │   ├── [id].js
@@ -131,6 +134,7 @@ The app uses a same-origin proxy for browser requests to avoid direct frontend C
 │   │       ├── activity.js
 │   │       ├── comments.js
 │   │       ├── curators.js
+│   │       ├── managers.js
 │   │       └── projects.js
 │   └── users/
 │       └── [username]/
