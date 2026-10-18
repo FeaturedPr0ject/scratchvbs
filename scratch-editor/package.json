@@ -25,7 +25,7 @@
     "packages/scratch-media-lib-scripts"
   ],
   "scripts": {
-    "build": "cross-env NODE_ENV=production npm run --workspaces build",
+    "build": "cross-env NODE_ENV=production npm --workspace @scratch/task-herder run build && cross-env NODE_ENV=production npm --workspace @scratch/scratch-storage run build && cross-env NODE_ENV=production npm --workspace @scratch/scratch-gui run build",
     "clean": "npm run --workspaces clean",
     "prepare": "husky install",
     "refresh-gh-workflow": "ts-node scripts/update-gha-workflows.ts",
