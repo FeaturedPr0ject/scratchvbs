@@ -56,6 +56,10 @@ a:hover{text-decoration:underline}
 .studio-tab-panel[hidden]{display:none!important}
 .studio-section-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 16px}
 .studio-section-heading h2{margin:0;color:#53627b;font-size:21px;font-weight:700;line-height:1.3}
+.studio-member-section+.studio-member-section{margin-top:76px}
+.studio-member-heading{display:flex;align-items:center;gap:12px;margin:0 0 40px}
+.studio-member-heading h2{margin:0;color:#53627b;font-size:30px;line-height:1.25;font-weight:700;letter-spacing:0}
+.studio-member-status:empty{display:none}
 .studio-status{margin:0 0 14px;color:#6d7e97;font-size:13px}
 .studio-status:empty{display:none}
 .studio-status.error{padding:12px 14px;border:1px solid #f2ccd2;border-radius:8px;background:#fff1f2;color:#9e3e4c}
@@ -85,13 +89,13 @@ a:hover{text-decoration:underline}
 .studio-comment-content{position:relative;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.45}
 .studio-comment-content a{color:var(--user-accent-dark,#6941a5);font-weight:600;overflow-wrap:anywhere}
 .studio-comment-time{margin-top:9px;color:#8b98ad;font-size:10px}
-.studio-curator-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-.studio-curator-card{display:flex;align-items:center;gap:10px;min-width:0;padding:12px;border:1px solid #d3dce9;border-radius:8px;background:#fff;color:var(--user-accent-dark,#6941a5);text-decoration:none}
+.studio-curator-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.studio-curator-card{display:flex;align-items:center;gap:10px;min-width:0;min-height:89px;padding:12px 13px;border:1px solid #d3dce9;border-radius:9px;background:#fff;color:var(--user-accent-dark,#6941a5);text-decoration:none}
 .studio-curator-card:hover{box-shadow:0 2px 6px #30446217;text-decoration:none}
-.studio-curator-avatar{width:44px;height:44px;flex:0 0 44px;object-fit:cover;border-radius:5px;background:#eaf1fc}
+.studio-curator-avatar{width:48px;height:60px;flex:0 0 48px;object-fit:cover;border-radius:6px;background:#eaf1fc}
 .studio-curator-copy{min-width:0}
-.studio-curator-name{display:block;overflow:hidden;font-weight:600;font-size:12px;text-overflow:ellipsis;white-space:nowrap}
-.studio-curator-caption{display:block;margin-top:2px;color:#8491a5;font-size:10px}
+.studio-curator-name{display:block;overflow:hidden;font-weight:700;font-size:14px;text-overflow:ellipsis;white-space:nowrap}
+.studio-curator-caption{display:block;margin-top:2px;color:#53627b;font-size:12px}
 .studio-activity-item{display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;padding:12px;border:1px solid #d3dce9;border-radius:8px;background:#fff;color:#53627b}
 .studio-activity-icon{width:26px;height:26px;object-fit:contain}
 .studio-activity-message{min-width:0;overflow-wrap:anywhere;line-height:1.5}
@@ -100,8 +104,8 @@ a:hover{text-decoration:underline}
 .studio-bottom-note{margin:24px 0 0;color:#7c8aa0;font-size:11px}
 @media(min-width:1160px){.studio-layout{grid-template-columns:300px minmax(0,1fr);gap:40px}.studio-description{height:306px}.studio-title{font-size:28px}.studio-project-grid{gap:18px 20px}.studio-project-info{min-height:58px;padding:7px 9px}.studio-project-avatar{width:40px;height:40px;flex-basis:40px}.studio-project-title{font-size:13px}.studio-project-author{font-size:11px}}
 @media(max-width:900px){.studio-layout{grid-template-columns:200px minmax(0,1fr);gap:20px}.studio-project-grid{gap:12px}.studio-project-info{min-height:50px}.studio-project-avatar{width:26px;height:26px;flex-basis:26px}.studio-project-title{font-size:10px}.studio-curator-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:650px){.studio-page{width:calc(100% - 18px);margin:14px auto 32px}.studio-layout{grid-template-columns:minmax(0,1fr);gap:22px}.studio-sidebar{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start;gap:10px}.studio-title,.studio-sidebar-meta,.studio-meta-actions,.studio-note{grid-column:1/-1}.studio-title{font-size:22px}.studio-follow{grid-column:1/-1;grid-row:2}.studio-cover{grid-column:1/-1;grid-row:3;aspect-ratio:16/9;max-height:240px}.studio-description{grid-column:1/-1;height:210px}.studio-sidebar-meta{grid-row:auto}.studio-tabs{gap:5px;margin:0 0 19px;padding-bottom:10px}.studio-tab{flex:1 1 auto;min-width:0;gap:4px;padding:7px 8px;font-size:10px}.studio-tab img{width:13px;height:13px}.studio-section-heading h2{font-size:19px}.studio-project-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.studio-project-title{font-size:11px}.studio-project-author{font-size:10px}.studio-curator-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.studio-curator-card{padding:9px;gap:7px}.studio-curator-avatar{width:34px;height:34px;flex-basis:34px}.studio-comment{grid-template-columns:36px minmax(0,1fr);gap:8px}.studio-comment-avatar-link{width:36px;height:36px}}
-@media(max-width:390px){.studio-sidebar{grid-template-columns:minmax(0,1fr)}.studio-cover,.studio-follow,.studio-title,.studio-description,.studio-sidebar-meta,.studio-meta-actions,.studio-note{grid-column:1}.studio-project-grid{gap:10px}.studio-curator-grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:650px){.studio-page{width:calc(100% - 18px);margin:14px auto 32px}.studio-layout{grid-template-columns:minmax(0,1fr);gap:22px}.studio-sidebar{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start;gap:10px}.studio-title,.studio-sidebar-meta,.studio-meta-actions,.studio-note{grid-column:1/-1}.studio-title{font-size:22px}.studio-follow{grid-column:1/-1;grid-row:2}.studio-cover{grid-column:1/-1;grid-row:3;aspect-ratio:16/9;max-height:240px}.studio-description{grid-column:1/-1;height:210px}.studio-sidebar-meta{grid-row:auto}.studio-tabs{gap:5px;margin:0 0 19px;padding-bottom:10px}.studio-tab{flex:1 1 auto;min-width:0;gap:4px;padding:7px 8px;font-size:10px}.studio-tab img{width:13px;height:13px}.studio-section-heading h2{font-size:19px}.studio-project-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.studio-project-title{font-size:11px}.studio-project-author{font-size:10px}.studio-curator-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.studio-curator-card{min-height:74px;padding:9px;gap:7px}.studio-curator-avatar{width:38px;height:48px;flex-basis:38px}.studio-member-section+.studio-member-section{margin-top:50px}.studio-member-heading{margin-bottom:24px}.studio-member-heading h2{font-size:25px}.studio-comment{grid-template-columns:36px minmax(0,1fr);gap:8px}.studio-comment-avatar-link{width:36px;height:36px}}
+@media(max-width:390px){.studio-sidebar{grid-template-columns:minmax(0,1fr)}.studio-cover,.studio-follow,.studio-title,.studio-description,.studio-sidebar-meta,.studio-meta-actions,.studio-note{grid-column:1}.studio-project-grid{gap:10px}.studio-curator-grid{grid-template-columns:minmax(0,1fr)}.studio-member-section+.studio-member-section{margin-top:38px}.studio-member-heading{margin-bottom:20px}.studio-member-heading h2{font-size:23px}}
 @media(prefers-reduced-motion:reduce){.studio-project-card{transition:none}.studio-project-card:hover{transform:none}}
 </style>
 </head>
@@ -177,9 +181,6 @@ a:hover{text-decoration:underline}
 <button class="studio-tab" type="button" role="tab" id="tab-curators" data-tab="curators" aria-selected="false" aria-controls="panel-curators">
 <img src="./assets/scratch-studio/curator-icon.svg" alt=""><span>Curators</span>
 </button>
-<button class="studio-tab" type="button" role="tab" id="tab-managers" data-tab="managers" aria-selected="false" aria-controls="panel-managers">
-<img src="./assets/scratch-studio/curator-icon.svg" alt=""><span>Managers</span>
-</button>
 <button class="studio-tab" type="button" role="tab" id="tab-activity" data-tab="activity" aria-selected="false" aria-controls="panel-activity">
 <img src="./assets/scratch-studio/activity-icon.svg" alt=""><span>Activity</span>
 </button>
@@ -197,16 +198,18 @@ a:hover{text-decoration:underline}
 <div class="studio-load-wrap"><button class="studio-load-more" id="studio-comment-more" type="button" hidden>Load more comments</button></div>
 </section>
 <section class="studio-tab-panel" id="panel-curators" role="tabpanel" aria-labelledby="tab-curators" hidden>
-<div class="studio-section-heading"><h2>Curators</h2></div>
-<p class="studio-status" id="studio-curator-status" role="status" aria-live="polite"></p>
+<section class="studio-member-section" aria-labelledby="studio-managers-heading">
+<div class="studio-member-heading"><h2 id="studio-managers-heading">Managers</h2></div>
+<p class="studio-status studio-member-status" id="studio-manager-status" role="status" aria-live="polite"></p>
+<div class="studio-curator-grid" id="studio-manager-grid"></div>
+<div class="studio-load-wrap"><button class="studio-load-more" id="studio-manager-more" type="button" hidden>Load more managers</button></div>
+</section>
+<section class="studio-member-section" aria-labelledby="studio-curators-heading">
+<div class="studio-member-heading"><h2 id="studio-curators-heading">Curators</h2></div>
+<p class="studio-status studio-member-status" id="studio-curator-status" role="status" aria-live="polite"></p>
 <div class="studio-curator-grid" id="studio-curator-grid"></div>
 <div class="studio-load-wrap"><button class="studio-load-more" id="studio-curator-more" type="button" hidden>Load more curators</button></div>
 </section>
-<section class="studio-tab-panel" id="panel-managers" role="tabpanel" aria-labelledby="tab-managers" hidden>
-<div class="studio-section-heading"><h2>Managers</h2></div>
-<p class="studio-status" id="studio-manager-status" role="status" aria-live="polite"></p>
-<div class="studio-curator-grid" id="studio-manager-grid"></div>
-<div class="studio-load-wrap"><button class="studio-load-more" id="studio-manager-more" type="button" hidden>Load more managers</button></div>
 </section>
 <section class="studio-tab-panel" id="panel-activity" role="tabpanel" aria-labelledby="tab-activity" hidden>
 <div class="studio-section-heading"><h2>Activity</h2></div>
