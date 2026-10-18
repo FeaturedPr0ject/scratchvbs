@@ -115,23 +115,26 @@ export default async function handler(req, res) {
         }
 
         const page = studios.slice(offset, offset + limit);
-        await Promise.all(page.map(async function (studio) {
-            try {
-                const detailResponse = await fetch("https://api.scratch.mit.edu/studios/" + encodeURIComponent(studio.id), {
-                    headers: {
-                        "Accept": "application/json",
-                        "User-Agent": "Scratch-Explorer/1.0"
+        for (let i = 0; i < page.length; i += 6) {
+            await Promise.all(page.slice(i, i + 6).map(async function (studio) {
+                if (!/^Studio \\d+$/.test(String(studio.title || ""))) return;
+                try {
+                    const detailResponse = await fetch("https://api.scratch.mit.edu/studios/" + encodeURIComponent(studio.id), {
+                        headers: {
+                            "Accept": "application/json",
+                            "User-Agent": "Scratch-Explorer/1.0"
+                        }
+                    });
+                    if (!detailResponse.ok) return;
+                    const detail = await detailResponse.json();
+                    if (detail && (detail.title || detail.name)) studio.title = String(detail.title || detail.name);
+                    if (detail && typeof detail.image === "string" && detail.image) studio.image = detail.image;
+                    if (detail && detail.stats && Number.isFinite(Number(detail.stats.followers))) {
+                        studio.followers = Number(detail.stats.followers);
                     }
-                });
-                if (!detailResponse.ok) return;
-                const detail = await detailResponse.json();
-                if (detail && (detail.title || detail.name)) studio.title = String(detail.title || detail.name);
-                if (detail && typeof detail.image === "string" && detail.image) studio.image = detail.image;
-                if (detail && detail.stats && Number.isFinite(Number(detail.stats.followers))) {
-                    studio.followers = Number(detail.stats.followers);
-                }
-            } catch (error) {}
-        }));
+                } catch (error) {}
+            }));
+        }
 
         res.setHeader("Content-Type", "application/json; charset=utf-8");
         return res.status(200).json(page);
