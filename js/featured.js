@@ -25,9 +25,7 @@
 
         if (studioId) {
             const visit = create("a", "featured-visit", "Visit the studio");
-            visit.href = "https://scratch.mit.edu/studios/" + encodeURIComponent(studioId) + "/";
-            visit.target = "_blank";
-            visit.rel = "noopener noreferrer";
+            visit.href = "./studio.html?id=" + encodeURIComponent(studioId);
             header.appendChild(visit);
         } else {
             header.appendChild(create("span", "featured-source", ""));
@@ -47,13 +45,9 @@
             const card = create("a", "featured-card");
             const isStudio = kind === "studio";
             const destination = isStudio
-                ? "https://scratch.mit.edu/studios/" + encodeURIComponent(item.id) + "/"
+                ? "./studio.html?id=" + encodeURIComponent(item.id)
                 : "./project.html?id=" + encodeURIComponent(item.id);
             card.href = destination;
-            if (isStudio) {
-                card.target = "_blank";
-                card.rel = "noopener noreferrer";
-            }
 
             const media = create("span", "featured-media");
             const image = create("img", "featured-thumbnail");
