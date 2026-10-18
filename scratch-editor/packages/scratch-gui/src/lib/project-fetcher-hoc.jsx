@@ -79,18 +79,48 @@ const ProjectFetcherHOC = function (WrappedComponent) {
             }
         }
         fetchProject (projectId, loadingState) {
-            const storage = this.props.storage.scratchStorage;
-
-            return storage
+            const guiStorage = this.props.storage;
+            const storage = guiStorage.scratchStorage;
+            const id = String(projectId);
+            const loadProjectData = () => storage
                 .load(storage.AssetType.Project, projectId, storage.DataFormat.JSON)
                 .then(projectAsset => {
                     if (projectAsset) {
                         this.props.onFetchedProjectData(projectAsset.data, loadingState);
                     } else {
-                        // Treat failure to load as an error
-                        // Throw to be caught by catch later on
                         throw new Error('Could not find project');
                     }
+                });
+
+            const getProjectToken = () => {
+                if (!id || id === '0' || this.props.projectToken) {
+                    return Promise.resolve(this.props.projectToken || null);
+                }
+                return fetch('https://api.scratch.mit.edu/projects/' + encodeURIComponent(id), {
+                    headers: {
+                        Accept: 'application/json'
+                    },
+                    cache: 'no-store'
+                }).then(response => {
+                    if (!response.ok) {
+                        throw new Error('Unable to retrieve Scratch project details (' + response.status + ')');
+                    }
+                    return response.json();
+                }).then(projectInfo => {
+                    const token = projectInfo && (projectInfo.project_token || projectInfo.projectToken);
+                    if (typeof token !== 'string' || !token) {
+                        throw new Error('Scratch API did not return a project token');
+                    }
+                    guiStorage.setProjectToken?.(token);
+                    return token;
+                });
+            };
+
+            return getProjectToken()
+                .then(token => {
+                    if (token) guiStorage.setProjectToken?.(token);
+                    guiStorage.setProjectMetadata?.(id);
+                    return loadProjectData();
                 })
                 .catch(err => {
                     this.props.onError(err);
