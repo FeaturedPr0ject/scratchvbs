@@ -103,7 +103,9 @@
             if (match) return "./project.html?id=" + encodeURIComponent(match[1]);
             match = url.pathname.match(/^\/projects\/(\d+)\/comments\/?$/);
             if (match) return "./project.html?id=" + encodeURIComponent(match[1]) + "#project-comments";
-            match = url.pathname.match(/^\/users\/([a-zA-Z0-9_-]{1,30})\/?$/);
+            match = url.pathname.match(/^\/users\/([a-zA-Z0-9_-]{1,30})(?:\/(projects|studios|favorites|comments))?\/?$/);
+            if (match && match[2] === "projects") return "./projects.html?user=" + encodeURIComponent(match[1]);
+            if (match) return safeProfileUrl(match[1]);
             if (match) return safeProfileUrl(match[1]);
             match = url.pathname.match(/^\/studios\/(\d+)(?:\/.*)?$/);
             if (match) return "./studio.html?id=" + encodeURIComponent(match[1]);
