@@ -24,6 +24,12 @@ a:hover{text-decoration:underline}
 .studio-follow:hover{background:var(--user-accent-dark,#6941a5)}
 .studio-follow:focus-visible,.studio-report:focus-visible,.studio-tab:focus-visible,.studio-load-more:focus-visible{outline:3px solid #8db6f9;outline-offset:2px}
 .studio-follow svg{width:15px;height:15px;fill:currentColor}
+.studio-owner{display:flex;align-items:center;gap:9px;min-width:0;padding:9px 10px;border:1px solid #d3deee;border-radius:8px;background:#fff}
+.studio-owner[hidden]{display:none!important}
+.studio-owner-avatar{width:34px;height:34px;flex:0 0 34px;object-fit:cover;border-radius:5px;background:#eaf1fc}
+.studio-owner-copy{display:flex;min-width:0;flex-direction:column;gap:2px}
+.studio-owner-caption{color:#8793a6;font-size:10px;line-height:1.2}
+.studio-owner-name{overflow:hidden;color:var(--user-accent-dark,#6941a5);font-size:12px;font-weight:600;text-overflow:ellipsis;white-space:nowrap}
 .studio-cover{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;border:1px solid #c8d8ee;border-radius:9px;background:#fff}
 .studio-description{height:306px;overflow:auto;padding:15px 15px;background:#d9e8fc;border-radius:8px;color:#526581;font-size:13px;line-height:1.45;white-space:pre-wrap;overflow-wrap:anywhere;scrollbar-color:var(--user-scroll-thumb,var(--user-accent,#855cd6)) var(--user-scroll-track,#e9f1fc);scrollbar-width:thin}
 .studio-description p{margin:0 0 10px}
@@ -145,6 +151,11 @@ a:hover{text-decoration:underline}
 <span>Follow Studio</span>
 </button>
 <img class="studio-cover" id="studio-image" src="https://uploads.scratch.mit.edu/galleries/thumbnails/28715018.png" alt="Studio thumbnail" loading="lazy">
+<div class="studio-owner" id="studio-owner" hidden>
+<img class="studio-owner-avatar" id="studio-owner-avatar" alt="" loading="lazy">
+<div class="studio-owner-copy"><span class="studio-owner-caption">Studio owner</span><a class="studio-owner-name" id="studio-owner-name" href="./users.html">Loading owner…</a></div>
+</div>
+
 <div class="studio-description" id="studio-description" tabindex="0" aria-label="Studio description">Loading studio description…</div>
 <div class="studio-sidebar-meta">
 <div class="studio-meta-actions">
@@ -165,6 +176,9 @@ a:hover{text-decoration:underline}
 </button>
 <button class="studio-tab" type="button" role="tab" id="tab-curators" data-tab="curators" aria-selected="false" aria-controls="panel-curators">
 <img src="./assets/scratch-studio/curator-icon.svg" alt=""><span>Curators</span>
+</button>
+<button class="studio-tab" type="button" role="tab" id="tab-managers" data-tab="managers" aria-selected="false" aria-controls="panel-managers">
+<img src="./assets/scratch-studio/curator-icon.svg" alt=""><span>Managers</span>
 </button>
 <button class="studio-tab" type="button" role="tab" id="tab-activity" data-tab="activity" aria-selected="false" aria-controls="panel-activity">
 <img src="./assets/scratch-studio/activity-icon.svg" alt=""><span>Activity</span>
@@ -187,6 +201,12 @@ a:hover{text-decoration:underline}
 <p class="studio-status" id="studio-curator-status" role="status" aria-live="polite"></p>
 <div class="studio-curator-grid" id="studio-curator-grid"></div>
 <div class="studio-load-wrap"><button class="studio-load-more" id="studio-curator-more" type="button" hidden>Load more curators</button></div>
+</section>
+<section class="studio-tab-panel" id="panel-managers" role="tabpanel" aria-labelledby="tab-managers" hidden>
+<div class="studio-section-heading"><h2>Managers</h2></div>
+<p class="studio-status" id="studio-manager-status" role="status" aria-live="polite"></p>
+<div class="studio-curator-grid" id="studio-manager-grid"></div>
+<div class="studio-load-wrap"><button class="studio-load-more" id="studio-manager-more" type="button" hidden>Load more managers</button></div>
 </section>
 <section class="studio-tab-panel" id="panel-activity" role="tabpanel" aria-labelledby="tab-activity" hidden>
 <div class="studio-section-heading"><h2>Activity</h2></div>
