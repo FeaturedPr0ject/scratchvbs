@@ -174,6 +174,20 @@ footer a{color:var(--blue-dark)}
 .featured-creator{display:block;font-size:14px;line-height:1.25;color:#855cd6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .featured-loading,.featured-error{padding:16px 22px;color:#777;font-size:14px}
 .featured-source{font-size:12px}
+.profile-studios{margin:22px 0 30px}
+.profile-studios[hidden]{display:none!important}
+.profile-studios .featured-card{flex-basis:198px}
+.profile-studios .featured-track.is-expanded{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:18px;overflow:visible}
+.profile-studios .featured-track.is-expanded .featured-card{width:auto;min-width:0;flex:auto}
+.profile-studios .featured-visit{display:inline-flex;align-items:center;justify-content:center;min-height:0;padding:0;border:0;border-radius:0;background:transparent;color:#855cd6;font:inherit;font-size:14px;font-weight:400;cursor:pointer}
+.profile-studios .featured-visit:hover{background:transparent;text-decoration:underline}
+.profile-studios .featured-visit:disabled{opacity:.55;cursor:wait;text-decoration:none}
+.profile-studios .featured-arrow[hidden],.profile-studios .featured-loading[hidden]{display:none!important}
+.profile-studios .featured-loading{padding:0 22px 12px;color:#777;font-size:13px}
+.profile-studios .featured-loading.is-error{color:#a33c4a}
+.featured-studio-members{position:absolute;right:4px;bottom:4px;display:flex;align-items:center;justify-content:center;width:34px;height:25px;border-radius:5px;background:#444d;color:#fff}
+.featured-studio-members svg{display:block;width:22px;height:22px;fill:currentColor}
+@media(max-width:700px){.profile-studios .featured-card{flex-basis:138px}.profile-studios .featured-track.is-expanded{grid-template-columns:repeat(auto-fill,minmax(125px,1fr));gap:14px}}
 .user-projects{display:none}
 .user-projects.is-visible{display:block}
 @media(max-width:700px){header{padding:8px 14px 10px}.brand-mark{width:76px;height:56px}.brand{gap:10px}.featured-header{padding:9px 12px}.featured-header h2{font-size:17px}.featured-body{gap:4px;padding:8px 5px}.featured-arrow{flex-basis:25px;width:25px;min-width:25px;height:30px;min-height:30px;font-size:18px}.featured-track{gap:14px}.featured-card{flex-basis:138px}.featured-title{font-size:14px}.featured-creator{font-size:12px}}
@@ -250,6 +264,27 @@ footer a{color:var(--blue-dark)}
 <div class="project-carousel-body"><button id="projects-prev" class="carousel-arrow" type="button" aria-label="Previous projects">‹</button><div class="project-viewport"><div id="projects" class="project-grid"></div></div><button id="projects-next" class="carousel-arrow" type="button" aria-label="Next projects">›</button></div>
 </section>
 
+<section class="featured-sections profile-studios" id="profile-studios" aria-label="User studios" hidden>
+<section class="featured-section" id="studios-following-section" aria-labelledby="studios-following-heading">
+<div class="featured-header"><h2 id="studios-following-heading">Studios I'm Following</h2><button class="featured-visit" id="studios-following-view-all" type="button" disabled>View all</button></div>
+<div class="featured-body">
+<button class="featured-arrow" id="studios-following-prev" type="button" aria-label="Previous followed studios" hidden>‹</button>
+<div class="featured-viewport"><div class="featured-track" id="studios-following-track"></div></div>
+<button class="featured-arrow" id="studios-following-next" type="button" aria-label="Next followed studios" hidden>›</button>
+</div>
+<p class="featured-loading" id="studios-following-status" role="status" aria-live="polite" hidden></p>
+</section>
+<section class="featured-section" id="studios-curate-section" aria-labelledby="studios-curate-heading">
+<div class="featured-header"><h2 id="studios-curate-heading">Studios I Curate</h2><button class="featured-visit" id="studios-curate-view-all" type="button" disabled>View all</button></div>
+<div class="featured-body">
+<button class="featured-arrow" id="studios-curate-prev" type="button" aria-label="Previous curated studios" hidden>‹</button>
+<div class="featured-viewport"><div class="featured-track" id="studios-curate-track"></div></div>
+<button class="featured-arrow" id="studios-curate-next" type="button" aria-label="Next curated studios" hidden>›</button>
+</div>
+<p class="featured-loading" id="studios-curate-status" role="status" aria-live="polite" hidden></p>
+</section>
+</section>
+
 <section class="profile-comments" id="profile-comments" aria-labelledby="profile-comments-title" hidden>
 <div class="profile-comments-head">
 <h2 id="profile-comments-title">Profile Comments <span class="profile-comments-count" id="profile-comments-count"></span></h2>
@@ -278,6 +313,7 @@ footer a{color:var(--blue-dark)}
 <script src="./js/api-data.js"></script>
 <script src="./js/profile-comments.js?v=20261018-internal-nav-2"></script>
 <script src="./js/splash.intl.js"></script>
+<script src="./js/profile-studios.js?v=20261018-profile-studios-1"></script>
 <script src="./js/splash.bundle.js?v=20261018-internal-nav-2"></script>
 <script src="./js/auth.js?v=20261018-internal-nav-2"></script>
 </body>
