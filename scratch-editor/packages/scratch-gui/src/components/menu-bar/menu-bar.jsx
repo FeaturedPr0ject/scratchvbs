@@ -313,6 +313,7 @@ class MenuBar extends React.Component {
             </Button>
         );
 
+        const debugLabel = this.props.intl.formatMessage(ariaMessages.debug).replace(/\\s*\\.DANV\\s*$/i, '');
         const menuOpts = this.props.accountMenuOptions;
 
         return (
@@ -473,7 +474,9 @@ class MenuBar extends React.Component {
                             </span>
                         </button>
                         <button
-                            aria-label={this.props.intl.formatMessage(ariaMessages.debug)}
+                            aria-label={debugLabel}
+                            title={debugLabel}
+                            data-testid="debug-button"
                             className={classNames(styles.menuBarItem, styles.noOffset, styles.hoverable)}
                             onClick={this.props.onOpenDebugModal}
                         >
@@ -482,7 +485,7 @@ class MenuBar extends React.Component {
                                 src={debugIcon}
                             />
                             <span className={styles.debugLabel}>
-                                <FormattedMessage {...ariaMessages.debug} />
+                                {debugLabel}
                             </span>
                         </button>
                     </div>
