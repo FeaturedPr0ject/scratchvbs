@@ -4,37 +4,99 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#855cd6">
-<meta name="description" content="Explore a Scratch studio and its public projects inside Scratch Explorer.">
+<meta name="description" content="Explore a Scratch studio, its projects, comments, curators and activity inside Scratch Explorer.">
 <title>Studio | Explore Scratch</title>
 <link rel="stylesheet" href="./styles/normalize.min.css">
-<link rel="stylesheet" href="./styles/scratch-nav.css?v=20261018-theme-search-2">
-<script src="./js/theme.js?v=20261018-theme-search-2"></script>
+<link rel="stylesheet" href="./styles/scratch-nav.css?v=20261018-studio-view-3">
+<script src="./js/theme.js?v=20261018-studio-view-3"></script>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#fafafa;color:#536579;font:16px/1.45 "Helvetica Neue",Helvetica,Arial,sans-serif}
-.studio-wrap{width:min(1160px,calc(100% - 32px));margin:28px auto 52px}
-.studio-heading{margin:0 0 21px;padding:0 2px}
-.studio-heading h1{margin:0 0 5px;font-size:28px;line-height:1.25;font-weight:700;color:#536579;overflow-wrap:anywhere}
-.studio-description{margin:0;color:#65758d;font-size:14px;white-space:pre-wrap;overflow-wrap:anywhere}
-.studio-meta{margin-top:8px;color:#8994a5;font-size:12px}
-.studio-panel{overflow:hidden;border:1px solid #d9d9df;border-radius:10px;background:#fff;box-shadow:0 2px 4px #0000000d}
-.studio-panel-header{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:13px 18px;background:#f3f3f3;border-bottom:1px solid #d9d9df}
-.studio-panel-header h2{margin:0;font-size:19px;line-height:1.3;font-weight:700;color:#536579}
-.studio-status{padding:18px;margin:0;color:#75839a;font-size:14px}
-.studio-status.error{color:#a33c4a}
-.studio-project-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:22px 20px;padding:18px}
-.studio-project-card{display:flex;min-width:0;flex-direction:column;gap:5px;color:var(--user-accent-dark,#6941a5);text-decoration:none}
-.studio-project-card:hover .studio-project-title{text-decoration:underline}
-.studio-project-media{display:block;overflow:hidden;aspect-ratio:4/3;border:1px solid #ddd;background:#f1f1f1}
+:root{--studio-bg:#e9f1fc;--studio-ink:#575e75;--studio-muted:#6e7d96;--studio-border:#d4dfef;--studio-card:#fff}
+body{margin:0;background:var(--studio-bg);color:var(--studio-ink);font:14px/1.4 "Helvetica Neue",Helvetica,Arial,sans-serif}
+button,input{font:inherit}
+a{color:var(--user-accent-dark,#6941a5);text-decoration:none}
+a:hover{text-decoration:underline}
+.studio-page{width:min(1240px,calc(100% - 24px));margin:20px auto 48px}
+.studio-layout{display:grid;grid-template-columns:224px minmax(0,1fr);gap:36px;align-items:start}
+.studio-sidebar{min-width:0;display:flex;flex-direction:column;gap:14px}
+.studio-title{margin:0;color:#575e75;font-size:21px;font-weight:700;line-height:1.3;overflow-wrap:anywhere}
+.studio-follow{display:flex;align-items:center;justify-content:center;gap:7px;min-height:33px;width:100%;padding:8px 12px;border:0;border-radius:7px;background:var(--user-accent,#855cd6);color:#fff;font-size:12px;font-weight:700;cursor:pointer}
+.studio-follow:hover{background:var(--user-accent-dark,#6941a5)}
+.studio-follow:focus-visible,.studio-report:focus-visible,.studio-tab:focus-visible,.studio-load-more:focus-visible{outline:3px solid #8db6f9;outline-offset:2px}
+.studio-follow svg{width:15px;height:15px;fill:currentColor}
+.studio-cover{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;border:1px solid #c8d8ee;border-radius:9px;background:#fff}
+.studio-description{height:306px;overflow:auto;padding:15px 15px;background:#d9e8fc;border-radius:8px;color:#526581;font-size:13px;line-height:1.45;white-space:pre-wrap;overflow-wrap:anywhere;scrollbar-color:var(--user-scroll-thumb,var(--user-accent,#855cd6)) var(--user-scroll-track,#e9f1fc);scrollbar-width:thin}
+.studio-description p{margin:0 0 10px}
+.studio-description a{font-weight:600;overflow-wrap:anywhere}
+.studio-description a:focus-visible{outline:2px solid var(--user-accent);outline-offset:1px}
+.studio-sidebar-meta{display:grid;gap:5px;margin-top:1px}
+.studio-meta-line{display:flex;align-items:center;gap:7px;min-width:0;color:#64718b;font-size:12px}
+.studio-meta-line img{flex:0 0 18px;width:18px;height:18px}
+.studio-meta-line span{min-width:0;overflow-wrap:anywhere}
+.studio-meta-actions{display:flex;align-items:center;gap:8px;justify-content:space-between}
+.studio-report{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:29px;padding:6px 10px;border:0;border-radius:999px;background:var(--user-accent,#855cd6);color:#fff;font-size:11px;font-weight:700;white-space:nowrap;cursor:pointer}
+.studio-report:hover{background:var(--user-accent-dark,#6941a5)}
+.studio-report img{width:15px;height:15px}
+.studio-note{margin:0;color:#687a95;font-size:12px;line-height:1.4;overflow-wrap:anywhere}
+.studio-note[hidden]{display:none!important}
+.studio-main{min-width:0}
+.studio-tabs{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:9px 0 24px;padding:0 0 10px;border-bottom:1px solid #adbdd4}
+.studio-tab{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:33px;padding:7px 12px;border:1px solid #d1d8e2;border-radius:999px;background:#fff;color:#575e75;font-size:11px;font-weight:600;line-height:1.25;white-space:nowrap;cursor:pointer;transition:background .12s ease,border-color .12s ease,color .12s ease}
+.studio-tab img{width:14px;height:14px;object-fit:contain;filter:brightness(0) saturate(100%) invert(40%) sepia(11%) saturate(1085%) hue-rotate(190deg) brightness(91%)}
+.studio-tab[aria-selected="true"]{background:var(--user-accent,#855cd6);border-color:var(--user-accent,#855cd6);color:#fff}
+.studio-tab[aria-selected="true"] img{filter:none}
+.studio-tab-count{font-weight:400;opacity:.95}
+.studio-tab-panel{min-width:0}
+.studio-tab-panel[hidden]{display:none!important}
+.studio-section-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 16px}
+.studio-section-heading h2{margin:0;color:#53627b;font-size:21px;font-weight:700;line-height:1.3}
+.studio-status{margin:0 0 14px;color:#6d7e97;font-size:13px}
+.studio-status:empty{display:none}
+.studio-status.error{padding:12px 14px;border:1px solid #f2ccd2;border-radius:8px;background:#fff1f2;color:#9e3e4c}
+.studio-project-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px 16px;align-items:stretch}
+.studio-project-card{display:flex;min-width:0;flex-direction:column;overflow:hidden;border:1px solid #d1d8e2;border-radius:6px;background:#fff;color:#575e75;text-decoration:none;transition:box-shadow .12s ease,transform .12s ease}
+.studio-project-card:hover{box-shadow:0 3px 9px #3447661a;text-decoration:none;transform:translateY(-1px)}
+.studio-project-media{display:block;overflow:hidden;width:100%;aspect-ratio:4/3;background:#fff;border-bottom:1px solid #eef0f4}
 .studio-project-media img{display:block;width:100%;height:100%;object-fit:cover}
-.studio-project-title{display:-webkit-box;overflow:hidden;-webkit-box-orient:vertical;-webkit-line-clamp:2;font-size:14px;line-height:1.25;font-weight:600;overflow-wrap:anywhere}
-.studio-project-author{color:#778399;font-size:12px;overflow-wrap:anywhere}
-.studio-load-wrap{display:flex;justify-content:center;padding:0 18px 20px}
-.studio-load-more{min-height:38px;padding:9px 16px;border:1px solid var(--user-accent,#855cd6);border-radius:8px;background:var(--user-accent,#855cd6);color:#fff;font:600 14px/1.3 "Helvetica Neue",Helvetica,Arial,sans-serif;cursor:pointer}
-.studio-load-more:hover{background:var(--user-accent-dark,#6941a5)}
-.studio-load-more[hidden]{display:none}
-@media(max-width:850px){.studio-project-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:18px 14px}}
-@media(max-width:620px){.studio-wrap{width:calc(100% - 20px);margin:18px auto 35px}.studio-heading h1{font-size:23px}.studio-panel-header{padding:12px}.studio-project-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:17px 12px;padding:12px}}
+.studio-project-info{display:flex;align-items:center;gap:7px;min-width:0;min-height:53px;padding:6px 7px}
+.studio-project-avatar{flex:0 0 30px;width:30px;height:30px;object-fit:cover;border:1px solid #d8e0ec;border-radius:5px;background:#eaf1fc}
+.studio-project-copy{display:flex;min-width:0;flex-direction:column;gap:2px}
+.studio-project-title{display:block;overflow:hidden;color:var(--user-accent-dark,#6941a5);font-size:11px;font-weight:500;line-height:1.25;text-overflow:ellipsis;white-space:nowrap}
+.studio-project-author{display:block;overflow:hidden;color:#68768e;font-size:10px;line-height:1.2;text-overflow:ellipsis;white-space:nowrap}
+.studio-empty{grid-column:1/-1;padding:30px 16px;border:1px dashed #c7d5e9;border-radius:8px;background:#f4f8ff;color:#77869e;text-align:center}
+.studio-load-wrap{display:flex;justify-content:center;margin:19px 0 0}
+.studio-load-more{min-height:36px;padding:8px 16px;border:1px solid var(--user-accent,#855cd6);border-radius:999px;background:#fff;color:var(--user-accent-dark,#6941a5);font-size:12px;font-weight:700;cursor:pointer}
+.studio-load-more:hover{background:var(--user-accent-pale,#f0eafb)}
+.studio-load-more[hidden]{display:none!important}
+.studio-comments-list,.studio-activity-list{display:grid;gap:14px}
+.studio-comment{display:grid;grid-template-columns:44px minmax(0,1fr);gap:10px;align-items:start}
+.studio-comment-avatar-link{display:block;width:44px;height:44px;overflow:hidden;border:1px solid #c9d9f7;border-radius:5px;background:#d9e8fc}
+.studio-comment-avatar{display:block;width:100%;height:100%;object-fit:cover}
+.studio-comment-main{min-width:0}
+.studio-comment-author{display:inline-block;margin-bottom:4px;font-size:13px;font-weight:700;color:var(--user-accent-dark,#6941a5);overflow-wrap:anywhere}
+.studio-comment-bubble{position:relative;padding:10px 11px;border:1px solid #d8dfe9;border-radius:8px;background:#fff;color:#53627b;overflow-wrap:anywhere}
+.studio-comment-bubble:before{content:"";position:absolute;top:-6px;left:10px;width:10px;height:10px;border-top:1px solid #d8dfe9;border-left:1px solid #d8dfe9;background:#fff;transform:rotate(45deg)}
+.studio-comment-content{position:relative;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.45}
+.studio-comment-content a{color:var(--user-accent-dark,#6941a5);font-weight:600;overflow-wrap:anywhere}
+.studio-comment-time{margin-top:9px;color:#8b98ad;font-size:10px}
+.studio-curator-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.studio-curator-card{display:flex;align-items:center;gap:10px;min-width:0;padding:12px;border:1px solid #d3dce9;border-radius:8px;background:#fff;color:var(--user-accent-dark,#6941a5);text-decoration:none}
+.studio-curator-card:hover{box-shadow:0 2px 6px #30446217;text-decoration:none}
+.studio-curator-avatar{width:44px;height:44px;flex:0 0 44px;object-fit:cover;border-radius:5px;background:#eaf1fc}
+.studio-curator-copy{min-width:0}
+.studio-curator-name{display:block;overflow:hidden;font-weight:600;font-size:12px;text-overflow:ellipsis;white-space:nowrap}
+.studio-curator-caption{display:block;margin-top:2px;color:#8491a5;font-size:10px}
+.studio-activity-item{display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;padding:12px;border:1px solid #d3dce9;border-radius:8px;background:#fff;color:#53627b}
+.studio-activity-icon{width:26px;height:26px;object-fit:contain}
+.studio-activity-message{min-width:0;overflow-wrap:anywhere;line-height:1.5}
+.studio-activity-message a{color:var(--user-accent-dark,#6941a5);font-weight:600}
+.studio-activity-time{margin-top:5px;color:#8794a8;font-size:10px}
+.studio-bottom-note{margin:24px 0 0;color:#7c8aa0;font-size:11px}
+@media(min-width:1160px){.studio-layout{grid-template-columns:300px minmax(0,1fr);gap:40px}.studio-description{height:306px}.studio-title{font-size:28px}.studio-project-grid{gap:18px 20px}.studio-project-info{min-height:58px;padding:7px 9px}.studio-project-avatar{width:40px;height:40px;flex-basis:40px}.studio-project-title{font-size:13px}.studio-project-author{font-size:11px}}
+@media(max-width:900px){.studio-layout{grid-template-columns:200px minmax(0,1fr);gap:20px}.studio-project-grid{gap:12px}.studio-project-info{min-height:50px}.studio-project-avatar{width:26px;height:26px;flex-basis:26px}.studio-project-title{font-size:10px}.studio-curator-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:650px){.studio-page{width:calc(100% - 18px);margin:14px auto 32px}.studio-layout{grid-template-columns:minmax(0,1fr);gap:22px}.studio-sidebar{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start;gap:10px}.studio-title,.studio-sidebar-meta,.studio-meta-actions,.studio-note{grid-column:1/-1}.studio-title{font-size:22px}.studio-follow{grid-column:1/-1;grid-row:2}.studio-cover{grid-column:1/-1;grid-row:3;aspect-ratio:16/9;max-height:240px}.studio-description{grid-column:1/-1;height:210px}.studio-sidebar-meta{grid-row:auto}.studio-tabs{gap:5px;margin:0 0 19px;padding-bottom:10px}.studio-tab{flex:1 1 auto;min-width:0;gap:4px;padding:7px 8px;font-size:10px}.studio-tab img{width:13px;height:13px}.studio-section-heading h2{font-size:19px}.studio-project-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.studio-project-title{font-size:11px}.studio-project-author{font-size:10px}.studio-curator-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.studio-curator-card{padding:9px;gap:7px}.studio-curator-avatar{width:34px;height:34px;flex-basis:34px}.studio-comment{grid-template-columns:36px minmax(0,1fr);gap:8px}.studio-comment-avatar-link{width:36px;height:36px}}
+@media(max-width:390px){.studio-sidebar{grid-template-columns:minmax(0,1fr)}.studio-cover,.studio-follow,.studio-title,.studio-description,.studio-sidebar-meta,.studio-meta-actions,.studio-note{grid-column:1}.studio-project-grid{gap:10px}.studio-curator-grid{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.studio-project-card{transition:none}.studio-project-card:hover{transform:none}}
 </style>
 </head>
 <body>
@@ -74,20 +136,69 @@ body{margin:0;background:#fafafa;color:#536579;font:16px/1.45 "Helvetica Neue",H
 </div>
 </nav>
 </header>
-<main class="studio-wrap">
-<header class="studio-heading">
-<h1 id="studio-title">Loading studio…</h1>
-<p class="studio-description" id="studio-description"></p>
-<p class="studio-meta" id="studio-meta"></p>
-</header>
-<section class="studio-panel" aria-labelledby="studio-projects-heading">
-<div class="studio-panel-header"><h2 id="studio-projects-heading">Studio Projects</h2></div>
-<p class="studio-status" id="studio-status" role="status" aria-live="polite">Loading public projects…</p>
+<main class="studio-page">
+<div class="studio-layout">
+<aside class="studio-sidebar" aria-label="Studio information">
+<h1 class="studio-title" id="studio-title">Loading studio…</h1>
+<button class="studio-follow" id="studio-follow" type="button">
+<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2.8 8 12 13l7.2-3.9V16h2V8L12 3Zm-6.7 9.3V17L12 21l6.7-4v-4.7L12 16l-6.7-3.7Z"/></svg>
+<span>Follow Studio</span>
+</button>
+<img class="studio-cover" id="studio-image" src="https://uploads.scratch.mit.edu/galleries/thumbnails/28715018.png" alt="Studio thumbnail" loading="lazy">
+<div class="studio-description" id="studio-description" tabindex="0" aria-label="Studio description">Loading studio description…</div>
+<div class="studio-sidebar-meta">
+<div class="studio-meta-line"><img src="./assets/scratch-studio/last-updated-icon.svg" alt=""><span id="studio-updated">Updated date unavailable</span></div>
+<div class="studio-meta-line"><img src="./assets/scratch-studio/followers-icon.svg" alt=""><span id="studio-followers">Followers unavailable</span></div>
+</div>
+<div class="studio-meta-actions">
+<button class="studio-report" id="studio-report" type="button"><img src="./assets/scratch-studio/report-icon.svg" alt="">Report</button>
+<p class="studio-note" id="studio-action-status" role="status" aria-live="polite" hidden></p>
+</div>
+</aside>
+<div class="studio-main">
+<nav class="studio-tabs" aria-label="Studio sections" role="tablist">
+<button class="studio-tab" type="button" role="tab" id="tab-projects" data-tab="projects" aria-selected="true" aria-controls="panel-projects">
+<img src="./assets/scratch-studio/projects-icon.svg" alt=""><span>Projects</span><span class="studio-tab-count" id="studio-project-count"></span>
+</button>
+<button class="studio-tab" type="button" role="tab" id="tab-comments" data-tab="comments" aria-selected="false" aria-controls="panel-comments">
+<img src="./assets/scratch-studio/comments-icon.svg" alt=""><span>Comments</span><span class="studio-tab-count" id="studio-comment-count"></span>
+</button>
+<button class="studio-tab" type="button" role="tab" id="tab-curators" data-tab="curators" aria-selected="false" aria-controls="panel-curators">
+<img src="./assets/scratch-studio/curator-icon.svg" alt=""><span>Curators</span>
+</button>
+<button class="studio-tab" type="button" role="tab" id="tab-activity" data-tab="activity" aria-selected="false" aria-controls="panel-activity">
+<img src="./assets/scratch-studio/activity-icon.svg" alt=""><span>Activity</span>
+</button>
+</nav>
+<section class="studio-tab-panel" id="panel-projects" role="tabpanel" aria-labelledby="tab-projects">
+<div class="studio-section-heading"><h2>Projects</h2></div>
+<p class="studio-status" id="studio-project-status" role="status" aria-live="polite">Loading projects…</p>
 <div class="studio-project-grid" id="studio-project-grid"></div>
-<div class="studio-load-wrap"><button class="studio-load-more" id="studio-load-more" type="button" hidden>Load more projects</button></div>
+<div class="studio-load-wrap"><button class="studio-load-more" id="studio-project-more" type="button" hidden>Load more projects</button></div>
 </section>
+<section class="studio-tab-panel" id="panel-comments" role="tabpanel" aria-labelledby="tab-comments" hidden>
+<div class="studio-section-heading"><h2>Comments</h2></div>
+<p class="studio-status" id="studio-comment-status" role="status" aria-live="polite"></p>
+<div class="studio-comments-list" id="studio-comments-list"></div>
+<div class="studio-load-wrap"><button class="studio-load-more" id="studio-comment-more" type="button" hidden>Load more comments</button></div>
+</section>
+<section class="studio-tab-panel" id="panel-curators" role="tabpanel" aria-labelledby="tab-curators" hidden>
+<div class="studio-section-heading"><h2>Curators</h2></div>
+<p class="studio-status" id="studio-curator-status" role="status" aria-live="polite"></p>
+<div class="studio-curator-grid" id="studio-curator-grid"></div>
+<div class="studio-load-wrap"><button class="studio-load-more" id="studio-curator-more" type="button" hidden>Load more curators</button></div>
+</section>
+<section class="studio-tab-panel" id="panel-activity" role="tabpanel" aria-labelledby="tab-activity" hidden>
+<div class="studio-section-heading"><h2>Activity</h2></div>
+<p class="studio-status" id="studio-activity-status" role="status" aria-live="polite"></p>
+<div class="studio-activity-list" id="studio-activity-list"></div>
+<div class="studio-load-wrap"><button class="studio-load-more" id="studio-activity-more" type="button" hidden>Load more activity</button></div>
+</section>
+<p class="studio-bottom-note">Project thumbnails and studio information are provided by Scratch's public API. Scratch Explorer is an independent community project.</p>
+</div>
+</div>
 </main>
-<script src="./js/studio-view.js?v=20261018-internal-nav-2"></script>
+<script src="./js/studio-view.js?v=20261018-studio-view-3"></script>
 <script src="./js/auth.js?v=20261018-internal-nav-2"></script>
 </body>
 </html>
