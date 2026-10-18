@@ -1,8 +1,8 @@
 const path = require('path');
-const webpack = require('webpack');
+const { rspack } = require('@rspack/core');
 
 // Plugins
-const CopyWebpackPlugin = require('copy-webpack-plugin');
+const CopyWebpackPlugin = rspack.CopyRspackPlugin;
 const HtmlWebpackPlugin = require('html-webpack-plugin');
 
 const ScratchWebpackConfigBuilder = require('scratch-webpack-configuration');
@@ -72,7 +72,7 @@ const baseConfig = new ScratchWebpackConfigBuilder(
         resourceQuery: /^$/, // reject any query string
         type: 'asset' // let webpack decide on the best type of asset
     })
-    .addPlugin(new webpack.DefinePlugin({
+    .addPlugin(new rspack.DefinePlugin({
         'process.env.DEBUG': Boolean(process.env.DEBUG),
         'process.env.GA_ID': `"${process.env.GA_ID || 'UA-000000-01'}"`,
         'process.env.GTM_ENV_AUTH': `"${process.env.GTM_ENV_AUTH || ''}"`,
@@ -118,7 +118,7 @@ const baseConfig = new ScratchWebpackConfigBuilder(
     }));
 
 if (!process.env.CI) {
-    baseConfig.addPlugin(new webpack.ProgressPlugin());
+    baseConfig.addPlugin(new rspack.ProgressPlugin());
 }
 
 // build the shipping library in `dist/`
@@ -274,4 +274,23 @@ case 'standalone-only': config = standaloneOnlyConfig.get(); break;
 default: config = buildConfig.get(); break;
 }
 
-module.exports = buildDist || process.env.BUILD_TYPE === 'standalone-only' ? config : buildConfig.get();
+const selectedConfig = buildDist || process.env.BUILD_TYPE === 'standalone-only' ? config : buildConfig.get();
+
+// Rspack's native SWC minimizer replaces the memory-heavy Terser worker pool.
+selectedConfig.optimization = {
+    ...selectedConfig.optimization,
+    minimize: true,
+    minimizer: [new rspack.SwcJsMinimizerRspackPlugin()]
+};
+
+selectedConfig.parallelism = 2;
+
+// Scratch's shared config creates webpack's ProvidePlugin. Replace it with the
+// Rspack implementation before starting the compilation.
+selectedConfig.plugins = (selectedConfig.plugins || []).map(plugin =>
+    plugin && plugin.constructor && plugin.constructor.name === 'ProvidePlugin'
+        ? new rspack.ProvidePlugin({Buffer: ['buffer', 'Buffer']})
+        : plugin
+);
+
+module.exports = selectedConfig;
