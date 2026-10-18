@@ -92,6 +92,7 @@
             if (match) return "./studio.html?id=" + encodeURIComponent(match[1]);
             if (url.pathname.startsWith("/search/projects")) return "./search.html?q=" + encodeURIComponent(url.searchParams.get("q") || "");
             if (url.pathname === "/") return "./";
+            return "./";
         } catch (error) {}
         return "";
     }
