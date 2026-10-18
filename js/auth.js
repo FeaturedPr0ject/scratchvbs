@@ -8,6 +8,8 @@
     const panel = document.getElementById("sign-in-panel");
     const panelTitle = document.getElementById("account-panel-title") || (panel && panel.querySelector("h2"));
     const accountProfileLink = document.getElementById("account-profile-link");
+    const headerActivityLink = document.getElementById("scratch-header-activity");
+    const headerProjectsLink = document.getElementById("scratch-header-projects");
     const anonymous = document.getElementById("sign-in-anonymous");
     const authenticated = document.getElementById("sign-in-authenticated");
     const welcome = document.getElementById("sign-in-welcome");
@@ -84,6 +86,16 @@
             panelTitle.hidden = Boolean(currentUser);
         }
         if (accountProfileLink) accountProfileLink.href = currentUser ? "./users.html?username=" + encodeURIComponent(currentUser) : "./users.html";
+        if (headerActivityLink) {
+            headerActivityLink.href = currentUser ? "./users.html?username=" + encodeURIComponent(currentUser) + "#activity-column" : "./users.html";
+            headerActivityLink.title = currentUser ? "Your public activity" : "Explore user activity";
+            headerActivityLink.setAttribute("aria-label", headerActivityLink.title);
+        }
+        if (headerProjectsLink) {
+            headerProjectsLink.href = currentUser ? "./projects.html?user=" + encodeURIComponent(currentUser) : "./search.html";
+            headerProjectsLink.title = currentUser ? "Your shared projects" : "Search projects";
+            headerProjectsLink.setAttribute("aria-label", headerProjectsLink.title);
+        }
         toggle.setAttribute("aria-label", currentUser ? "Account: " + currentUser : "Sign in");
         if (accountAvatar) {
             if (currentUser) {
