@@ -74,7 +74,7 @@
     }
 
     function studioUrl(id) {
-        return /^\\d{1,20}$/.test(String(id || "")) ? "./studio.html?id=" + encodeURIComponent(id) : "./";
+        return /^\d{1,20}$/.test(String(id || "")) ? "./studio.html?id=" + encodeURIComponent(id) : "./";
     }
 
     function thumbnailUrl(studio) {
@@ -86,7 +86,7 @@
 
     function createStudioCard(studio) {
         const id = String(studio && studio.id || "");
-        if (!/^\\d{1,20}$/.test(id)) return null;
+        if (!/^\d{1,20}$/.test(id)) return null;
 
         const titleText = String(studio.title || studio.name || "Untitled studio");
         const card = node("a", "featured-card");
