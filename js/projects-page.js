@@ -42,12 +42,10 @@
             };
 
             const userLink = node("a", "", user.username);
-            userLink.href = api.profileUrl(user.username);
-            userLink.target = "_blank";
-            userLink.rel = "noopener noreferrer";
+            userLink.href = "./users.html?username=" + encodeURIComponent(user.username);
             heading.replaceChildren(userLink, document.createTextNode(" » Shared Projects"));
             document.title = user.username + " » Shared Projects";
-            profileLink.href = api.profileUrl(user.username);
+            profileLink.href = "./users.html?username=" + encodeURIComponent(user.username);
 
             const items = await api.getProjects(user.username, 25);
             grid.replaceChildren();
