@@ -186,30 +186,11 @@
         }
     }
 
-    async function toggleAll(kind) {
-        const state = states[kind];
-        const view = sections[kind];
-        if (state.loading) return;
-
-        if (state.expanded) {
-            state.expanded = false;
-            view.track.classList.remove("is-expanded");
-            view.track.scrollLeft = 0;
-            updateArrows(kind);
-            return;
-        }
-
-        const version = requestVersion;
-        view.viewAll.disabled = true;
-        while (version === requestVersion && state.hasMore && !state.loading && state.offset < MAX_STUDIOS) {
-            await loadPage(kind, false, version);
-        }
-        if (version !== requestVersion) return;
-        state.expanded = true;
-        view.track.classList.add("is-expanded");
-        view.track.scrollLeft = 0;
-        view.viewAll.disabled = false;
-        updateArrows(kind);
+    function openAll(kind) {
+        if (!currentUsername) return;
+        const target = "./studio-list.html?username=" + encodeURIComponent(currentUsername) +
+            "&type=" + encodeURIComponent(kind);
+        window.location.href = target;
     }
 
     Object.keys(sections).forEach(function (kind) {
@@ -233,7 +214,7 @@
             else view.track.scrollBy({ left: distance, behavior: "smooth" });
         });
         view.track.addEventListener("scroll", function () { updateArrows(kind); }, { passive: true });
-        view.viewAll.addEventListener("click", function () { toggleAll(kind); });
+        view.viewAll.addEventListener("click", function () { openAll(kind); });
     });
 
     function reset() {
