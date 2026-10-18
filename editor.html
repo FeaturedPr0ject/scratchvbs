@@ -113,8 +113,16 @@ body{display:flex;flex-direction:column;overflow:hidden;background:var(--page);c
     });
 
     window.addEventListener("message", function (event) {
-        if (event.origin !== editorUrl.origin) return;
-        if (event.data && event.data.type === "scratch-editor-ready") {
+        if (event.origin !== editorUrl.origin || !event.data) return;
+
+        if (event.data.type === "scratch-navigate-to-project") {
+            var requestedProjectId = String(event.data.projectId || "");
+            if (!/^\d{1,20}$/.test(requestedProjectId) || requestedProjectId === "0") return;
+            window.location.href = "./project.html?id=" + encodeURIComponent(requestedProjectId);
+            return;
+        }
+
+        if (event.data.type === "scratch-editor-ready") {
             loading.hidden = true;
             status.textContent = projectIdIsValid ? "Project #" + projectId + " loaded" : "Ready";
         }
