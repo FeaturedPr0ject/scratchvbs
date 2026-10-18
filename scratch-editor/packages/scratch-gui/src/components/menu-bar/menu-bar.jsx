@@ -313,7 +313,7 @@ class MenuBar extends React.Component {
             </Button>
         );
 
-        const debugLabel = this.props.intl.formatMessage(ariaMessages.debug).replace(/\\s*\\.DANV\\s*$/i, '');
+        const debugLabel = this.props.intl.formatMessage(ariaMessages.debug).replace(/\s*\.DANV\s*$/i, '');
         const menuOpts = this.props.accountMenuOptions;
 
         return (
