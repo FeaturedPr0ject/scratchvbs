@@ -187,21 +187,12 @@ const buildConfig = baseConfig.clone()
         template: 'src/playground/index.ejs',
         title: 'Scratch 3.0 GUI'
     }))
-    .addPlugin(new rspack.HtmlRspackPlugin({
+    .addPlugin(new HtmlWebpackPlugin({
+        ...commonHtmlWebpackPluginOptions,
         chunks: ['guistandalone'],
         filename: 'standalone.html',
-        title: 'Scratch 3.0 GUI: Standalone Mode',
-        templateContent: `<!DOCTYPE html>
-<html>
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="google" value="notranslate">
-<link rel="shortcut icon" href="static/favicon.ico">
-<title>Scratch 3.0 GUI: Standalone Mode</title>
-</head>
-<body></body>
-</html>`
+        template: 'src/playground/index.ejs',
+        title: 'Scratch 3.0 GUI: Standalone Mode'
     }))
     .addPlugin(new HtmlWebpackPlugin({
         ...commonHtmlWebpackPluginOptions,
