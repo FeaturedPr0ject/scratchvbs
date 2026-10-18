@@ -52,6 +52,24 @@
         return Math.floor(days / 365) + " year ago";
     }
 
+    function internalScratchUrl(value) {
+        try {
+            const url = new URL(value, window.location.origin);
+            if (url.hostname !== "scratch.mit.edu" && !url.hostname.endsWith(".scratch.mit.edu")) return "";
+            let match = url.pathname.match(/^\/projects\/(\d+)(?:\/(?:remix|editor))?\/?$/);
+            if (match) return "./project.html?id=" + encodeURIComponent(match[1]);
+            match = url.pathname.match(/^\/projects\/(\d+)\/comments\/?$/);
+            if (match) return "./project.html?id=" + encodeURIComponent(match[1]) + "#project-comments";
+            match = url.pathname.match(/^\/users\/([a-zA-Z0-9_-]{1,30})\/?$/);
+            if (match) return "./users.html?username=" + encodeURIComponent(match[1]);
+            match = url.pathname.match(/^\/studios\/(\d+)(?:\/.*)?$/);
+            if (match) return "./studio.html?id=" + encodeURIComponent(match[1]);
+            if (url.pathname.startsWith("/search/projects")) return "./search.html?q=" + encodeURIComponent(url.searchParams.get("q") || "");
+            if (url.pathname === "/") return "./";
+        } catch (error) {}
+        return "";
+    }
+
     function activityIcon(type) {
         const paths = {
             "project-love": "M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z",
@@ -127,6 +145,7 @@
         }
 
         const activityColumn = element("section", "profile-column");
+        activityColumn.id = "activity-column";
         activityColumn.appendChild(element("h2", "", i18n.locale === "vi" ? "Hoạt động gần đây" : "What I've been doing"));
         const activityList = element("ul", "activity-list");
         if (Array.isArray(activities) && activities.length) {
@@ -137,9 +156,12 @@
                 const title = item.title || item.message || (item.type ? item.type.replace(/([a-z])([A-Z])/g, "$1 $2") : "Scratch activity");
                 if (item.url) {
                     const link = element("a", "activity-link", title);
-                    link.href = item.url;
-                    link.target = "_blank";
-                    link.rel = "noopener noreferrer";
+                    const internal = internalScratchUrl(item.url);
+                    link.href = internal || item.url;
+                    if (!internal) {
+                        link.target = "_blank";
+                        link.rel = "noopener noreferrer";
+                    }
                     content.appendChild(link);
                 } else {
                     content.appendChild(element("div", "activity-description", title));
