@@ -65,14 +65,38 @@
     }
 
     function setProjectLinks(id) {
-        const scratchUrl = "https://scratch.mit.edu/projects/" + encodeURIComponent(id) + "/";
-        document.getElementById("project-remix").href = scratchUrl + "remix/";
-        document.getElementById("project-editor").href = scratchUrl + "editor/";
-        document.getElementById("project-report").href = scratchUrl;
-        document.getElementById("project-add-studio").href = scratchUrl;
-        iframe.src = scratchUrl + "embed";
+        const projectUrl = "./project.html?id=" + encodeURIComponent(id);
+        document.getElementById("project-remix").href = "#utility-status";
+        document.getElementById("project-editor").href = "#player-frame";
+        document.getElementById("project-report").href = "#utility-status";
+        document.getElementById("project-add-studio").href = "#utility-status";
+        iframe.src = "https://scratch.mit.edu/projects/" + encodeURIComponent(id) + "/embed";
+        iframe.title = "Scratch project player";
+        document.getElementById("copy-project-link").dataset.projectUrl = new URL(projectUrl, window.location.href).href;
         setDefaultAvatar();
     }
+
+    function showLocalActionMessage(message, shouldScrollToPlayer) {
+        if (utilityStatus) utilityStatus.textContent = message;
+        if (shouldScrollToPlayer) {
+            const frame = document.getElementById("player-frame");
+            if (frame) frame.scrollIntoView({ behavior: "smooth", block: "center" });
+        }
+    }
+
+    [
+        ["project-remix", "Remixing requires Scratch's editor. This Explorer page has stayed open.", false],
+        ["project-editor", "The embedded project player is shown here. Full block editing is not available inside the player.", true],
+        ["project-report", "Reporting is handled by Scratch. Explorer did not submit a report or leave this page.", false],
+        ["project-add-studio", "Adding a project to a studio requires Scratch account permissions. No change was made, and this page stayed open.", false]
+    ].forEach(function (action) {
+        const link = document.getElementById(action[0]);
+        if (!link) return;
+        link.addEventListener("click", function (event) {
+            event.preventDefault();
+            showLocalActionMessage(action[1], action[2]);
+        });
+    });
 
     function showMetadataUnavailable(message) {
         status.textContent = message;
@@ -144,7 +168,7 @@
     }
 
     document.getElementById("copy-project-link").addEventListener("click", async function () {
-        const currentUrl = window.location.href;
+        const currentUrl = document.getElementById("copy-project-link").dataset.projectUrl || window.location.href;
         try {
             await navigator.clipboard.writeText(currentUrl);
             utilityStatus.textContent = "Project link copied.";
