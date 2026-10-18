@@ -73,18 +73,30 @@ body{display:flex;flex-direction:column;overflow:hidden;background:var(--page);c
     "use strict";
     var editorUrl = new URL("https://scratch-model-realtime-scratch-edit.vercel.app/standalone.html");
     var params = new URLSearchParams(window.location.search);
-    var projectId = String(params.get("id") || "").trim();
+    var projectId = String(params.get("id") || params.get("project_id") || "").trim();
+    var projectIdIsValid = /^\d{1,20}$/.test(projectId);
     var frame = document.getElementById("scratch-editor-frame");
     var status = document.getElementById("editor-status");
     var loading = document.getElementById("editor-loading");
     var openNew = document.getElementById("editor-open-new");
     var back = document.getElementById("editor-back");
+    var heading = document.querySelector(".editor-heading h1");
 
-    if (/^\d{1,20}$/.test(projectId)) {
+    if (projectIdIsValid) {
         editorUrl.hash = projectId;
         back.href = "./project.html?id=" + encodeURIComponent(projectId);
+        status.textContent = "Loading project #" + projectId + "…";
+        heading.textContent = "Scratch Editor · #" + projectId;
+        document.title = "Scratch Editor · #" + projectId + " | Scratch Explorer";
     } else {
         back.href = "./";
+        if (projectId) {
+            status.textContent = "Invalid project ID";
+            loading.querySelector("strong").textContent = "Invalid project ID";
+            loading.querySelector("p").textContent = "Open a project page and choose See inside to edit a valid Scratch project.";
+        } else {
+            status.textContent = "Starting a new project…";
+        }
     }
 
     var editorHref = editorUrl.href;
@@ -93,7 +105,11 @@ body{display:flex;flex-direction:column;overflow:hidden;background:var(--page);c
 
     frame.addEventListener("load", function () {
         loading.hidden = true;
-        status.textContent = "Editor frame loaded";
+        if (projectIdIsValid) {
+            status.textContent = "Project #" + projectId + " loaded in editor";
+        } else if (!projectId) {
+            status.textContent = "Editor frame loaded";
+        }
     });
 
     window.addEventListener("message", function (event) {
