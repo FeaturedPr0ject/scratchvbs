@@ -117,7 +117,7 @@ export default async function handler(req, res) {
         const page = studios.slice(offset, offset + limit);
         for (let i = 0; i < page.length; i += 6) {
             await Promise.all(page.slice(i, i + 6).map(async function (studio) {
-                if (!/^Studio \\d+$/.test(String(studio.title || ""))) return;
+                if (!/^Studio \d+$/.test(String(studio.title || ""))) return;
                 try {
                     const detailResponse = await fetch("https://api.scratch.mit.edu/studios/" + encodeURIComponent(studio.id), {
                         headers: {
