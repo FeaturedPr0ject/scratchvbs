@@ -78,6 +78,24 @@
         return decoded;
     }
 
+    function internalScratchUrl(value) {
+        try {
+            const url = new URL(value, window.location.origin);
+            if (url.hostname !== "scratch.mit.edu" && !url.hostname.endsWith(".scratch.mit.edu")) return "";
+            let match = url.pathname.match(/^\/projects\/(\d+)(?:\/(?:remix|editor))?\/?$/);
+            if (match) return "./project.html?id=" + encodeURIComponent(match[1]);
+            match = url.pathname.match(/^\/projects\/(\d+)\/comments\/?$/);
+            if (match) return "./project.html?id=" + encodeURIComponent(match[1]) + "#project-comments";
+            match = url.pathname.match(/^\/users\/([a-zA-Z0-9_-]{1,30})\/?$/);
+            if (match) return "./users.html?username=" + encodeURIComponent(match[1]);
+            match = url.pathname.match(/^\/studios\/(\d+)(?:\/.*)?$/);
+            if (match) return "./studio.html?id=" + encodeURIComponent(match[1]);
+            if (url.pathname.startsWith("/search/projects")) return "./search.html?q=" + encodeURIComponent(url.searchParams.get("q") || "");
+            if (url.pathname === "/") return "./";
+        } catch (error) {}
+        return "";
+    }
+
     function addLinkedContent(target, text) {
         const raw = decodeHtmlEntities(text);
         const tokenPattern = /https?:\/\/[^\s]+|@[a-zA-Z0-9_-]{1,30}/g;
@@ -94,8 +112,6 @@
                 const username = token.slice(1);
                 const link = makeNode("a", "", token);
                 link.href = "./users.html?username=" + encodeURIComponent(username);
-                link.target = "_blank";
-                link.rel = "noopener noreferrer";
                 target.appendChild(link);
                 cursor = match.index + token.length;
             } else {
@@ -103,9 +119,12 @@
                 while (/[.,!?;:)]$/.test(url)) url = url.slice(0, -1);
                 if (url.length) {
                     const link = makeNode("a", "", url);
-                    link.href = url;
-                    link.target = "_blank";
-                    link.rel = "noopener noreferrer";
+                    const internal = internalScratchUrl(url);
+                    link.href = internal || url;
+                    if (!internal) {
+                        link.target = "_blank";
+                        link.rel = "noopener noreferrer";
+                    }
                     target.appendChild(link);
                 }
                 if (url.length < token.length) {
@@ -141,8 +160,6 @@
 
         const avatarLink = makeNode("a", "comment-avatar-link");
         avatarLink.href = "./users.html?username=" + encodeURIComponent(authorInfo.username);
-        avatarLink.target = "_blank";
-        avatarLink.rel = "noopener noreferrer";
         avatarLink.setAttribute("aria-label", authorInfo.username + " Scratch profile");
 
         const avatar = makeNode("img", "comment-avatar");
@@ -161,8 +178,6 @@
         const main = makeNode("div", "comment-main");
         const author = makeNode("a", "comment-author", authorInfo.username);
         author.href = "./users.html?username=" + encodeURIComponent(authorInfo.username);
-        author.target = "_blank";
-        author.rel = "noopener noreferrer";
         main.appendChild(author);
 
         const bubble = makeNode("div", "comment-bubble");
@@ -237,7 +252,8 @@
     async function toggleReplies(comment, article, button) {
         const commentId = String(comment && comment.id !== undefined ? comment.id : "");
         if (!/^\d{1,20}$/.test(commentId)) {
-            window.open("https://scratch.mit.edu/projects/" + encodeURIComponent(activeProjectId) + "/", "_blank", "noopener");
+            const utilityStatus = document.getElementById("utility-status");
+            if (utilityStatus) utilityStatus.textContent = "Replies are unavailable for this comment.";
             return;
         }
         const container = article.querySelector(".comment-replies");
@@ -257,11 +273,9 @@
 
         if (Number(comment && comment.reply_count || 0) === 0) {
             container.replaceChildren();
-            const empty = makeNode("p", "comment-reply-empty", "No replies yet. You can reply on Scratch.");
+            const empty = makeNode("p", "comment-reply-empty", "No replies yet. You can view the project here.");
             const officialReplyLink = makeNode("a", "comment-reply-link", "Open project");
-            officialReplyLink.href = "https://scratch.mit.edu/projects/" + encodeURIComponent(activeProjectId) + "/";
-            officialReplyLink.target = "_blank";
-            officialReplyLink.rel = "noopener noreferrer";
+            officialReplyLink.href = "./project.html?id=" + encodeURIComponent(activeProjectId) + "#project-comments";
             empty.appendChild(document.createTextNode(" "));
             empty.appendChild(officialReplyLink);
             container.appendChild(empty);
@@ -281,20 +295,16 @@
                 replies.forEach(function (reply) {
                     container.appendChild(makeCommentItem(reply));
                 });
-                const officialReplyLink = makeNode("a", "comment-reply-link", "Reply on Scratch");
-                officialReplyLink.href = "https://scratch.mit.edu/projects/" + encodeURIComponent(activeProjectId) + "/";
-                officialReplyLink.target = "_blank";
-                officialReplyLink.rel = "noopener noreferrer";
+                const officialReplyLink = makeNode("a", "comment-reply-link", "Open project in Explorer");
+                officialReplyLink.href = "./project.html?id=" + encodeURIComponent(activeProjectId) + "#project-comments";
                 const replyHint = makeNode("p", "comment-reply-empty");
                 replyHint.appendChild(document.createTextNode("Want to add a reply? "));
                 replyHint.appendChild(officialReplyLink);
                 container.appendChild(replyHint);
             } else {
-                const empty = makeNode("p", "comment-reply-empty", "No replies yet. You can reply on Scratch.");
+                const empty = makeNode("p", "comment-reply-empty", "No replies yet. You can view the project here.");
                 const officialReplyLink = makeNode("a", "comment-reply-link", "Open project");
-                officialReplyLink.href = "https://scratch.mit.edu/projects/" + encodeURIComponent(activeProjectId) + "/";
-                officialReplyLink.target = "_blank";
-                officialReplyLink.rel = "noopener noreferrer";
+                officialReplyLink.href = "./project.html?id=" + encodeURIComponent(activeProjectId) + "#project-comments";
                 empty.appendChild(document.createTextNode(" "));
                 empty.appendChild(officialReplyLink);
                 container.appendChild(empty);
