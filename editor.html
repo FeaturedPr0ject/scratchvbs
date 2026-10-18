@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#855cd6">
+<meta name="description" content="Open the Scratch block editor inside Scratch Explorer.">
+<title>Scratch Editor | Scratch Explorer</title>
+<link rel="stylesheet" href="./styles/normalize.min.css">
+<link rel="stylesheet" href="./styles/scratch-nav.css?v=20261018-editor-page-1">
+<script src="./js/theme.js?v=20261018-editor-page-1"></script>
+<style>
+:root{color-scheme:light;--purple:#855cd6;--purple-dark:#6941a5;--ink:#575e75;--muted:#758096;--line:#dedee8;--page:#f7f7fb}
+*{box-sizing:border-box}
+html,body{width:100%;height:100%;min-height:100%;margin:0}
+body{display:flex;flex-direction:column;overflow:hidden;background:var(--page);color:var(--ink);font:14px/1.45 "Helvetica Neue",Helvetica,Arial,sans-serif}
+.scratch-global-header{flex:0 0 auto;position:relative;z-index:5}
+.editor-toolbar{display:flex;align-items:center;gap:12px;min-height:48px;padding:7px 14px;background:#fff;border-bottom:1px solid var(--line)}
+.editor-back{display:inline-flex;align-items:center;gap:7px;min-height:34px;padding:7px 10px;border:1px solid #ded6f2;border-radius:8px;color:var(--purple-dark);background:#fff;text-decoration:none;font-weight:700;white-space:nowrap}
+.editor-back:hover{background:#f5f0ff;text-decoration:none}
+.editor-heading{min-width:0;flex:1;display:flex;align-items:center;gap:8px}
+.editor-heading h1{font-size:15px;line-height:1.25;margin:0;color:#4b5267;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.editor-status{color:var(--muted);font-size:12px;white-space:nowrap}
+.editor-open-new{display:inline-flex;align-items:center;justify-content:center;min-height:34px;padding:7px 11px;border:1px solid #d7d1e7;border-radius:8px;color:var(--purple-dark);background:#fff;text-decoration:none;font-weight:700;white-space:nowrap}
+.editor-open-new:hover{background:#f5f0ff;text-decoration:none}
+.editor-frame-wrap{position:relative;isolation:isolate;flex:1;min-height:0;background:#f3f3f6}
+.editor-frame{position:absolute;inset:0;width:100%;height:100%;border:0;background:#fff;display:block}
+.editor-loading{position:absolute;inset:0;display:grid;place-items:center;padding:24px;text-align:center;background:#f7f7fb;color:#68718a;z-index:1;pointer-events:none}
+.editor-loading[hidden]{display:none}
+.editor-loading-inner{max-width:440px}
+.editor-spinner{width:28px;height:28px;margin:0 auto 12px;border:3px solid #ded6f2;border-top-color:var(--purple);border-radius:50%;animation:spin .8s linear infinite}
+.editor-loading strong{display:block;margin-bottom:5px;color:#4b5267;font-size:15px}
+.editor-loading p{margin:0;font-size:13px;line-height:1.5}
+.editor-loading a{color:var(--purple-dark);font-weight:700;pointer-events:auto}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(max-width:620px){.editor-toolbar{gap:7px;padding:6px 8px}.editor-back,.editor-open-new{padding:6px 8px;font-size:12px}.editor-heading{gap:5px}.editor-heading h1{font-size:13px}.editor-status{display:none}}
+@media(prefers-reduced-motion:reduce){.editor-spinner{animation:none}}
+</style>
+</head>
+<body>
+<header class="scratch-global-header">
+<nav class="scratch-global-nav" aria-label="Main navigation">
+<a class="scratch-global-logo" href="./" aria-label="Scratch Explorer home"><img src="https://scratch.mit.edu/images/logo_sm.png" alt="Scratch"></a>
+<a class="scratch-nav-link users" href="./users.html">Users</a>
+<a class="scratch-nav-link featured" href="./">Featured</a>
+<form class="scratch-topbar-search" action="./search.html" method="get" role="search">
+<button type="submit" aria-label="Search projects"></button>
+<input type="search" name="q" maxlength="200" placeholder="Search" aria-label="Search Scratch projects" autocomplete="off">
+</form>
+<a class="scratch-topbar-icon" href="./projects.html" title="Shared projects" aria-label="Shared projects"><img src="https://scratch.mit.edu/images/mystuff.png" alt=""></a>
+</nav>
+</header>
+<div class="editor-toolbar">
+<a id="editor-back" class="editor-back" href="./">← Back</a>
+<div class="editor-heading">
+<h1>Scratch Editor</h1>
+<span class="editor-status" id="editor-status">Loading editor…</span>
+</div>
+<a id="editor-open-new" class="editor-open-new" href="https://scratch-model-realtime-scratch-edit.vercel.app/standalone.html" target="_blank" rel="noopener noreferrer">Open separately ↗</a>
+</div>
+<main class="editor-frame-wrap" aria-label="Scratch editor">
+<iframe id="scratch-editor-frame" class="editor-frame" title="Scratch block editor" allow="camera; microphone; clipboard-read; clipboard-write; fullscreen" allowfullscreen></iframe>
+<div id="editor-loading" class="editor-loading">
+<div class="editor-loading-inner">
+<div class="editor-spinner" aria-hidden="true"></div>
+<strong>Opening Scratch Editor…</strong>
+<p>The editor is hosted separately and is loading inside this page. If you see a Vercel access screen, open it separately and check the deployment's access protection.</p>
+</div>
+</div>
+</main>
+<script>
+(function () {
+    "use strict";
+    var editorUrl = new URL("https://scratch-model-realtime-scratch-edit.vercel.app/standalone.html");
+    var params = new URLSearchParams(window.location.search);
+    var projectId = String(params.get("id") || "").trim();
+    var frame = document.getElementById("scratch-editor-frame");
+    var status = document.getElementById("editor-status");
+    var loading = document.getElementById("editor-loading");
+    var openNew = document.getElementById("editor-open-new");
+    var back = document.getElementById("editor-back");
+
+    if (/^\d{1,20}$/.test(projectId)) {
+        editorUrl.hash = projectId;
+        back.href = "./project.html?id=" + encodeURIComponent(projectId);
+    } else {
+        back.href = "./";
+    }
+
+    var editorHref = editorUrl.href;
+    frame.src = editorHref;
+    openNew.href = editorHref;
+
+    frame.addEventListener("load", function () {
+        loading.hidden = true;
+        status.textContent = "Editor frame loaded";
+    });
+
+    window.addEventListener("message", function (event) {
+        if (event.origin !== editorUrl.origin) return;
+        if (event.data && event.data.type === "scratch-editor-ready") {
+            loading.hidden = true;
+            status.textContent = "Ready";
+        }
+    });
+}());
+</script>
+</body>
+</html>
