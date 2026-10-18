@@ -114,11 +114,11 @@
     }
 
     function profileUrl(username) {
-        return "https://scratch.mit.edu/users/" + encode(username) + "/";
+        return "./users.html?username=" + encode(username);
     }
 
     function projectUrl(projectId) {
-        return "https://scratch.mit.edu/projects/" + encode(projectId) + "/";
+        return "./project.html?id=" + encode(projectId);
     }
 
     global.ScratchAPI = {
