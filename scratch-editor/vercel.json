@@ -1,6 +1,14 @@
 {
   "rewrites": [
     {
+      "source": "/__scratch-api/:path*",
+      "destination": "https://api.scratch.mit.edu/:path*"
+    },
+    {
+      "source": "/__scratch-projects/:path*",
+      "destination": "https://projects.scratch.mit.edu/:path*"
+    },
+    {
       "source": "/",
       "destination": "/standalone.html"
     }
