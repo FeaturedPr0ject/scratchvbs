@@ -32,14 +32,22 @@
         }
 
         const body = create("div", "featured-body");
-        const previous = create("button", "featured-arrow", "‹");
+        const previous = create("button", "featured-arrow");
+        const previousIcon = create("img");
+        previousIcon.src = "./assets/prev_ui-dark-gray.svg";
+        previousIcon.alt = "";
         previous.type = "button";
         previous.setAttribute("aria-label", "Scroll " + title + " backward");
         const viewport = create("div", "featured-viewport");
         const track = create("div", "featured-track");
-        const next = create("button", "featured-arrow", "›");
+        const next = create("button", "featured-arrow");
+        const nextIcon = create("img");
+        nextIcon.src = "./assets/next_ui-dark-gray.svg";
+        nextIcon.alt = "";
         next.type = "button";
         next.setAttribute("aria-label", "Scroll " + title + " forward");
+        previous.appendChild(previousIcon);
+        next.appendChild(nextIcon);
 
         items.forEach(function (item) {
             const card = create("a", "featured-card");
@@ -87,10 +95,14 @@
         }
 
         previous.addEventListener("click", function () {
-            track.scrollBy({ left: -Math.max(300, track.clientWidth * 0.8), behavior: "smooth" });
+            const distance = Math.max(300, track.clientWidth * 0.8);
+            if (window.ScratchCarouselMotion) window.ScratchCarouselMotion.scrollBy(track, -distance);
+            else track.scrollBy({ left: -distance, behavior: "smooth" });
         });
         next.addEventListener("click", function () {
-            track.scrollBy({ left: Math.max(300, track.clientWidth * 0.8), behavior: "smooth" });
+            const distance = Math.max(300, track.clientWidth * 0.8);
+            if (window.ScratchCarouselMotion) window.ScratchCarouselMotion.scrollBy(track, distance);
+            else track.scrollBy({ left: distance, behavior: "smooth" });
         });
         track.addEventListener("scroll", updateButtons, { passive: true });
         window.addEventListener("resize", updateButtons);
