@@ -9,7 +9,7 @@ const onClickLogo = () => {
 };
 
 const handleSeeProjectPage = () => {
-    const match = window.location.hash.match(/#(\\d+)/);
+    const match = window.location.hash.match(/#(\d+)/);
     const projectId = match && match[1];
 
     if (!projectId || projectId === '0') {
