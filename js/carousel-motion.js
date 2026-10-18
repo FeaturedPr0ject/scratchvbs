@@ -3,11 +3,6 @@
 
     const activeAnimations = new WeakMap();
 
-    function reducedMotion() {
-        return typeof global.matchMedia === "function" &&
-            global.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    }
-
     function scrollBy(element, delta) {
         if (!element || !Number.isFinite(delta)) return;
 
@@ -18,12 +13,6 @@
 
         const active = activeAnimations.get(element);
         if (active) global.cancelAnimationFrame(active.frame);
-
-        if (reducedMotion()) {
-            element.scrollLeft = target;
-            activeAnimations.delete(element);
-            return;
-        }
 
         const duration = Math.min(900, Math.max(760, Math.abs(target - start) * 0.7));
         const animation = { frame: 0 };
