@@ -229,6 +229,37 @@ const buildConfig = baseConfig.clone()
         ]
     }));
 
+const standaloneOnlyConfig = baseConfig.clone()
+    .merge({
+        entry: {
+            guistandalone: './src/playground/standalone.jsx'
+        },
+        output: {
+            path: path.resolve(__dirname, 'build'),
+            publicPath: ''
+        }
+    })
+    .addPlugin(new HtmlWebpackPlugin({
+        ...commonHtmlWebpackPluginOptions,
+        chunks: ['guistandalone'],
+        filename: 'standalone.html',
+        template: 'src/playground/index.ejs',
+        title: 'Scratch 3.0 GUI: Standalone Mode'
+    }))
+    .addPlugin(new CopyWebpackPlugin({
+        patterns: [
+            {
+                from: 'static',
+                to: 'static'
+            },
+            {
+                from: 'extensions/**',
+                to: 'static',
+                context: 'src/examples'
+            }
+        ]
+    }));
+
 // Skip building `dist/` unless explicitly requested
 // It roughly doubles build time and isn't needed for `scratch-gui` development
 // If you need non-production `dist/` for local dev, such as for `scratch-www` work, you can run something like:
@@ -239,7 +270,8 @@ let config;
 switch (process.env.BUILD_TYPE) {
 case 'dist': config = distConfig.get(); break;
 case 'dist-standalone': config = distStandaloneConfig.get(); break;
+case 'standalone-only': config = standaloneOnlyConfig.get(); break;
 default: config = buildConfig.get(); break;
 }
 
-module.exports = buildDist ? config : buildConfig.get();
+module.exports = buildDist || process.env.BUILD_TYPE === 'standalone-only' ? config : buildConfig.get();
