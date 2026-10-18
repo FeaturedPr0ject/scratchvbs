@@ -1,16 +1,16 @@
-.scratch-global-header{position:relative;z-index:1000;width:100%;padding:0!important;margin:0;background:#855cd6;color:#fff;border:0;border-bottom:4px solid #6941a5}
+.scratch-global-header{position:relative;z-index:1000;width:100%;padding:0!important;margin:0;background:var(--user-accent,#855cd6)!important;color:#fff;border:0;border-bottom:4px solid var(--user-accent-dark,#6941a5)!important}
 .scratch-global-nav{width:100%;min-height:56px;margin:0;padding:0 20px;display:flex;align-items:center;gap:14px;box-sizing:border-box}
 .scratch-global-logo{display:flex;align-items:center;justify-content:center;flex:0 0 88px;width:88px;height:52px;margin:0;text-decoration:none}
 .scratch-global-logo img{display:block;width:84px;height:48px;object-fit:contain}
 .scratch-nav-link{display:inline-flex;flex:0 0 auto;align-items:center;justify-content:center;min-height:48px;padding:0 4px;border:0;border-radius:0;background:transparent;color:#fff;font-size:16px;font-weight:700;line-height:1;text-decoration:none;white-space:nowrap}
 .scratch-nav-link:hover,.scratch-nav-link:focus-visible{color:#fff;background:transparent;text-decoration:none;opacity:.88}
 .scratch-nav-link[aria-current="page"]{color:#fff;text-decoration:none}
-.scratch-topbar-search{display:flex;align-items:center;position:relative;flex:1 1 300px;min-width:180px;max-width:none;height:42px;margin:0 4px 0 0;padding:0;border:1px solid transparent;border-radius:5px;background:#7651bb;box-shadow:none}
-.scratch-topbar-search:focus-within{background:#6d48b4;border-color:#b59ae8;box-shadow:0 0 0 2px #ffffff20}
-.scratch-topbar-search[data-current="page"]{border-color:#b59ae8;background:#6d48b4}
+.scratch-topbar-search{display:flex;align-items:center;position:relative;flex:1 1 300px;min-width:180px;max-width:none;height:42px;margin:0 4px 0 0;padding:0;border:1px solid transparent;border-radius:5px;background:var(--user-accent-dark,#7651bb)!important;box-shadow:none}
+.scratch-topbar-search:focus-within{background:var(--user-accent-dark,#6d48b4)!important;border-color:var(--user-accent,#b59ae8)!important;box-shadow:0 0 0 2px #ffffff20}
+.scratch-topbar-search[data-current="page"]{border-color:var(--user-accent,#b59ae8);background:var(--user-accent-dark,#6d48b4)!important}
 .scratch-topbar-search button{flex:0 0 42px;width:42px;height:40px;margin:0;padding:0;border:0;background:transparent url("https://scratch.mit.edu/images/nav-search-glass.png") no-repeat center center;background-size:16px 16px;cursor:pointer;box-shadow:none}
 .scratch-topbar-search input{display:block;flex:1;min-width:0;height:40px;margin:0;padding:0 12px 0 0;border:0!important;outline:0!important;border-radius:0;background:transparent!important;box-shadow:none!important;color:#fff;font:400 16px/1.2 "Helvetica Neue",Helvetica,Arial,sans-serif}
-.scratch-topbar-search input::placeholder{color:#e8defa;opacity:1}
+.scratch-topbar-search input::placeholder{color:#fff;opacity:.88}
 .scratch-topbar-search input:focus{outline:none}
 .scratch-topbar-icon{position:relative;display:flex;align-items:center;justify-content:center;flex:0 0 34px;width:34px;height:44px;margin:0;padding:0;border:0;background:transparent;color:#fff;text-decoration:none}
 .scratch-topbar-icon:hover{background:transparent;text-decoration:none;opacity:.84}
