@@ -184,6 +184,7 @@
 
         const studios = currentType === "studios";
         searchHeading.textContent = studios ? "Search Scratch Studios" : "Search Scratch Projects";
+        document.title = studios ? "Search Studios | Explore Scratch" : "Search Projects | Explore Scratch";
         searchDescription.textContent = studios
             ? "Find public Scratch studios by title or keyword."
             : "Search by title or keyword across public Scratch projects.";
