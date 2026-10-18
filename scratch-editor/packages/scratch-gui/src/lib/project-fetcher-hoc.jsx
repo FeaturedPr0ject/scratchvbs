@@ -96,7 +96,7 @@ const ProjectFetcherHOC = function (WrappedComponent) {
                 if (!id || id === '0' || this.props.projectToken) {
                     return Promise.resolve(this.props.projectToken || null);
                 }
-                return fetch('https://api.scratch.mit.edu/projects/' + encodeURIComponent(id), {
+                return fetch('/__scratch-api/projects/' + encodeURIComponent(id), {
                     headers: {
                         Accept: 'application/json'
                     },
@@ -177,7 +177,7 @@ const ProjectFetcherHOC = function (WrappedComponent) {
     };
     ProjectFetcherComponent.defaultProps = {
         assetHost: 'https://assets.scratch.mit.edu',
-        projectHost: 'https://projects.scratch.mit.edu'
+        projectHost: '/__scratch-projects'
     };
 
     const mapStateToProps = state => ({
