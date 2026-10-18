@@ -241,6 +241,7 @@
     async function search(username) {
         const clean = username.trim();
         if (!clean) return input.focus();
+        if (window.ScratchProfileStudios) window.ScratchProfileStudios.reset();
         status.textContent = i18n.t("loading");
         status.className = "status loading";
         if (window.ScratchProfileComments) window.ScratchProfileComments.reset();
@@ -262,6 +263,7 @@
                 if (Number.isFinite(count) && count >= 0) messageCount = count;
             } catch (error) {}
             addProfile(user, items, activities, messageCount);
+            if (window.ScratchProfileStudios) window.ScratchProfileStudios.load(user.username);
             if (window.ScratchProfileComments) window.ScratchProfileComments.load(user.username);
             status.textContent = "";
             status.className = "status";
