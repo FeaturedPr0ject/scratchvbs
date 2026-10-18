@@ -59,7 +59,6 @@
         projects: document.getElementById("panel-projects"),
         comments: document.getElementById("panel-comments"),
         curators: document.getElementById("panel-curators"),
-        managers: document.getElementById("panel-managers"),
         activity: document.getElementById("panel-activity")
     };
 
