@@ -65,6 +65,7 @@
 
     const state = {
         studio: null,
+        hostUsername: "",
         activeTab: "projects",
         projects: { offset: 0, loading: false, loaded: false, hasMore: true },
         comments: { offset: 0, loading: false, loaded: false, hasMore: true },
@@ -277,9 +278,11 @@
         }
         const username = safeUsername(info.username);
         if (!username) {
+            state.hostUsername = "";
             elements.owner.hidden = true;
             return;
         }
+        state.hostUsername = username;
         elements.ownerName.textContent = username;
         elements.ownerName.href = userUrl(username);
         elements.ownerAvatar.src = avatarSource(info.id, info.image);
@@ -387,7 +390,9 @@
         appendImageFallback(avatar, "https://cdn2.scratch.mit.edu/get_image/user/default_90x90.png");
         const copy = makeNode("span", "studio-curator-copy");
         copy.appendChild(makeNode("span", "studio-curator-name", info.username));
-        copy.appendChild(makeNode("span", "studio-curator-caption", "Studio manager"));
+        const isHost = manager.is_host === true || String(manager.role || "").toLowerCase() === "host" ||
+            (state.hostUsername && info.username.toLowerCase() === state.hostUsername.toLowerCase());
+        if (isHost) copy.appendChild(makeNode("span", "studio-curator-caption", "Studio Host"));
         card.append(avatar, copy);
         return card;
     }
@@ -404,7 +409,6 @@
         appendImageFallback(avatar, "https://cdn2.scratch.mit.edu/get_image/user/default_90x90.png");
         const copy = makeNode("span", "studio-curator-copy");
         copy.appendChild(makeNode("span", "studio-curator-name", info.username));
-        copy.appendChild(makeNode("span", "studio-curator-caption", "Scratch curator"));
         card.append(avatar, copy);
         return card;
     }
@@ -589,7 +593,7 @@
                 lists.curators.replaceChildren(makeNode("div", "studio-empty", "No public curators found."));
                 setStatus("curators", "");
             } else {
-                setStatus("curators", "Showing " + formatNumber(tabState.offset) + " curators.");
+                setStatus("curators", "");
             }
         } catch (error) {
             setStatus("curators", error.message || "Could not load studio curators.", true);
@@ -629,7 +633,7 @@
                 lists.managers.replaceChildren(makeNode("div", "studio-empty", "No public studio managers found."));
                 setStatus("managers", "");
             } else {
-                setStatus("managers", "Showing " + formatNumber(tabState.offset) + " managers.");
+                setStatus("managers", "");
             }
         } catch (error) {
             setStatus("managers", error.message || "Could not load studio managers.", true);
@@ -689,7 +693,7 @@
     async function loadTab(tab, reset) {
         if (tab === "projects") return loadProjects(Boolean(reset));
         if (tab === "comments") return loadComments(Boolean(reset));
-        if (tab === "curators") return loadCurators(Boolean(reset));
+        if (tab === "curators") return Promise.all([loadManagers(Boolean(reset)), loadCurators(Boolean(reset))]);
         if (tab === "managers") return loadManagers(Boolean(reset));
         if (tab === "activity") return loadActivity(Boolean(reset));
     }
