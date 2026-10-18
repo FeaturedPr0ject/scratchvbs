@@ -47,7 +47,7 @@ const CrashMessage = props => (
                         Technical details (for debugging)
                     </summary>
                     <pre style={{whiteSpace: 'pre-wrap', overflowWrap: 'anywhere', maxHeight: '260px', overflow: 'auto', fontSize: '12px', lineHeight: 1.45, padding: '12px', border: '1px solid #ffffff66', borderRadius: '6px', background: '#1765c466'}}>
-{[props.errorMessage ? 'Error: ' + props.errorMessage : '', props.errorStack || '', props.componentStack ? 'Component stack:\\n' + props.componentStack : ''].filter(Boolean).join('\\n\\n')}
+{[props.errorMessage ? 'Error: ' + props.errorMessage : '', props.errorStack || '', props.componentStack ? 'Component stack:\n' + props.componentStack : ''].filter(Boolean).join('\n\n')}
                     </pre>
                 </details>
             )}
