@@ -7,7 +7,7 @@
         blue: "#477bd1",
         pink: "#c94f8c",
         orange: "#c56b32",
-        slate: "#5b6578"
+        slate: "#666666"
     };
 
     function validColor(name) {
@@ -92,8 +92,9 @@
 
         styleElement.textContent = `
             .scratch-global-header{background:var(--user-accent)!important;border-bottom-color:var(--user-accent-dark)!important}
-            .scratch-topbar-search{background:var(--user-accent-dark)!important}
-            .scratch-topbar-search:focus-within{background:var(--user-accent-dark)!important;border-color:#ffffffa8!important}
+            .scratch-topbar-search,.scratch-topbar-search[data-current="page"]{background:var(--user-accent-dark)!important;border-color:transparent!important;color:#fff!important}
+            .scratch-topbar-search:focus-within{background:var(--user-accent-dark)!important;border-color:var(--user-accent)!important;box-shadow:0 0 0 2px color-mix(in srgb,var(--user-accent) 28%,transparent)!important}
+            .scratch-topbar-search input::placeholder{color:#fff!important;opacity:.88!important}
             .scratch-global-header .sign-in-panel,.scratch-global-header .sign-in-panel:before{background:var(--user-accent)!important}
             .scratch-global-header .sign-in-panel{border-color:var(--user-accent-dark)!important}
             .scratch-global-header .sign-in-action{color:var(--user-accent-dark)!important}
