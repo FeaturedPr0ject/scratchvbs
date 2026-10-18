@@ -263,8 +263,14 @@
             if (window.ScratchProfileComments) window.ScratchProfileComments.load(user.username);
             status.textContent = "";
             status.className = "status";
-            history.replaceState(null, "", "?username=" + encodeURIComponent(user.username));
+            history.replaceState(null, "", "?username=" + encodeURIComponent(user.username) + window.location.hash);
             addProjects(items, user.username);
+            if (window.location.hash === "#activity-column") {
+                requestAnimationFrame(function () {
+                    const activityColumn = document.getElementById("activity-column");
+                    if (activityColumn) activityColumn.scrollIntoView({ behavior: "smooth", block: "center" });
+                });
+            }
         } catch (error) {
             status.textContent = errorMessage(error);
             status.className = "status error";
