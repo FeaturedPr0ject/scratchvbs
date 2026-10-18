@@ -140,10 +140,10 @@ footer a{color:var(--blue-dark)}
 .project-carousel-head h2{font-size:17px;margin:0;color:#444}
 .project-carousel-head a{color:#855cd6;text-decoration:none;font-size:14px}
 .project-carousel-body{display:flex;align-items:center;gap:12px;padding:12px}
-.carousel-arrow{border:0;background:transparent;color:#b9a0e8;font-size:32px;padding:4px;min-width:28px;min-height:40px}
-.carousel-arrow:hover{background:#f3eefb;color:#855cd6}
+.carousel-arrow{display:flex;align-items:center;justify-content:center;flex:0 0 34px;width:34px;min-width:34px;height:40px;min-height:40px;padding:0;border:0;border-radius:50%;background:transparent;line-height:0;cursor:pointer;transition:transform .2s cubic-bezier(.2,.8,.2,1),opacity .2s ease}.carousel-arrow img{display:block;width:34px;height:34px;object-fit:contain;pointer-events:none}
+.carousel-arrow:hover:not(:disabled){background:transparent;transform:scale(1.08)}.carousel-arrow:active:not(:disabled){transform:scale(.94)}.carousel-arrow:focus-visible{outline:2px solid #855cd6;outline-offset:2px}.carousel-arrow:disabled{opacity:.32;transform:none}
 .project-viewport{overflow:hidden;flex:1;min-width:0}
-.project-grid{display:flex;gap:26px;transition:transform .2s ease}
+.project-grid{display:flex;gap:26px;transition:transform .38s cubic-bezier(.22,.61,.36,1);will-change:transform}
 .project-card{flex:0 0 calc((100% - 104px)/5);border:0;border-radius:0;box-shadow:none!important;transform:none!important;background:transparent}
 .project-image-link{aspect-ratio:4 / 3;background:#eee}
 .project-content{padding:5px 0}
@@ -160,11 +160,11 @@ footer a{color:var(--blue-dark)}
 .featured-visit{font-size:14px;color:#855cd6;text-decoration:none;white-space:nowrap}
 .featured-visit:hover{text-decoration:underline}
 .featured-body{display:flex;align-items:center;gap:8px;padding:12px 10px}
-.featured-arrow{flex:0 0 30px;width:30px;min-width:30px;min-height:36px;height:36px;padding:0;border:2px solid #c6c6c6;border-radius:50%;background:#fff;color:#aaa;font-size:22px;line-height:1}
-.featured-arrow:hover{border-color:#855cd6;background:#f4efff;color:#855cd6}
-.featured-arrow:disabled{opacity:.35;cursor:default}
+.featured-arrow{display:flex;align-items:center;justify-content:center;flex:0 0 34px;width:34px;min-width:34px;height:36px;min-height:36px;padding:0;border:0;border-radius:50%;background:transparent;line-height:0;cursor:pointer;transition:transform .2s cubic-bezier(.2,.8,.2,1),opacity .2s ease}.featured-arrow img{display:block;width:34px;height:34px;object-fit:contain;pointer-events:none}
+.featured-arrow:hover:not(:disabled){background:transparent;transform:scale(1.08)}.featured-arrow:active:not(:disabled){transform:scale(.94)}.featured-arrow:focus-visible{outline:2px solid #855cd6;outline-offset:2px}
+.featured-arrow:disabled{opacity:.32;cursor:default;transform:none}
 .featured-viewport{min-width:0;flex:1;overflow:hidden}
-.featured-track{display:flex;gap:26px;overflow-x:auto;scrollbar-width:none;scroll-behavior:smooth;padding:0 2px 4px}
+.featured-track{display:flex;gap:26px;overflow-x:auto;scrollbar-width:none;scroll-behavior:auto;padding:0 2px 4px}
 .featured-track::-webkit-scrollbar{display:none}
 .featured-card{flex:0 0 162px;min-width:0;color:#855cd6;text-decoration:none;overflow:hidden}
 .featured-card:hover .featured-title{text-decoration:underline}
@@ -190,9 +190,9 @@ footer a{color:var(--blue-dark)}
 @media(max-width:700px){.profile-studios .featured-card{flex-basis:138px}.profile-studios .featured-track.is-expanded{grid-template-columns:repeat(auto-fill,minmax(125px,1fr));gap:14px}}
 .user-projects{display:none}
 .user-projects.is-visible{display:block}
-@media(max-width:700px){header{padding:8px 14px 10px}.brand-mark{width:76px;height:56px}.brand{gap:10px}.featured-header{padding:9px 12px}.featured-header h2{font-size:17px}.featured-body{gap:4px;padding:8px 5px}.featured-arrow{flex-basis:25px;width:25px;min-width:25px;height:30px;min-height:30px;font-size:18px}.featured-track{gap:14px}.featured-card{flex-basis:138px}.featured-title{font-size:14px}.featured-creator{font-size:12px}}
+@media(max-width:700px){header{padding:8px 14px 10px}.brand-mark{width:76px;height:56px}.brand{gap:10px}.featured-header{padding:9px 12px}.featured-header h2{font-size:17px}.featured-body{gap:4px;padding:8px 5px}.featured-arrow{flex-basis:30px;width:30px;min-width:30px;height:30px;min-height:30px}.featured-arrow img{width:30px;height:30px}.featured-track{gap:14px}.featured-card{flex-basis:138px}.featured-title{font-size:14px}.featured-creator{font-size:12px}}
 @media(max-width:800px){.profile-columns{grid-template-columns:1fr 1fr}.profile-column:last-child{grid-column:1/-1;border-top:1px solid #ddd}.profile-column:nth-child(2){border-right:0}.project-card{flex-basis:calc((100% - 52px)/3)}}
-@media(max-width:520px){.profile-columns{grid-template-columns:1fr}.profile-column,.profile-column:nth-child(2),.profile-column:last-child{border-right:0;border-top:1px solid #ddd;grid-column:auto}.profile-top{align-items:flex-start;padding:12px}.profile-top .avatar{width:54px;height:54px}.project-card{flex-basis:calc((100% - 26px)/2)}.project-carousel-body{gap:4px;padding:8px}.carousel-arrow{min-width:20px;font-size:25px}}
+@media(max-width:520px){.profile-columns{grid-template-columns:1fr}.profile-column,.profile-column:nth-child(2),.profile-column:last-child{border-right:0;border-top:1px solid #ddd;grid-column:auto}.profile-top{align-items:flex-start;padding:12px}.profile-top .avatar{width:54px;height:54px}.project-card{flex-basis:calc((100% - 26px)/2)}.project-carousel-body{gap:4px;padding:8px}.carousel-arrow{flex-basis:24px;width:24px;min-width:24px;height:32px;min-height:32px}.carousel-arrow img{width:30px;height:30px}}
 
 .cookie-notice{position:fixed;right:18px;bottom:18px;z-index:1000;width:min(540px,calc(100vw - 36px));padding:18px;background:#fff;border:1px solid #ded5f1;border-radius:14px;box-shadow:0 12px 36px #2d174329;color:#575e75}
 .cookie-notice[hidden]{display:none!important}
@@ -261,25 +261,25 @@ footer a{color:var(--blue-dark)}
 <div id="profile"></div>
 <section class="project-carousel user-projects" id="user-projects">
 <div class="project-carousel-head"><h2 id="project-heading">Shared Projects</h2><a id="view-all-projects" href="#">View all</a></div>
-<div class="project-carousel-body"><button id="projects-prev" class="carousel-arrow" type="button" aria-label="Previous projects">‹</button><div class="project-viewport"><div id="projects" class="project-grid"></div></div><button id="projects-next" class="carousel-arrow" type="button" aria-label="Next projects">›</button></div>
+<div class="project-carousel-body"><button id="projects-prev" class="carousel-arrow" type="button" aria-label="Previous projects"><img src="./assets/prev_ui-dark-gray.svg" alt=""></button><div class="project-viewport"><div id="projects" class="project-grid"></div></div><button id="projects-next" class="carousel-arrow" type="button" aria-label="Next projects"><img src="./assets/next_ui-dark-gray.svg" alt=""></button></div>
 </section>
 
 <section class="featured-sections profile-studios" id="profile-studios" aria-label="User studios" hidden>
 <section class="featured-section" id="studios-following-section" aria-labelledby="studios-following-heading">
 <div class="featured-header"><h2 id="studios-following-heading">Studios I'm Following</h2><button class="featured-visit" id="studios-following-view-all" type="button" disabled>View all</button></div>
 <div class="featured-body">
-<button class="featured-arrow" id="studios-following-prev" type="button" aria-label="Previous followed studios" hidden>‹</button>
+<button class="featured-arrow" id="studios-following-prev" type="button" aria-label="Previous followed studios" hidden><img src="./assets/prev_ui-dark-gray.svg" alt=""></button>
 <div class="featured-viewport"><div class="featured-track" id="studios-following-track"></div></div>
-<button class="featured-arrow" id="studios-following-next" type="button" aria-label="Next followed studios" hidden>›</button>
+<button class="featured-arrow" id="studios-following-next" type="button" aria-label="Next followed studios" hidden><img src="./assets/next_ui-dark-gray.svg" alt=""></button>
 </div>
 <p class="featured-loading" id="studios-following-status" role="status" aria-live="polite" hidden></p>
 </section>
 <section class="featured-section" id="studios-curate-section" aria-labelledby="studios-curate-heading">
 <div class="featured-header"><h2 id="studios-curate-heading">Studios I Curate</h2><button class="featured-visit" id="studios-curate-view-all" type="button" disabled>View all</button></div>
 <div class="featured-body">
-<button class="featured-arrow" id="studios-curate-prev" type="button" aria-label="Previous curated studios" hidden>‹</button>
+<button class="featured-arrow" id="studios-curate-prev" type="button" aria-label="Previous curated studios" hidden><img src="./assets/prev_ui-dark-gray.svg" alt=""></button>
 <div class="featured-viewport"><div class="featured-track" id="studios-curate-track"></div></div>
-<button class="featured-arrow" id="studios-curate-next" type="button" aria-label="Next curated studios" hidden>›</button>
+<button class="featured-arrow" id="studios-curate-next" type="button" aria-label="Next curated studios" hidden><img src="./assets/next_ui-dark-gray.svg" alt=""></button>
 </div>
 <p class="featured-loading" id="studios-curate-status" role="status" aria-live="polite" hidden></p>
 </section>
@@ -313,7 +313,8 @@ footer a{color:var(--blue-dark)}
 <script src="./js/api-data.js"></script>
 <script src="./js/profile-comments.js?v=20261018-internal-nav-2"></script>
 <script src="./js/splash.intl.js"></script>
-<script src="./js/profile-studios.js?v=20261018-profile-studios-2"></script>
+<script src="./js/carousel-motion.js?v=20261018-carousel-motion-1"></script>
+<script src="./js/profile-studios.js?v=20261018-profile-studios-3"></script>
 <script src="./js/splash.bundle.js?v=20261018-internal-nav-3"></script>
 <script src="./js/auth.js?v=20261018-internal-nav-2"></script>
 </body>
