@@ -95,6 +95,24 @@
         return decoded;
     }
 
+    function internalScratchUrl(value) {
+        try {
+            const url = new URL(value, window.location.origin);
+            if (url.hostname !== "scratch.mit.edu" && !url.hostname.endsWith(".scratch.mit.edu")) return "";
+            let match = url.pathname.match(/^\/projects\/(\d+)(?:\/(?:remix|editor))?\/?$/);
+            if (match) return "./project.html?id=" + encodeURIComponent(match[1]);
+            match = url.pathname.match(/^\/projects\/(\d+)\/comments\/?$/);
+            if (match) return "./project.html?id=" + encodeURIComponent(match[1]) + "#project-comments";
+            match = url.pathname.match(/^\/users\/([a-zA-Z0-9_-]{1,30})\/?$/);
+            if (match) return safeProfileUrl(match[1]);
+            match = url.pathname.match(/^\/studios\/(\d+)(?:\/.*)?$/);
+            if (match) return "./studio.html?id=" + encodeURIComponent(match[1]);
+            if (url.pathname.startsWith("/search/projects")) return "./search.html?q=" + encodeURIComponent(url.searchParams.get("q") || "");
+            if (url.pathname === "/") return "./";
+        } catch (error) {}
+        return "";
+    }
+
     function appendLinkedText(target, rawText) {
         const text = decodeHtmlEntities(rawText).replace(/\u00a0/g, " ");
         const pattern = /https?:\/\/[^\s]+|@[a-zA-Z0-9_-]{1,30}/g;
@@ -113,9 +131,12 @@
                 while (/[.,!?;:)]$/.test(url)) url = url.slice(0, -1);
                 if (url) {
                     const anchor = makeNode("a", "", url);
-                    anchor.href = url;
-                    anchor.target = "_blank";
-                    anchor.rel = "noopener noreferrer";
+                    const internal = internalScratchUrl(url);
+                    anchor.href = internal || url;
+                    if (!internal) {
+                        anchor.target = "_blank";
+                        anchor.rel = "noopener noreferrer";
+                    }
                     target.appendChild(anchor);
                 }
                 if (url.length < token.length) target.appendChild(document.createTextNode(token.slice(url.length)));
