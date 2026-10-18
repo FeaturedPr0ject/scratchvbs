@@ -28,7 +28,7 @@ Explore Scratch is an unofficial, responsive web application for exploring publi
 
 - **Featured homepage** — the root page displays Featured Projects, Featured Studios, and Scratch Design Studio.
 - **Same-tab Explorer navigation** — project, user, and studio cards route to internal Explorer pages instead of opening a new tab or navigating to Scratch. Links to Scratch project/user/studio pages in comments and activity are mapped to local pages where supported.
-- **Studio detail pages** — open public studios and browse their project cards inside Explorer.
+- **Studio detail pages** — a Scratch 3-style two-column studio page with official Scratch SVG icons, 4:3 project tiles, and Projects, Comments, Curators, and Activity tabs. Tabs load public data through same-origin Vercel proxies and stay in the current Explorer page.
 - **User lookup** — open `users.html` to search for a Scratch username and view its public profile.
 - **Profile comments** — display public comments on a Scratch profile, including authors, avatars, content, available timestamps, replies, and paginated loading.
 - **Profile details** — display the account name, avatar, join date, country, bio, and status when those fields are available.
@@ -93,6 +93,9 @@ These are the app's own same-origin endpoints. They forward requests to Scratch;
 | `GET /api/projects/{id}` | Retrieve a public Scratch project’s metadata, instructions, description, and statistics. |
 | `GET /api/studios/{id}` | Retrieve public studio metadata. |
 | `GET /api/studios/{id}/projects?limit=24&offset=0` | Retrieve public studio projects with pagination. |
+| `GET /api/studios/{id}/comments?limit=20&offset=0` | Retrieve public studio comments with pagination. |
+| `GET /api/studios/{id}/curators?limit=24&offset=0` | Retrieve public studio curators with pagination. |
+| `GET /api/studios/{id}/activity?limit=20&dateLimit={timestamp}` | Retrieve studio activity, using `dateLimit` for older entries. |
 | `GET /api/comments?username={username}&projectId={id}&limit=20&offset=0` | Retrieve public project comments. Add `replies=1&commentId={commentId}` to retrieve replies to one comment. |
 | `GET /api/profile-comments?username={username}&page=1` | Proxy the legacy Scratch profile-comments HTML endpoint for same-origin parsing. |
 | `GET /api/search/projects?q={query}&limit=20&offset=0` | Proxy public Scratch project keyword search and return its JSON response. |
@@ -125,6 +128,9 @@ The app uses a same-origin proxy for browser requests to avoid direct frontend C
 │   ├── studios/
 │   │   ├── [id].js
 │   │   └── [id]/
+│   │       ├── activity.js
+│   │       ├── comments.js
+│   │       ├── curators.js
 │   │       └── projects.js
 │   └── users/
 │       └── [username]/
@@ -147,6 +153,18 @@ The app uses a same-origin proxy for browser requests to avoid direct frontend C
 │   ├── splash.intl.js
 │   ├── studio-view.js
 │   └── theme.js
+├── assets/
+│   └── scratch-studio/
+│       ├── activity-icon.svg
+│       ├── activity-curator.svg
+│       ├── activity-edit.svg
+│       ├── activity-project.svg
+│       ├── comments-icon.svg
+│       ├── curator-icon.svg
+│       ├── followers-icon.svg
+│       ├── last-updated-icon.svg
+│       ├── projects-icon.svg
+│       └── report-icon.svg
 ├── styles/
 │   ├── common.css
 │   ├── normalize.min.css
