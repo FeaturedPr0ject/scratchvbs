@@ -219,14 +219,18 @@
             if (!first) return;
             const style = getComputedStyle(view.track);
             const gap = parseFloat(style.columnGap || style.gap) || 0;
-            view.track.scrollBy({ left: -(first.getBoundingClientRect().width + gap) * 2, behavior: "smooth" });
+            const distance = (first.getBoundingClientRect().width + gap) * 2;
+            if (window.ScratchCarouselMotion) window.ScratchCarouselMotion.scrollBy(view.track, -distance);
+            else view.track.scrollBy({ left: -distance, behavior: "smooth" });
         });
         view.next.addEventListener("click", function () {
             const first = view.track.querySelector(".featured-card");
             if (!first) return;
             const style = getComputedStyle(view.track);
             const gap = parseFloat(style.columnGap || style.gap) || 0;
-            view.track.scrollBy({ left: (first.getBoundingClientRect().width + gap) * 2, behavior: "smooth" });
+            const distance = (first.getBoundingClientRect().width + gap) * 2;
+            if (window.ScratchCarouselMotion) window.ScratchCarouselMotion.scrollBy(view.track, distance);
+            else view.track.scrollBy({ left: distance, behavior: "smooth" });
         });
         view.track.addEventListener("scroll", function () { updateArrows(kind); }, { passive: true });
         view.viewAll.addEventListener("click", function () { toggleAll(kind); });
