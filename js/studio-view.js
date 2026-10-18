@@ -10,6 +10,9 @@
     const elements = {
         title: document.getElementById("studio-title"),
         image: document.getElementById("studio-image"),
+        owner: document.getElementById("studio-owner"),
+        ownerAvatar: document.getElementById("studio-owner-avatar"),
+        ownerName: document.getElementById("studio-owner-name"),
         description: document.getElementById("studio-description"),
         updated: document.getElementById("studio-updated"),
         followers: document.getElementById("studio-followers"),
@@ -25,6 +28,7 @@
         projects: document.getElementById("studio-project-grid"),
         comments: document.getElementById("studio-comments-list"),
         curators: document.getElementById("studio-curator-grid"),
+        managers: document.getElementById("studio-manager-grid"),
         activity: document.getElementById("studio-activity-list")
     };
 
@@ -41,6 +45,10 @@
             status: document.getElementById("studio-curator-status"),
             more: document.getElementById("studio-curator-more")
         },
+        managers: {
+            status: document.getElementById("studio-manager-status"),
+            more: document.getElementById("studio-manager-more")
+        },
         activity: {
             status: document.getElementById("studio-activity-status"),
             more: document.getElementById("studio-activity-more")
@@ -51,6 +59,7 @@
         projects: document.getElementById("panel-projects"),
         comments: document.getElementById("panel-comments"),
         curators: document.getElementById("panel-curators"),
+        managers: document.getElementById("panel-managers"),
         activity: document.getElementById("panel-activity")
     };
 
@@ -60,6 +69,7 @@
         projects: { offset: 0, loading: false, loaded: false, hasMore: true },
         comments: { offset: 0, loading: false, loaded: false, hasMore: true },
         curators: { offset: 0, loading: false, loaded: false, hasMore: true },
+        managers: { offset: 0, loading: false, loaded: false, hasMore: true },
         activity: { dateLimit: "", loading: false, loaded: false, hasMore: true, seen: new Set() }
     };
 
@@ -243,11 +253,35 @@
         appendImageFallback(elements.image, "https://uploads.scratch.mit.edu/galleries/thumbnails/" + encodeURIComponent(studioId) + ".png");
 
         renderDescription(studio.description || "");
+        renderStudioOwner(studio);
         const history = studio.history || {};
         elements.updated.textContent = history.modified ? "Updated " + formatDate(history.modified) : "Updated date unavailable";
         const stats = studio.stats || {};
         elements.followers.textContent = formatNumber(stats.followers) ? formatNumber(stats.followers) + " followers" : "Follower count unavailable";
         updateTabCounts(studio);
+    }
+
+    function renderStudioOwner(studio) {
+        const candidate = studio.host || studio.owner || studio.creator || studio.owner_username || studio.host_username || null;
+        let info = { username: "", id: null, image: "" };
+        if (candidate && typeof candidate === "object") {
+            info = getUserInfo(candidate);
+        } else {
+            info.username = safeUsername(candidate || "");
+            info.id = studio.host_id || studio.owner_id || null;
+        }
+        const username = safeUsername(info.username);
+        if (!username) {
+            elements.owner.hidden = true;
+            return;
+        }
+        elements.ownerName.textContent = username;
+        elements.ownerName.href = userUrl(username);
+        elements.ownerAvatar.src = avatarSource(info.id, info.image);
+        elements.ownerAvatar.alt = username + " avatar";
+        elements.ownerAvatar.hidden = false;
+        appendImageFallback(elements.ownerAvatar, "https://cdn2.scratch.mit.edu/get_image/user/default_90x90.png");
+        elements.owner.hidden = false;
     }
 
     function getUserInfo(record) {
@@ -334,6 +368,23 @@
         main.appendChild(bubble);
         root.append(avatarLink, main);
         return root;
+    }
+
+    function renderManager(manager) {
+        const info = getUserInfo(manager);
+        if (!safeUsername(info.username)) return null;
+        const card = makeNode("a", "studio-curator-card");
+        card.href = userUrl(info.username);
+        const avatar = makeNode("img", "studio-curator-avatar");
+        avatar.loading = "lazy";
+        avatar.alt = "";
+        avatar.src = avatarSource(info.id, info.image);
+        appendImageFallback(avatar, "https://cdn2.scratch.mit.edu/get_image/user/default_90x90.png");
+        const copy = makeNode("span", "studio-curator-copy");
+        copy.appendChild(makeNode("span", "studio-curator-name", info.username));
+        copy.appendChild(makeNode("span", "studio-curator-caption", "Studio manager"));
+        card.append(avatar, copy);
+        return card;
     }
 
     function renderCurator(curator) {
@@ -543,6 +594,46 @@
         }
     }
 
+    async function loadManagers(reset) {
+        const tabState = state.managers;
+        const tabControls = controls.managers;
+        if (tabState.loading || (!reset && !tabState.hasMore)) return;
+        tabState.loading = true;
+        tabControls.more.disabled = true;
+        setStatus("managers", reset ? "Loading managers…" : "Loading more managers…");
+        if (reset) {
+            tabState.offset = 0;
+            tabState.loaded = false;
+            tabState.hasMore = true;
+            lists.managers.replaceChildren();
+            tabControls.more.hidden = true;
+        }
+        try {
+            const result = await fetchJson("/api/studios/" + encodeURIComponent(studioId) +
+                "/managers?limit=24&offset=" + tabState.offset);
+            const managers = Array.isArray(result) ? result : Array.isArray(result && result.managers) ? result.managers : [];
+            managers.forEach(function (manager) {
+                const card = renderManager(manager);
+                if (card) lists.managers.appendChild(card);
+            });
+            tabState.offset += managers.length;
+            tabState.loaded = true;
+            tabState.hasMore = managers.length === 24;
+            tabControls.more.hidden = !tabState.hasMore;
+            if (!tabState.offset) {
+                lists.managers.replaceChildren(makeNode("div", "studio-empty", "No public studio managers found."));
+                setStatus("managers", "");
+            } else {
+                setStatus("managers", "Showing " + formatNumber(tabState.offset) + " managers.");
+            }
+        } catch (error) {
+            setStatus("managers", error.message || "Could not load studio managers.", true);
+        } finally {
+            tabState.loading = false;
+            tabControls.more.disabled = false;
+        }
+    }
+
     async function loadActivity(reset) {
         const tabState = state.activity;
         const tabControls = controls.activity;
@@ -594,6 +685,7 @@
         if (tab === "projects") return loadProjects(Boolean(reset));
         if (tab === "comments") return loadComments(Boolean(reset));
         if (tab === "curators") return loadCurators(Boolean(reset));
+        if (tab === "managers") return loadManagers(Boolean(reset));
         if (tab === "activity") return loadActivity(Boolean(reset));
     }
 
