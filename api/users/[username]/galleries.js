@@ -84,7 +84,7 @@ export default async function handler(req, res) {
                 }
             } catch (error) {}
 
-            return res.status(200).json(galleries.slice(offset, offset + limit));
+            return res.status(200).json(galleries);
         }
 
         const profileUrl = "https://scratch.mit.edu/users/" + encodeURIComponent(username) + "/studios_following/";
