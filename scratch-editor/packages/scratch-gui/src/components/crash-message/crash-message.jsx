@@ -41,6 +41,16 @@ const CrashMessage = props => (
                     />
                 </p>
             )}
+            {(props.errorMessage || props.errorStack || props.componentStack) && (
+                <details style={{margin: '18px auto 0', maxWidth: '760px', textAlign: 'left', color: '#fff'}}>
+                    <summary style={{cursor: 'pointer', fontWeight: 700, marginBottom: '8px'}}>
+                        Technical details (for debugging)
+                    </summary>
+                    <pre style={{whiteSpace: 'pre-wrap', overflowWrap: 'anywhere', maxHeight: '260px', overflow: 'auto', fontSize: '12px', lineHeight: 1.45, padding: '12px', border: '1px solid #ffffff66', borderRadius: '6px', background: '#1765c466'}}>
+{[props.errorMessage ? 'Error: ' + props.errorMessage : '', props.errorStack || '', props.componentStack ? 'Component stack:\\n' + props.componentStack : ''].filter(Boolean).join('\\n\\n')}
+                    </pre>
+                </details>
+            )}
             <button
                 className={styles.reloadButton}
                 onClick={props.onReload}
@@ -57,6 +67,9 @@ const CrashMessage = props => (
 
 CrashMessage.propTypes = {
     eventId: PropTypes.string,
+    errorMessage: PropTypes.string,
+    errorStack: PropTypes.string,
+    componentStack: PropTypes.string,
     onReload: PropTypes.func.isRequired
 };
 
