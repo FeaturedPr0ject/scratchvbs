@@ -80,6 +80,9 @@
         root.style.setProperty("--user-accent-dark", colors.dark);
         root.style.setProperty("--user-accent-pale", colors.pale);
         root.style.setProperty("--user-accent-intensity", String(colors.intensity));
+        root.style.setProperty("--user-scroll-thumb", colors.accent);
+        root.style.setProperty("--user-scroll-thumb-hover", colors.dark);
+        root.style.setProperty("--user-scroll-track", colors.pale);
 
         if (!styleElement) {
             styleElement = document.createElement("style");
