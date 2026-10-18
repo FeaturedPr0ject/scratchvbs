@@ -67,7 +67,7 @@
     function setProjectLinks(id) {
         const projectUrl = "./project.html?id=" + encodeURIComponent(id);
         document.getElementById("project-remix").href = "#utility-status";
-        document.getElementById("project-editor").href = "#player-frame";
+        document.getElementById("project-editor").href = "./editor.html?id=" + encodeURIComponent(id);
         document.getElementById("project-report").href = "#utility-status";
         document.getElementById("project-add-studio").href = "#utility-status";
         iframe.src = "https://scratch.mit.edu/projects/" + encodeURIComponent(id) + "/embed";
@@ -86,7 +86,6 @@
 
     [
         ["project-remix", "Remixing requires Scratch's editor. This Explorer page has stayed open.", false],
-        ["project-editor", "The embedded project player is shown here. Full block editing is not available inside the player.", true],
         ["project-report", "Reporting is handled by Scratch. Explorer did not submit a report or leave this page.", false],
         ["project-add-studio", "Adding a project to a studio requires Scratch account permissions. No change was made, and this page stayed open.", false]
     ].forEach(function (action) {
