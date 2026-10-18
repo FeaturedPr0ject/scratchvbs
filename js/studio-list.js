@@ -159,12 +159,32 @@
         usernameLink.href = "./users.html?username=" + encodeURIComponent(username);
         heading.textContent = label;
         back.href = "./users.html?username=" + encodeURIComponent(username);
-        avatar.src = "https://uploads.scratch.mit.edu/users/" + encodeURIComponent(username) + "/avatars/90.png";
+        avatar.src = "https://cdn2.scratch.mit.edu/get_image/user/default_90x90.png";
         avatar.alt = username + " avatar";
         avatar.onerror = function () {
             avatar.onerror = null;
-            avatar.src = "https://scratch.mit.edu/images/avatars/default.png";
+            avatar.hidden = true;
         };
+
+        fetch("./api/scratch?type=user&username=" + encodeURIComponent(username), {
+            headers: { "Accept": "application/json" }
+        }).then(function (response) {
+            if (!response.ok) throw new Error("USER_PROFILE_UNAVAILABLE");
+            return response.json();
+        }).then(function (user) {
+            const profileImages = user && user.profile && user.profile.images ? user.profile.images : {};
+            const profileAvatar = profileImages["90x90"] || profileImages["60x60"] ||
+                profileImages["55x55"] || profileImages["32x32"];
+            const avatarUrl = typeof profileAvatar === "string" ? profileAvatar :
+                user && /^\d+$/.test(String(user.id || ""))
+                    ? "https://cdn2.scratch.mit.edu/get_image/user/" + encodeURIComponent(user.id) + "_90x90.png"
+                    : "";
+            if (avatarUrl) {
+                avatar.hidden = false;
+                avatar.src = avatarUrl;
+            }
+        }).catch(function () {});
+
         more.addEventListener("click", function () { loadPage(false); });
         loadPage(true);
     }
