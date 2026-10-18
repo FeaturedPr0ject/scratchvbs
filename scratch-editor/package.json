@@ -42,8 +42,8 @@
   "devDependencies": {
     "@commitlint/cli": "17.8.1",
     "@commitlint/config-conventional": "17.8.1",
-    "@rspack/cli": "2.2.9",
-    "@rspack/core": "2.2.9",
+    "@rspack/cli": "1.7.12",
+    "@rspack/core": "1.7.12",
     "@semantic-release/exec": "7.1.0",
     "@semantic-release/git": "10.0.1",
     "conventional-changelog-angular": "8.3.1",
