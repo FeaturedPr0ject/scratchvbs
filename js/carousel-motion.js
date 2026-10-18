@@ -25,7 +25,7 @@
             return;
         }
 
-        const duration = Math.min(520, Math.max(300, Math.abs(target - start) * 0.45));
+        const duration = Math.min(900, Math.max(760, Math.abs(target - start) * 0.7));
         const animation = { frame: 0 };
         const beganAt = global.performance.now();
 
