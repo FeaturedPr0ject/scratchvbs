@@ -8,6 +8,27 @@ const onClickLogo = () => {
     window.location = 'https://scratch.mit.edu';
 };
 
+const handleSeeProjectPage = () => {
+    const match = window.location.hash.match(/#(\\d+)/);
+    const projectId = match && match[1];
+
+    if (!projectId || projectId === '0') {
+        window.location.href = 'https://scratch-model-realtime.vercel.app/';
+        return;
+    }
+
+    if (window.parent !== window) {
+        window.parent.postMessage({
+            type: 'scratch-navigate-to-project',
+            projectId
+        }, '*');
+        return;
+    }
+
+    window.location.href = 'https://scratch-model-realtime.vercel.app/project.html?id=' +
+        encodeURIComponent(projectId);
+};
+
 const handleTelemetryModalCancel = () => {
     log('User canceled telemetry modal');
 };
@@ -73,9 +94,11 @@ export default appTarget => {
             canEditTitle: true,
             backpackVisible: true,
             showComingSoon: true,
+            enableCommunity: true,
             backpackHost,
             canSave: false,
-            onClickLogo
+            onClickLogo,
+            onSeeCommunity: handleSeeProjectPage
         });
     }
 };
