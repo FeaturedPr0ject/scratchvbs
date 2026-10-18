@@ -28,7 +28,7 @@ Explore Scratch is an unofficial, responsive web application for exploring publi
 
 - **Featured homepage** — the root page displays Featured Projects, Featured Studios, and Scratch Design Studio.
 - **Same-tab Explorer navigation** — project, user, and studio cards route to internal Explorer pages instead of opening a new tab or navigating to Scratch. Links to Scratch project/user/studio pages in comments and activity are mapped to local pages where supported.
-- **Studio detail pages** — a Scratch 3-style two-column studio page with official Scratch SVG icons, 4:3 project tiles, and Projects, Comments, Curators, Managers, and Activity tabs. The studio owner appears separately in the sidebar. Tabs load public data through same-origin Vercel proxies and stay in the current Explorer page.
+- **Studio detail pages** — a Scratch-style two-column studio page with Scratch SVG icons, 4:3 project tiles, and Projects, Comments, Curators, and Activity tabs. The Curators view shows Managers first and Curators below in wide avatar cards. The studio host is labeled when identifiable; tabs load public data through same-origin Vercel proxies and remain inside Explorer.
 - **User lookup** — open `users.html` to search for a Scratch username and view its public profile.
 - **Profile comments** — display public comments on a Scratch profile, including authors, avatars, content, available timestamps, replies, and paginated loading.
 - **Profile details** — display the account name, avatar, join date, country, bio, and status when those fields are available.
