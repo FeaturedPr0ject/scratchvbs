@@ -48,7 +48,7 @@
     "TRADEMARK"
   ],
   "scripts": {
-    "build": "npm run clean && npm run build:dev",
+    "build": "npm run clean && cross-env BUILD_TYPE=standalone-only webpack",
     "build:dev": "BUILD_TYPE=dev webpack",
     "build:dist": "cross-env NODE_ENV=production BUILD_TYPE=dist webpack",
     "build:dist-standalone": "cross-env NODE_ENV=production BUILD_TYPE=dist-standalone webpack",
