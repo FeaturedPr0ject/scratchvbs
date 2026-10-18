@@ -242,6 +242,13 @@ const standaloneOnlyConfig = baseConfig.clone()
     .addPlugin(new HtmlWebpackPlugin({
         ...commonHtmlWebpackPluginOptions,
         chunks: ['guistandalone'],
+        filename: 'index.html',
+        template: 'src/playground/index.ejs',
+        title: 'Scratch Editor'
+    }))
+    .addPlugin(new HtmlWebpackPlugin({
+        ...commonHtmlWebpackPluginOptions,
+        chunks: ['guistandalone'],
         filename: 'standalone.html',
         template: 'src/playground/index.ejs',
         title: 'Scratch 3.0 GUI: Standalone Mode'
