@@ -114,8 +114,27 @@ export default async function handler(req, res) {
             });
         }
 
+        const page = studios.slice(offset, offset + limit);
+        await Promise.all(page.map(async function (studio) {
+            try {
+                const detailResponse = await fetch("https://api.scratch.mit.edu/studios/" + encodeURIComponent(studio.id), {
+                    headers: {
+                        "Accept": "application/json",
+                        "User-Agent": "Scratch-Explorer/1.0"
+                    }
+                });
+                if (!detailResponse.ok) return;
+                const detail = await detailResponse.json();
+                if (detail && (detail.title || detail.name)) studio.title = String(detail.title || detail.name);
+                if (detail && typeof detail.image === "string" && detail.image) studio.image = detail.image;
+                if (detail && detail.stats && Number.isFinite(Number(detail.stats.followers))) {
+                    studio.followers = Number(detail.stats.followers);
+                }
+            } catch (error) {}
+        }));
+
         res.setHeader("Content-Type", "application/json; charset=utf-8");
-        return res.status(200).json(studios.slice(offset, offset + limit));
+        return res.status(200).json(page);
     } catch (error) {
         return res.status(502).json({
             error: type === "following" ? "SCRATCH_FOLLOWED_STUDIOS_UNAVAILABLE" : "SCRATCH_CURATED_STUDIOS_API_UNAVAILABLE"
