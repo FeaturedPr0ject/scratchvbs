@@ -262,7 +262,12 @@
     }
 
     function renderStudioOwner(studio) {
-        const candidate = studio.host || studio.owner || studio.creator || studio.owner_username || studio.host_username || null;
+        const candidate = (studio.host && typeof studio.host === "object" ? studio.host : null) ||
+            (studio.owner && typeof studio.owner === "object" ? studio.owner : null) ||
+            (studio.creator && typeof studio.creator === "object" ? studio.creator : null) ||
+            studio.host_name || studio.host_username || studio.owner_username ||
+            (typeof studio.host === "string" ? studio.host : "") ||
+            (typeof studio.owner === "string" ? studio.owner : "");
         let info = { username: "", id: null, image: "" };
         if (candidate && typeof candidate === "object") {
             info = getUserInfo(candidate);
