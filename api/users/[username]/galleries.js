@@ -59,7 +59,7 @@ export default async function handler(req, res) {
                     const html = await pageResponse.text();
                     const ids = [];
                     const seenIds = new Set();
-                    const linkPattern = /href=["'](?:https?:\\/\\/scratch\\.mit\\.edu)?\\/studios\\/(\\d+)(?:\\/[^"']*)?["']/gi;
+                    const linkPattern = /href=["'](?:https?:\/\/scratch\.mit\.edu)?\/studios\/(\d+)(?:\/[^"']*)?["']/gi;
                     let link;
                     while ((link = linkPattern.exec(html)) !== null) {
                         if (!seenIds.has(link[1])) {
