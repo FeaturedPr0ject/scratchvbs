@@ -77,13 +77,9 @@
         const id = String(project.id || project.project_id || "");
         const projectTitle = String(project.title || project.name || "Untitled project");
         const authorName = getAuthor(project);
-        const href = /^\d{1,20}$/.test(id) ? "./project.html?id=" + encodeURIComponent(id) : "https://scratch.mit.edu/search/projects?q=" + encodeURIComponent(projectTitle);
+        const href = /^\d{1,20}$/.test(id) ? "./project.html?id=" + encodeURIComponent(id) : "./search.html?q=" + encodeURIComponent(projectTitle);
         const card = makeNode("a", "result-card");
         card.href = href;
-        if (!/^\d{1,20}$/.test(id)) {
-            card.target = "_blank";
-            card.rel = "noopener noreferrer";
-        }
 
         const imageFrame = makeNode("span", "result-image-frame");
         const image = makeNode("img", "result-image");
