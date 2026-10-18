@@ -38,7 +38,53 @@ export default async function handler(req, res) {
             if (!upstream.ok) {
                 return res.status(upstream.status).send(body || JSON.stringify({ error: "SCRATCH_CURATED_STUDIOS_API_ERROR" }));
             }
-            return res.status(200).send(body);
+
+            let galleries;
+            try {
+                galleries = JSON.parse(body);
+            } catch (error) {
+                return res.status(502).json({ error: "SCRATCH_CURATED_STUDIOS_INVALID_RESPONSE" });
+            }
+            if (!Array.isArray(galleries)) return res.status(200).json(galleries);
+
+            try {
+                const pageResponse = await fetch("https://scratch.mit.edu/users/" +
+                    encodeURIComponent(username) + "/studios/curate/", {
+                    headers: {
+                        "Accept": "text/html,application/xhtml+xml",
+                        "User-Agent": "Mozilla/5.0 (compatible; Scratch-Explorer/1.0)"
+                    }
+                });
+                if (pageResponse.ok) {
+                    const html = await pageResponse.text();
+                    const ids = [];
+                    const seenIds = new Set();
+                    const linkPattern = /href=["'](?:https?:\\/\\/scratch\\.mit\\.edu)?\\/studios\\/(\\d+)(?:\\/[^"']*)?["']/gi;
+                    let link;
+                    while ((link = linkPattern.exec(html)) !== null) {
+                        if (!seenIds.has(link[1])) {
+                            seenIds.add(link[1]);
+                            ids.push(link[1]);
+                        }
+                    }
+                    if (ids.length) {
+                        const byId = new Map(galleries.map(function (gallery) {
+                            return [String(gallery.id || gallery.gallery_id || ""), gallery];
+                        }));
+                        const ordered = ids.map(function (id) { return byId.get(id); }).filter(Boolean);
+                        const orderedIds = new Set(ordered.map(function (gallery) {
+                            return String(gallery.id || gallery.gallery_id || "");
+                        }));
+                        galleries.forEach(function (gallery) {
+                            const id = String(gallery.id || gallery.gallery_id || "");
+                            if (!orderedIds.has(id)) ordered.push(gallery);
+                        });
+                        galleries = ordered;
+                    }
+                }
+            } catch (error) {}
+
+            return res.status(200).json(galleries.slice(offset, offset + limit));
         }
 
         const profileUrl = "https://scratch.mit.edu/users/" + encodeURIComponent(username) + "/studios_following/";
