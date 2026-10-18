@@ -15,14 +15,14 @@
 html,body{width:100%;height:100%;min-height:100%;margin:0}
 body{display:flex;flex-direction:column;overflow:hidden;background:var(--page);color:var(--ink);font:14px/1.45 "Helvetica Neue",Helvetica,Arial,sans-serif}
 .scratch-global-header{flex:0 0 auto;position:relative;z-index:5}
-.editor-toolbar{display:flex;align-items:center;gap:12px;min-height:48px;padding:7px 14px;background:#fff;border-bottom:1px solid var(--line)}
-.editor-back{display:inline-flex;align-items:center;gap:7px;min-height:34px;padding:7px 10px;border:1px solid #ded6f2;border-radius:8px;color:var(--purple-dark);background:#fff;text-decoration:none;font-weight:700;white-space:nowrap}
-.editor-back:hover{background:#f5f0ff;text-decoration:none}
-.editor-heading{min-width:0;flex:1;display:flex;align-items:center;gap:8px}
-.editor-heading h1{font-size:15px;line-height:1.25;margin:0;color:#4b5267;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.editor-status{color:var(--muted);font-size:12px;white-space:nowrap}
-.editor-open-new{display:inline-flex;align-items:center;justify-content:center;min-height:34px;padding:7px 11px;border:1px solid #d7d1e7;border-radius:8px;color:var(--purple-dark);background:#fff;text-decoration:none;font-weight:700;white-space:nowrap}
-.editor-open-new:hover{background:#f5f0ff;text-decoration:none}
+.editor-toolbar{display:flex;align-items:center;gap:12px;min-height:54px;padding:7px 14px;background:var(--purple);border-bottom:1px solid #7446bf;box-shadow:0 1px 0 #ffffff18 inset;color:#fff}
+.editor-back{display:inline-flex;align-items:center;gap:7px;min-height:34px;padding:7px 10px;border:1px solid #ffffff70;border-radius:6px;color:#fff;background:#ffffff12;text-decoration:none;font-weight:700;white-space:nowrap;transition:background .15s ease,border-color .15s ease}
+.editor-back:hover{background:#ffffff24;border-color:#ffffffb0;text-decoration:none;color:#fff}
+.editor-heading{min-width:0;flex:1;display:flex;align-items:center;gap:10px}
+.editor-heading h1{font-size:15px;line-height:1.25;margin:0;color:#fff;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.editor-status{color:#eee6ff;font-size:12px;white-space:nowrap;opacity:.96}
+.editor-open-new{display:inline-flex;align-items:center;justify-content:center;min-height:34px;padding:7px 11px;border:1px solid #ffffff70;border-radius:6px;color:#fff;background:#ffffff12;text-decoration:none;font-weight:700;white-space:nowrap;transition:background .15s ease,border-color .15s ease}
+.editor-open-new:hover{background:#ffffff24;border-color:#ffffffb0;text-decoration:none;color:#fff}
 .editor-frame-wrap{position:relative;isolation:isolate;flex:1;min-height:0;background:#f3f3f6}
 .editor-frame{position:absolute;inset:0;width:100%;height:100%;border:0;background:#fff;display:block}
 .editor-loading{position:absolute;inset:0;display:grid;place-items:center;padding:24px;text-align:center;background:#f7f7fb;color:#68718a;z-index:1;pointer-events:none}
@@ -86,7 +86,7 @@ body{display:flex;flex-direction:column;overflow:hidden;background:var(--page);c
         editorUrl.hash = projectId;
         back.href = "./project.html?id=" + encodeURIComponent(projectId);
         status.textContent = "Loading project #" + projectId + "…";
-        heading.textContent = "Scratch Editor · #" + projectId;
+        heading.textContent = "Scratch Editor";
         document.title = "Scratch Editor · #" + projectId + " | Scratch Explorer";
     } else {
         back.href = "./";
@@ -106,7 +106,7 @@ body{display:flex;flex-direction:column;overflow:hidden;background:var(--page);c
     frame.addEventListener("load", function () {
         loading.hidden = true;
         if (projectIdIsValid) {
-            status.textContent = "Project #" + projectId + " loaded in editor";
+            status.textContent = "Project #" + projectId + " loaded";
         } else if (!projectId) {
             status.textContent = "Editor frame loaded";
         }
@@ -116,7 +116,7 @@ body{display:flex;flex-direction:column;overflow:hidden;background:var(--page);c
         if (event.origin !== editorUrl.origin) return;
         if (event.data && event.data.type === "scratch-editor-ready") {
             loading.hidden = true;
-            status.textContent = "Ready";
+            status.textContent = projectIdIsValid ? "Project #" + projectId + " loaded" : "Ready";
         }
     });
 }());
