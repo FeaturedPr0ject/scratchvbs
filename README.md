@@ -27,6 +27,8 @@ Explore Scratch is an unofficial, responsive web application for exploring publi
 ## Features
 
 - **Featured homepage** — the root page displays Featured Projects, Featured Studios, and Scratch Design Studio.
+- **Same-tab Explorer navigation** — project, user, and studio cards route to internal Explorer pages instead of opening a new tab or navigating to Scratch. Links to Scratch project/user/studio pages in comments and activity are mapped to local pages where supported.
+- **Studio detail pages** — open public studios and browse their project cards inside Explorer.
 - **User lookup** — open `users.html` to search for a Scratch username and view its public profile.
 - **Profile comments** — display public comments on a Scratch profile, including authors, avatars, content, available timestamps, replies, and paginated loading.
 - **Profile details** — display the account name, avatar, join date, country, bio, and status when those fields are available.
@@ -89,6 +91,8 @@ These are the app's own same-origin endpoints. They forward requests to Scratch;
 | `GET /api/activity?username={username}&max=40` | Proxy Scratch's public legacy activity-feed HTML endpoint for parsing into linked activity entries. |
 | `GET /api/users/{username}/projects?limit=25&offset=0` | Retrieve shared projects with pagination parameters. |
 | `GET /api/projects/{id}` | Retrieve a public Scratch project’s metadata, instructions, description, and statistics. |
+| `GET /api/studios/{id}` | Retrieve public studio metadata. |
+| `GET /api/studios/{id}/projects?limit=24&offset=0` | Retrieve public studio projects with pagination. |
 | `GET /api/comments?username={username}&projectId={id}&limit=20&offset=0` | Retrieve public project comments. Add `replies=1&commentId={commentId}` to retrieve replies to one comment. |
 | `GET /api/profile-comments?username={username}&page=1` | Proxy the legacy Scratch profile-comments HTML endpoint for same-origin parsing. |
 | `GET /api/search/projects?q={query}&limit=20&offset=0` | Proxy public Scratch project keyword search and return its JSON response. |
@@ -118,6 +122,10 @@ The app uses a same-origin proxy for browser requests to avoid direct frontend C
 │   ├── search/
 │   │   └── projects.js
 │   ├── scratch.js
+│   ├── studios/
+│   │   ├── [id].js
+│   │   └── [id]/
+│   │       └── projects.js
 │   └── users/
 │       └── [username]/
 │           ├── projects.js
@@ -137,6 +145,7 @@ The app uses a same-origin proxy for browser requests to avoid direct frontend C
 │   ├── profile-comments.js
 │   ├── splash.bundle.js
 │   ├── splash.intl.js
+│   ├── studio-view.js
 │   └── theme.js
 ├── styles/
 │   ├── common.css
@@ -149,6 +158,7 @@ The app uses a same-origin proxy for browser requests to avoid direct frontend C
 ├── project.html
 ├── projects.html
 ├── search.html
+├── studio.html
 ├── users.html
 ├── LICENSE
 └── README.md
