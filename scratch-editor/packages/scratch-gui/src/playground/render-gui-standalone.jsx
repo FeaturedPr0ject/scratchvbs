@@ -74,8 +74,20 @@ export default appTarget => {
     const queryParams = new URLSearchParams(window.location.search);
     const requestedTitle = String(queryParams.get('title') || '').trim();
     const requestedUsername = String(queryParams.get('username') || '').trim();
+    const requestedAvatarUrl = String(queryParams.get('avatarUrl') || '').trim();
     const projectTitle = requestedTitle ? requestedTitle.slice(0, 100) : undefined;
     const username = /^[a-zA-Z0-9_-]{1,30}$/.test(requestedUsername) ? requestedUsername : undefined;
+    let avatarUrl;
+
+    try {
+        const parsedAvatarUrl = new URL(requestedAvatarUrl);
+        if (
+            parsedAvatarUrl.protocol === 'https:' &&
+            parsedAvatarUrl.hostname === 'uploads.scratch.mit.edu'
+        ) {
+            avatarUrl = parsedAvatarUrl.href;
+        }
+    } catch (error) {}
 
     const state = new EditorState({
         showTelemetryModal: simulateScratchDesktop
@@ -100,6 +112,7 @@ export default appTarget => {
             canEditTitle: true,
             projectTitle,
             username,
+            avatarUrl,
             backpackVisible: true,
             showComingSoon: true,
             enableCommunity: true,
