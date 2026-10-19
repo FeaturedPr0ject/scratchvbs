@@ -201,6 +201,7 @@ const GUIComponent = props => {
         tipsLibraryVisible,
         useExternalPeripheralList,
         username,
+        avatarUrl,
         avatarBadge,
         userOwnsProject,
         hideTutorialProjects,
@@ -370,6 +371,7 @@ const GUIComponent = props => {
                             onToggleLoginOpen={onToggleLoginOpen}
                             userOwnsProject={userOwnsProject}
                             username={username}
+                            avatarUrl={avatarUrl}
                             avatarBadge={avatarBadge}
                             accountMenuOptions={accountMenuOptions}
                         />
@@ -664,6 +666,7 @@ GUIComponent.propTypes = {
     tipsLibraryVisible: PropTypes.bool,
     useExternalPeripheralList: PropTypes.bool, // true for CDM, false for normal Scratch Link
     username: PropTypes.string,
+    avatarUrl: PropTypes.string,
     avatarBadge: PropTypes.number,
     userOwnsProject: PropTypes.bool,
     hideTutorialProjects: PropTypes.bool,
