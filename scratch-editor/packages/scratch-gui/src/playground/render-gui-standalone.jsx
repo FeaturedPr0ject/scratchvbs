@@ -29,6 +29,23 @@ const handleSeeProjectPage = () => {
         encodeURIComponent(projectId);
 };
 
+const handleMyStuffPage = () => {
+    const queryParams = new URLSearchParams(window.location.search);
+    const username = String(queryParams.get('username') || '').trim();
+    const validUsername = /^[a-zA-Z0-9_-]{1,30}$/.test(username) ? username : '';
+
+    if (window.parent !== window) {
+        window.parent.postMessage({
+            type: 'scratch-navigate-to-my-stuff',
+            username: validUsername
+        }, '*');
+        return;
+    }
+
+    const userQuery = validUsername ? '?user=' + encodeURIComponent(validUsername) : '';
+    window.location.href = 'https://scratch-model-realtime.vercel.app/my-stuff.html' + userQuery;
+};
+
 const handleTelemetryModalCancel = () => {
     log('User canceled telemetry modal');
 };
@@ -119,6 +136,7 @@ export default appTarget => {
             backpackHost,
             canSave: false,
             onClickLogo,
+            onClickMyStuff: handleMyStuffPage,
             onSeeCommunity: handleSeeProjectPage
         });
     }
