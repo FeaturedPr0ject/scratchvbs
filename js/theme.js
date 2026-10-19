@@ -134,4 +134,54 @@
         },
         colorFor: function (settings) { return makeColors(settings); }
     };
+
+    function ensureGlobalNavigation() {
+        const nav = document.querySelector(".scratch-global-nav");
+        if (!nav) return;
+
+        const page = window.location.pathname.split("/").pop() || "index.html";
+        const logo = nav.querySelector(".scratch-global-logo");
+        const featured = nav.querySelector(".scratch-nav-link.featured");
+        const search = nav.querySelector(".scratch-topbar-search");
+
+        let createLink = nav.querySelector(".scratch-nav-link.create");
+        if (!createLink) {
+            createLink = document.createElement("a");
+            createLink.className = "scratch-nav-link create";
+            createLink.href = "./editor.html";
+            createLink.textContent = "Create";
+            createLink.setAttribute("aria-label", "Create a Scratch project");
+            if (logo) logo.insertAdjacentElement("afterend", createLink);
+            else nav.insertBefore(createLink, nav.firstChild);
+        }
+        if (page === "editor.html") {
+            createLink.setAttribute("aria-current", "page");
+        } else {
+            createLink.removeAttribute("aria-current");
+        }
+
+        let myStuffLink = nav.querySelector(".scratch-nav-link.my-stuff");
+        if (!myStuffLink) {
+            myStuffLink = document.createElement("a");
+            myStuffLink.className = "scratch-nav-link my-stuff";
+            myStuffLink.href = "./my-stuff.html";
+            myStuffLink.textContent = "My Stuff";
+            myStuffLink.setAttribute("aria-label", "View your Scratch projects");
+            if (featured) featured.insertAdjacentElement("afterend", myStuffLink);
+            else if (search) nav.insertBefore(myStuffLink, search);
+            else nav.appendChild(myStuffLink);
+        }
+        if (page === "my-stuff.html") {
+            myStuffLink.setAttribute("aria-current", "page");
+        } else {
+            myStuffLink.removeAttribute("aria-current");
+        }
+    }
+
+    if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", ensureGlobalNavigation, { once: true });
+    } else {
+        ensureGlobalNavigation();
+    }
+
 })();
