@@ -73,7 +73,24 @@
         }
     }
 
+    function ensureMyStuffMenuLink() {
+        const links = authenticated && authenticated.querySelector(".account-menu-links");
+        if (!links || links.querySelector("#account-my-stuff-link")) return;
+
+        const myStuffLink = document.createElement("a");
+        myStuffLink.id = "account-my-stuff-link";
+        myStuffLink.href = "./my-stuff.html";
+        myStuffLink.textContent = "My Stuff";
+
+        if (accountProfileLink && accountProfileLink.parentElement === links) {
+            accountProfileLink.insertAdjacentElement("afterend", myStuffLink);
+        } else {
+            links.insertBefore(myStuffLink, links.firstChild);
+        }
+    }
+
     function renderUser() {
+        ensureMyStuffMenuLink();
         const label = currentUser || "Sign in";
         if (accountLabel) {
             accountLabel.textContent = label;
