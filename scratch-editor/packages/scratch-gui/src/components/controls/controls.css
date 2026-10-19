@@ -1,3 +1,69 @@
 .controls-container {
     display: flex;
+    align-items: center;
+    gap: 0.25rem;
+}
+
+.extra-control-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 27px;
+    width: 27px;
+    height: 28px;
+    margin: 0;
+    padding: 2px;
+    border: 0;
+    border-radius: 4px;
+    background: transparent;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.extra-control-button:hover {
+    background: #0000000d;
+}
+
+.extra-control-button:focus-visible {
+    outline: 2px solid #855cd6;
+    outline-offset: 1px;
+}
+
+.pause-icon {
+    display: block;
+    width: 21px;
+    height: 21px;
+    fill: #f4b400;
+}
+
+.mute-control-button {
+    color: #855cd6;
+}
+
+.mute-icon {
+    display: block;
+    width: 24px;
+    height: 24px;
+    fill: currentColor;
+    stroke: currentColor;
+    stroke-width: 1.4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.sound-waves {
+    fill: none;
+    stroke-width: 2;
+}
+
+.mute-slash {
+    fill: none;
+    stroke: #c94f8c;
+    stroke-width: 2.5;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .extra-control-button {
+        transition: none;
+    }
 }
