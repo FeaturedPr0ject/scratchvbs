@@ -9,9 +9,16 @@ import ControlsComponent from '../components/controls/controls.jsx';
 class Controls extends React.Component {
     constructor (props) {
         super(props);
+        this.state = {
+            isPaused: false,
+            isMuted: false
+        };
+        this.previousVolume = 1;
         bindAll(this, [
             'handleGreenFlagClick',
-            'handleStopAllClick'
+            'handleStopAllClick',
+            'handlePauseClick',
+            'handleMuteClick'
         ]);
     }
     handleGreenFlagClick (e) {
@@ -19,15 +26,56 @@ class Controls extends React.Component {
         if (e.shiftKey) {
             this.props.vm.setTurboMode(!this.props.turbo);
         } else {
-            if (!this.props.isStarted) {
+            if (!this.props.isStarted || !this.props.vm.runtime._steppingInterval) {
                 this.props.vm.start();
+            }
+            if (this.state.isPaused) {
+                this.setState({isPaused: false});
             }
             this.props.vm.greenFlag();
         }
     }
     handleStopAllClick (e) {
         e.preventDefault();
+        if (this.state.isPaused) {
+            this.props.vm.start();
+            this.setState({isPaused: false});
+        }
         this.props.vm.stopAll();
+    }
+    handlePauseClick (e) {
+        e.preventDefault();
+        const runtime = this.props.vm.runtime;
+        if (!runtime) return;
+
+        if (this.state.isPaused) {
+            runtime.start();
+            this.setState({isPaused: false});
+            return;
+        }
+
+        if (runtime._steppingInterval) {
+            clearInterval(runtime._steppingInterval);
+            runtime._steppingInterval = null;
+        }
+        this.setState({isPaused: true});
+    }
+    handleMuteClick (e) {
+        e.preventDefault();
+        const runtime = this.props.vm.runtime;
+        const audioEngine = runtime && runtime.audioEngine;
+        const gain = audioEngine && audioEngine.inputNode && audioEngine.inputNode.gain;
+        if (!gain) return;
+
+        if (this.state.isMuted) {
+            gain.value = this.previousVolume;
+            this.setState({isMuted: false});
+            return;
+        }
+
+        this.previousVolume = gain.value;
+        gain.value = 0;
+        this.setState({isMuted: true});
     }
     render () {
         const {
@@ -43,8 +91,12 @@ class Controls extends React.Component {
                 {...props}
                 active={projectRunning}
                 turbo={turbo}
+                isPaused={this.state.isPaused}
+                isMuted={this.state.isMuted}
                 onGreenFlagClick={this.handleGreenFlagClick}
                 onStopAllClick={this.handleStopAllClick}
+                onPauseClick={this.handlePauseClick}
+                onMuteClick={this.handleMuteClick}
                 isFullScreen={isFullScreen}
             />
         );
@@ -64,7 +116,6 @@ const mapStateToProps = state => ({
     projectRunning: state.scratchGui.vmStatus.running,
     turbo: state.scratchGui.vmStatus.turbo
 });
-// no-op function to prevent dispatch prop being passed to component
 const mapDispatchToProps = () => ({});
 
 export default connect(mapStateToProps, mapDispatchToProps)(Controls);
