@@ -173,6 +173,7 @@ const GUIComponent = props => {
         onActivateSoundsTab,
         onActivateTab,
         onClickLogo,
+        onClickMyStuff,
         onExtensionButtonClick,
         onNewSpriteClick,
         onNewLibraryCostumeClick,
@@ -361,6 +362,7 @@ const GUIComponent = props => {
                             showComingSoon={showComingSoon}
                             onClickAbout={onClickAbout}
                             onClickLogo={onClickLogo}
+                            onClickMyStuff={onClickMyStuff}
                             onLogOut={onLogOut}
                             onClickLogin={onClickLogin}
                             onOpenRegistration={onOpenRegistration}
@@ -631,6 +633,7 @@ GUIComponent.propTypes = {
     onActivateSoundsTab: PropTypes.func,
     onActivateTab: PropTypes.func,
     onClickLogo: PropTypes.func,
+    onClickMyStuff: PropTypes.func,
     onExtensionButtonClick: PropTypes.func,
     onLogOut: PropTypes.func,
     onNewSpriteClick: PropTypes.func,
