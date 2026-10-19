@@ -161,6 +161,8 @@ class MenuBar extends React.Component {
             'handleClickNew',
             'handleClickSeeCommunity',
             'handleClickShare',
+            'handleClickMyStuff',
+            'handleMyStuffKeyDown',
             'handleSetMode',
             'handleKeyPress',
             'handleRestoreOption',
@@ -209,6 +211,16 @@ class MenuBar extends React.Component {
                     isSharing: true
                 }); // queue the transition to project page
             }
+        }
+    }
+
+    handleClickMyStuff (event) {
+        if (event) event.preventDefault();
+        if (this.props.onClickMyStuff) this.props.onClickMyStuff();
+    }
+    handleMyStuffKeyDown (event) {
+        if (event.key === 'Enter' || event.key === ' ') {
+            this.handleClickMyStuff(event);
         }
     }
     handleSetMode (mode) {
@@ -585,17 +597,27 @@ class MenuBar extends React.Component {
                         <React.Fragment>
                             {this.props.showComingSoon ? (
                                 <React.Fragment>
-                                    <MenuBarItemTooltip id="mystuff">
+                                    <MenuBarItemTooltip
+                                        id="mystuff"
+                                        enable={Boolean(this.props.onClickMyStuff)}
+                                    >
                                         <div
                                             className={classNames(
                                                 styles.menuBarItem,
                                                 styles.hoverable,
                                                 styles.mystuffButton
                                             )}
+                                            role="button"
+                                            tabIndex={this.props.onClickMyStuff ? 0 : -1}
+                                            aria-label={this.props.intl.formatMessage(ariaMessages.myStuff)}
+                                            title={this.props.intl.formatMessage(ariaMessages.myStuff)}
+                                            onClick={this.handleClickMyStuff}
+                                            onKeyDown={this.handleMyStuffKeyDown}
                                         >
                                             <img
                                                 className={styles.mystuffIcon}
                                                 src={mystuffIcon}
+                                                alt=""
                                             />
                                         </div>
                                     </MenuBarItemTooltip>
@@ -696,6 +718,7 @@ MenuBar.propTypes = {
     ]),
     onClickLogin: PropTypes.func,
     onClickLogo: PropTypes.func,
+    onClickMyStuff: PropTypes.func,
     onClickMode: PropTypes.func,
     onClickNew: PropTypes.func,
     onClickRemix: PropTypes.func,
