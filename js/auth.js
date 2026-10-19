@@ -109,9 +109,9 @@
             headerActivityLink.setAttribute("aria-label", headerActivityLink.title);
         }
         if (headerProjectsLink) {
-            headerProjectsLink.href = currentUser ? "./projects.html?user=" + encodeURIComponent(currentUser) : "./search.html";
-            headerProjectsLink.title = currentUser ? "Your shared projects" : "Search projects";
-            headerProjectsLink.setAttribute("aria-label", headerProjectsLink.title);
+            headerProjectsLink.href = "./my-stuff.html";
+            headerProjectsLink.title = "My Stuff";
+            headerProjectsLink.setAttribute("aria-label", "My Stuff");
         }
         toggle.setAttribute("aria-label", currentUser ? "Account: " + currentUser : "Sign in");
         if (accountAvatar) {
