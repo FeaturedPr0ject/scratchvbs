@@ -612,7 +612,13 @@ class MenuBar extends React.Component {
                                         >
                                             <img
                                                 className={styles.profileIcon}
-                                                src={profileIcon}
+                                                src={this.props.avatarUrl || profileIcon}
+                                                alt=""
+                                                referrerPolicy="no-referrer"
+                                                onError={event => {
+                                                    event.currentTarget.onerror = null;
+                                                    event.currentTarget.src = profileIcon;
+                                                }}
                                             />
                                             <span>
                                                 {this.props.username || 'Sign in'}
@@ -712,6 +718,7 @@ MenuBar.propTypes = {
     shouldSaveBeforeTransition: PropTypes.func,
     showComingSoon: PropTypes.bool,
     username: PropTypes.string,
+    avatarUrl: PropTypes.string,
     avatarBadge: PropTypes.number,
     userOwnsProject: PropTypes.bool,
 
