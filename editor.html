@@ -89,6 +89,9 @@ body{display:flex;flex-direction:column;overflow:hidden;background:var(--page);c
     var heading = document.getElementById("editor-project-title");
     var projectTitle = "";
     var username = "";
+    var avatarUrl = "";
+
+    if (projectIdIsValid) editorUrl.hash = projectId;
 
     try {
         var savedUser = localStorage.getItem("scratchExplorerUsername") || "";
@@ -118,6 +121,21 @@ body{display:flex;flex-direction:column;overflow:hidden;background:var(--page);c
                 var project = await window.ScratchAPI.getProject(projectId);
                 if (project && String(project.id) === projectId && typeof project.title === "string") {
                     projectTitle = project.title.trim();
+                }
+            } catch (error) {}
+        }
+
+        if (username && window.ScratchAPI && typeof window.ScratchAPI.getUser === "function") {
+            try {
+                var profile = await window.ScratchAPI.getUser(username);
+                var images = profile && profile.profile && profile.profile.images;
+                var candidate = images && (images["90x90"] || images["60x60"] || images["55x55"] || images["32x32"]);
+                if (typeof candidate === "string") {
+                    var parsedAvatar = new URL(candidate);
+                    if (parsedAvatar.protocol === "https:" && parsedAvatar.hostname === "uploads.scratch.mit.edu") {
+                        avatarUrl = parsedAvatar.href;
+                        editorUrl.searchParams.set("avatarUrl", avatarUrl);
+                    }
                 }
             } catch (error) {}
         }
