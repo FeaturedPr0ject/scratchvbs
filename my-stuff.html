@@ -10,60 +10,91 @@
 <link rel="stylesheet" href="./styles/scratch-nav.css?v=20261019-my-stuff-1">
 <script src="./js/theme.js?v=20261019-my-stuff-1"></script>
 <style>
-:root{color-scheme:light;--purple:#855cd6;--purple-dark:#6941a5;--ink:#575e75;--muted:#727b8d;--line:#dedee8;--page:#f7f7fb}
+:root{color-scheme:light;--purple:#855cd6;--purple-dark:#6941a5;--ink:#554b42;--muted:#777;--line:#d8d8d8;--panel:#f1f1f1;--page:#fffdf8}
 *{box-sizing:border-box}
-body{margin:0;background:var(--page);color:var(--ink);font:14px/1.45 "Helvetica Neue",Helvetica,Arial,sans-serif}
-main{width:min(calc(100% - 32px),1160px);margin:24px auto 46px}
-.page-heading{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:18px}
-.page-heading-copy{min-width:0}
-.page-heading h1{margin:0;color:#4b5267;font-size:clamp(24px,3vw,32px);line-height:1.18;letter-spacing:-.025em}
-.page-heading p{margin:7px 0 0;color:var(--muted);font-size:14px}
-.create-project{display:inline-flex;flex:0 0 auto;align-items:center;justify-content:center;gap:8px;min-height:42px;padding:10px 15px;border:1px solid var(--purple);border-radius:8px;background:var(--purple);color:#fff;font:700 14px/1.2 "Helvetica Neue",Helvetica,Arial,sans-serif;text-decoration:none;white-space:nowrap;box-shadow:0 2px 4px #38206b1a;transition:background .15s ease,transform .15s ease}
-.create-project:hover{background:var(--purple-dark);border-color:var(--purple-dark);color:#fff;text-decoration:none;transform:translateY(-1px)}
-.create-project svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.scratch-topbar-search button{background-image:none}
-.account-summary{display:flex;align-items:center;gap:14px;margin-bottom:18px;padding:15px 18px;border:1px solid var(--line);border-radius:12px;background:#fff;box-shadow:0 2px 5px #24133a08}
-.my-avatar{display:block;width:54px;height:54px;flex:0 0 54px;object-fit:cover;border-radius:8px;background:#eee}
-.account-summary-copy{min-width:0;flex:1}
-.account-summary-name{margin:0;color:#4b5267;font-weight:800;font-size:17px;overflow-wrap:anywhere}
-.account-summary-note{margin:3px 0 0;color:var(--muted);font-size:13px}
-.section-card{overflow:hidden;border:1px solid var(--line);border-radius:12px;background:#fff;box-shadow:0 2px 5px #24133a08}
-.section-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px 18px;border-bottom:1px solid var(--line);background:#fff}
-.section-heading h2{margin:0;color:#4b5267;font-size:18px;line-height:1.25}
-.section-count{color:var(--muted);font-size:13px;white-space:nowrap}
-.notice{margin:16px;padding:12px 14px;border-radius:8px;background:#f2edfc;color:#59417f;font-size:13px;line-height:1.5}
-.notice[hidden]{display:none!important}
-.project-status{padding:24px 18px;color:var(--muted);text-align:center}
-.project-status.error{color:#b42318}
-.project-status[hidden]{display:none!important}
-.project-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:20px 16px;padding:18px}
-.project-card{display:flex;flex-direction:column;min-width:0;color:var(--purple-dark);text-decoration:none}
-.project-card:hover .project-title{text-decoration:underline}
-.project-thumb-wrap{position:relative;display:block;aspect-ratio:4/3;overflow:hidden;border:1px solid #dedee8;border-radius:7px;background:#f0f0f3}
-.project-thumb{display:block;width:100%;height:100%;object-fit:cover}
-.project-thumb-fallback{display:none;position:absolute;inset:0;align-items:center;justify-content:center;color:#9b9bad;font-size:12px}
-.project-thumb-wrap.is-empty .project-thumb-fallback{display:flex}
-.project-title{display:block;margin-top:7px;color:var(--purple-dark);font-size:14px;font-weight:700;line-height:1.3;overflow-wrap:anywhere}
-.project-author{display:block;margin-top:3px;color:var(--muted);font-size:12px}
-.project-actions{display:flex;align-items:center;gap:7px;margin-top:9px}
-.project-action{display:inline-flex;align-items:center;justify-content:center;min-height:30px;padding:6px 9px;border:1px solid #ded6f2;border-radius:6px;background:#fff;color:var(--purple-dark);font-size:12px;font-weight:700;text-decoration:none;white-space:nowrap}
-.project-action:hover{background:#f4efff;color:var(--purple-dark);text-decoration:none}
-.project-action.primary{border-color:var(--purple);background:var(--purple);color:#fff}
-.project-action.primary:hover{border-color:var(--purple-dark);background:var(--purple-dark)}
-.load-more-wrap{display:flex;justify-content:center;padding:0 18px 20px}
-.load-more{min-height:38px;padding:8px 15px;border:1px solid #d7ccef;border-radius:8px;background:#fff;color:var(--purple-dark);font:700 13px/1.2 "Helvetica Neue",Helvetica,Arial,sans-serif;cursor:pointer}
-.load-more:hover{background:#f5f0ff}
-.load-more[hidden]{display:none!important}
-.signin-prompt{display:flex;flex-direction:column;align-items:center;gap:12px;padding:35px 18px;text-align:center}
-.signin-prompt svg{width:42px;height:42px;fill:none;stroke:var(--purple);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-.signin-prompt h2{margin:0;color:#4b5267;font-size:20px}
-.signin-prompt p{max-width:520px;margin:0;color:var(--muted);line-height:1.5}
-.signin-prompt[hidden]{display:none!important}
-.signin-button{min-height:40px;padding:9px 14px;border:0;border-radius:8px;background:var(--purple);color:#fff;font:700 14px/1.2 "Helvetica Neue",Helvetica,Arial,sans-serif;cursor:pointer}
-.signin-button:hover{background:var(--purple-dark)}
-@media(max-width:900px){.project-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:18px 14px}}
-@media(max-width:640px){main{width:calc(100% - 20px);margin:14px auto 28px}.page-heading{align-items:flex-start;flex-direction:column}.create-project{min-height:38px}.account-summary{padding:12px}.project-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 10px;padding:12px}.section-heading{padding:13px 12px}.notice{margin:12px;padding:10px 11px}.project-actions{flex-wrap:wrap;gap:5px}.project-action{padding:5px 7px;font-size:11px}}
-@media(max-width:410px){.project-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.page-heading h1{font-size:25px}.project-actions{gap:6px}}
+body{margin:0;background:var(--page);color:var(--ink);font:14px/1.35 "Helvetica Neue",Helvetica,Arial,sans-serif}
+main.my-stuff-layout{display:grid;grid-template-columns:268px minmax(0,784px);align-items:start;width:min(1054px,calc(100% - 28px));margin:14px auto 40px;gap:0}
+.my-stuff-sidebar{margin-top:91px;border:1px solid #cfcfcf;border-radius:11px 0 0 11px;background:#f6f6f6;overflow:hidden;box-shadow:0 1px 3px #0002}
+.category-button{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:47px;padding:12px 22px;border:0;border-bottom:1px solid #d7d7d7;background:#f6f6f6;color:#6b6b6b;font:700 14px/1.2 "Helvetica Neue",Helvetica,Arial,sans-serif;text-align:left;cursor:pointer}
+.category-button:last-child{border-bottom:0}
+.category-button:hover{background:#eee;color:#4c4c4c}
+.category-button[aria-pressed="true"]{background:#a0a0a0;color:#fff}
+.category-count{margin-left:10px;white-space:nowrap}
+.my-stuff-panel{min-width:0;overflow:hidden;border:1px solid #d3d3d3;border-radius:11px;background:#fff;box-shadow:0 2px 5px #00000012}
+.my-stuff-panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:47px;padding:8px 18px 8px 22px;background:#f5f5f5;border-bottom:1px solid #d6d6d6}
+.my-stuff-title{min-width:0;margin:0;color:#554b42;font-size:24px;line-height:1.2;font-weight:700;letter-spacing:-.025em}
+.head-actions{display:flex;align-items:center;gap:7px;flex:0 0 auto}
+.scratch-old-button{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:30px;padding:5px 11px;border:1px solid #aaa;border-radius:4px;background:linear-gradient(#fff,#dedede);box-shadow:0 1px 1px #0000000d;color:#555;font:400 14px/1.2 "Helvetica Neue",Helvetica,Arial,sans-serif;text-decoration:none;white-space:nowrap;cursor:pointer}
+.scratch-old-button:hover{background:linear-gradient(#fff,#e8e8e8);border-color:#888;color:#444;text-decoration:none}
+.scratch-old-button:active{background:#ddd;box-shadow:inset 0 1px 2px #0002}
+.scratch-old-button svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.my-stuff-sort-row{display:flex;align-items:center;gap:8px;min-height:47px;padding:6px 18px;background:#eee;border-bottom:1px solid #d6d6d6}
+.sort-label{font-size:13px;color:#777}
+.sort-select{min-height:30px;padding:5px 28px 5px 10px;border:1px solid #aaa;border-radius:4px;background:linear-gradient(#fff,#dedede);color:#555;font:400 14px/1.2 "Helvetica Neue",Helvetica,Arial,sans-serif;cursor:pointer}
+.sort-select:focus-visible,.scratch-old-button:focus-visible,.category-button:focus-visible{outline:2px solid var(--purple);outline-offset:2px}
+.my-stuff-message{margin:0;padding:14px 18px;border-bottom:1px solid #e0e0e0;background:#fff8e8;color:#6e5a31;font-size:13px;line-height:1.45}
+.my-stuff-message[hidden]{display:none!important}
+.my-stuff-status{margin:0;padding:22px 18px;color:#777;background:#fff}
+.my-stuff-status.error{color:#a33}
+.my-stuff-status[hidden]{display:none!important}
+.project-list{min-width:0}
+.project-row{display:grid;grid-template-columns:114px minmax(0,1fr) 120px;gap:17px;align-items:start;min-height:116px;padding:11px 18px;border-bottom:1px solid #dedede;background:#fff}
+.project-row:last-child{border-bottom:0}
+.project-thumb-link{display:flex;align-items:center;justify-content:center;width:114px;height:90px;border:1px solid #d9d9d9;background:#fff;overflow:hidden}
+.project-thumb{display:block;width:100%;height:100%;object-fit:contain}
+.project-thumb-empty{display:none;color:#999;font-size:12px}
+.project-thumb-link.is-empty .project-thumb-empty{display:block}
+.project-row-main{min-width:0;display:flex;flex-direction:column;align-items:flex-start;padding-top:1px}
+.project-row-title{display:block;max-width:100%;overflow:hidden;color:#8550d6;font-size:14px;line-height:1.3;font-weight:700;text-overflow:ellipsis;white-space:nowrap;text-decoration:none}
+.project-row-title:hover{color:#6941a5;text-decoration:underline}
+.project-modified{margin-top:6px;color:#777;font-size:12px;line-height:1.3}
+.project-row-actions{display:flex;align-items:center;gap:7px;margin-top:19px}
+.project-row-right{display:flex;flex-direction:column;align-items:flex-end;gap:12px;min-width:0;padding-top:34px}
+.project-stats{display:grid;grid-template-columns:repeat(2,auto);gap:5px 15px;color:#aaa;font-size:12px;line-height:1.15}
+.stat-item{display:flex;align-items:center;justify-content:flex-start;gap:4px;white-space:nowrap}
+.stat-item svg{display:block;width:14px;height:14px;fill:#b7b7b7;stroke:#b7b7b7;stroke-width:1.1}
+.project-row-action{padding:0;border:0;background:none;color:#8550d6;font:400 14px/1.2 "Helvetica Neue",Helvetica,Arial,sans-serif;text-decoration:none;cursor:pointer}
+.project-row-action:hover{color:#6941a5;text-decoration:underline}
+.project-row-action[disabled]{color:#999;cursor:default;text-decoration:none}
+.category-empty{margin:0;padding:28px 22px;background:#fff;color:#777;font-size:14px;line-height:1.55}
+.category-empty a{color:var(--purple-dark)}
+.load-more-wrap{display:flex;justify-content:center;padding:12px;border-top:1px solid #ddd;background:#f7f7f7}
+.load-more-wrap[hidden]{display:none!important}
+.my-stuff-footer{padding:10px 18px;border-top:1px solid #e2e2e2;background:#f7f7f7;color:#888;font-size:12px}
+@media(max-width:780px){
+ main.my-stuff-layout{grid-template-columns:210px minmax(0,1fr);width:calc(100% - 20px)}
+ .category-button{padding:11px 14px}
+ .project-row{grid-template-columns:94px minmax(0,1fr) 84px;gap:12px;padding:10px 12px}
+ .project-thumb-link{width:94px;height:74px}
+ .project-row-right{padding-top:28px}
+ .project-stats{gap:5px 8px}
+ .my-stuff-panel-head{padding:8px 12px}
+ .my-stuff-title{font-size:21px}
+ .scratch-old-button{padding:5px 8px;font-size:13px}
+}
+@media(max-width:560px){
+ main.my-stuff-layout{display:flex;flex-direction:column;width:calc(100% - 14px);margin:8px auto 24px}
+ .my-stuff-sidebar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%;margin:0 0 8px;border-radius:8px}
+ .category-button{min-height:40px;padding:10px 11px;font-size:12px;border-right:1px solid #d7d7d7}
+ .category-button:nth-child(2n){border-right:0}
+ .category-button:nth-last-child(-n+1){border-bottom:0}
+ .my-stuff-panel{width:100%;border-radius:8px}
+ .my-stuff-panel-head{align-items:flex-start;padding:9px 10px}
+ .my-stuff-title{font-size:20px}
+ .head-actions{gap:4px}
+ .scratch-old-button{min-height:29px;padding:5px 7px;font-size:12px}
+ .my-stuff-sort-row{min-height:40px;padding:5px 10px}
+ .project-row{grid-template-columns:84px minmax(0,1fr);gap:10px;position:relative;min-height:106px;padding:10px}
+ .project-thumb-link{width:84px;height:68px}
+ .project-row-main{padding-right:2px;padding-bottom:25px}
+ .project-row-title{font-size:13px;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+ .project-modified{margin-top:5px;font-size:11px}
+ .project-row-actions{margin-top:9px}
+ .project-row-right{position:absolute;left:104px;bottom:10px;right:10px;display:flex;flex-direction:row;align-items:center;justify-content:space-between;padding:0}
+ .project-stats{gap:3px 8px;font-size:11px}
+ .project-row-right .project-row-action{margin-left:auto}
+ .category-empty{padding:20px 13px;font-size:13px}
+}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}}
 </style>
 </head>
@@ -104,44 +135,48 @@ main{width:min(calc(100% - 32px),1160px);margin:24px auto 46px}
 </div>
 </nav>
 </header>
-<main>
-<div class="page-heading">
-<div class="page-heading-copy">
-<h1>My Stuff</h1>
-<p>Your Scratch projects, in one place.</p>
+<main class="my-stuff-layout">
+<aside class="my-stuff-sidebar" aria-label="My Stuff categories">
+<button class="category-button" type="button" data-category="all" aria-pressed="true"><span>All Projects <span class="category-count" id="count-all">( — )</span></span></button>
+<button class="category-button" type="button" data-category="shared" aria-pressed="false"><span>Shared Projects <span class="category-count" id="count-shared">( — )</span></span></button>
+<button class="category-button" type="button" data-category="unshared" aria-pressed="false"><span>Unshared Projects <span class="category-count" id="count-unshared">( — )</span></span></button>
+<button class="category-button" type="button" data-category="studios" aria-pressed="false"><span>My Studios <span class="category-count" id="count-studios">( — )</span></span></button>
+<button class="category-button" type="button" data-category="trash" aria-pressed="false"><span>Trash</span></button>
+</aside>
+<section class="my-stuff-panel" aria-label="My Stuff content">
+<header class="my-stuff-panel-head">
+<h1 class="my-stuff-title" id="panel-title">My Stuff</h1>
+<div class="head-actions">
+<a class="scratch-old-button" href="./editor.html" id="new-project"><span aria-hidden="true">+</span> New Project</a>
+<a class="scratch-old-button" href="https://scratch.mit.edu/studios/create/" id="new-studio" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">+</span> New Studio</a>
 </div>
-<a class="create-project" href="./editor.html">
-<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
-Create project
-</a>
-</div>
-<section class="account-summary" id="account-summary">
-<img id="my-avatar" class="my-avatar" src="https://uploads.scratch.mit.edu/get_image/user/default_90x90.png" alt="Scratch avatar">
-<div class="account-summary-copy">
-<p id="my-username" class="account-summary-name">Loading account…</p>
-<p id="my-account-note" class="account-summary-note">Loading your profile and projects.</p>
-</div>
-</section>
-<section class="section-card">
-<header class="section-heading">
-<h2 id="projects-heading">Projects</h2>
-<span id="projects-count" class="section-count"></span>
 </header>
-<div id="project-notice" class="notice" hidden>Only projects available through Scratch's public API appear here. Unshared drafts and private projects require Scratch's authenticated editor session and cannot be retrieved by this page yet.</div>
-<p id="project-status" class="project-status" role="status" aria-live="polite">Loading projects…</p>
-<div id="signin-prompt" class="signin-prompt" hidden>
-<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21a8 8 0 0 1 16 0"></path></svg>
-<h2>Sign in to see My Stuff</h2>
-<p>Verify your Scratch identity from the account menu to load the public projects associated with your username.</p>
-<button id="open-signin" class="signin-button" type="button">Sign in with Scratch</button>
+<div class="my-stuff-sort-row">
+<label class="sort-label" for="sort-projects">Sort by</label>
+<select class="sort-select" id="sort-projects">
+<option value="modified-desc">Last modified</option>
+<option value="modified-asc">Oldest modified</option>
+<option value="title-asc">Title A–Z</option>
+<option value="title-desc">Title Z–A</option>
+<option value="views-desc">Most viewed</option>
+<option value="loves-desc">Most loved</option>
+</select>
 </div>
-<div id="project-grid" class="project-grid"></div>
-<div class="load-more-wrap"><button id="load-more" class="load-more" type="button" hidden>Load more projects</button></div>
+<p class="my-stuff-message" id="my-stuff-message" hidden></p>
+<p class="my-stuff-status" id="project-status" role="status" aria-live="polite">Loading projects…</p>
+<div id="signin-prompt" class="category-empty" hidden>
+<strong>Sign in to view My Stuff.</strong>
+<p>Verify your Scratch identity from the account menu. This page can display projects available through Scratch's public API.</p>
+<button id="open-signin" class="scratch-old-button" type="button">Sign in with Scratch</button>
+</div>
+<div id="project-list" class="project-list"></div>
+<div class="load-more-wrap" id="load-more-wrap" hidden><button id="load-more" class="scratch-old-button" type="button">Load more</button></div>
+<footer class="my-stuff-footer" id="my-stuff-footer">Projects and studios are loaded from Scratch's public endpoints.</footer>
 </section>
 </main>
 <script src="./js/common.bundle.js?v=20261019-my-stuff-1"></script>
 <script src="./js/api-data.js?v=20261019-my-stuff-1"></script>
-<script src="./js/my-stuff.js?v=20261019-my-stuff-1"></script>
+<script src="./js/my-stuff.js?v=20261019-classic-my-stuff-1"></script>
 <script src="./js/auth.js?v=20261019-my-stuff-1"></script>
 </body>
 </html>
