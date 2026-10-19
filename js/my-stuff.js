@@ -60,8 +60,10 @@
 
     function updateCounts() {
         const count = allProjects.length;
-        countAll.textContent = "( " + (loadedAllProjects ? count : "…") + " )";
-        countShared.textContent = "( " + (loadedAllProjects ? sharedProjects().length : "…") + " )";
+        const suffix = hasMoreProjects ? "+" : "";
+        countAll.textContent = "( " + (count ? count + suffix : loadedAllProjects ? "0" : "…") + " )";
+        const sharedCount = sharedProjects().length;
+        countShared.textContent = "( " + (sharedCount ? sharedCount + suffix : loadedAllProjects ? "0" : "…") + " )";
         countUnshared.textContent = "( — )";
         countStudios.textContent = "( " + (studioLoadFailed ? "—" : studios.length || "…") + " )";
     }
@@ -157,9 +159,7 @@
         const actions = node("div", "project-row-actions");
         const inside = node("a", "scratch-old-button", "See inside");
         inside.href = "./editor.html?id=" + encodeURIComponent(id);
-        const official = node("a", "scratch-old-button", "View");
-        official.href = "./project.html?id=" + encodeURIComponent(id);
-        actions.append(inside, official);
+        actions.appendChild(inside);
         main.append(title, modified, actions);
 
         const right = node("div", "project-row-right");
@@ -365,6 +365,7 @@
             studios = items;
             studioLoadFailed = false;
             countStudios.textContent = "( " + studios.length + " )";
+            if (currentCategory !== "studios") return;
             list.replaceChildren();
             studios.forEach(function (studio) {
                 const row = studioRow(studio);
@@ -402,17 +403,7 @@
         document.title = "My Stuff · " + currentUser + " | Scratch Explorer";
         footer.textContent = "Loading public Scratch projects…";
 
-        try {
-            const user = await window.ScratchAPI.getUser(currentUser);
-            const images = user && user.profile && user.profile.images;
-            if (images) {
-                const source = images["90x90"] || images["60x60"] || images["55x55"] || images["32x32"];
-                if (source && /^https:\/\/uploads\.scratch\.mit\.edu\//i.test(source)) {
-                    const headingUser = node("span", "", currentUser);
-                    document.querySelector(".my-stuff-panel").setAttribute("aria-label", "My Stuff for " + currentUser);
-                }
-            }
-        } catch (error) {}
+        document.querySelector(".my-stuff-panel").setAttribute("aria-label", "My Stuff for " + currentUser);
 
         if (!allProjects.length && !loadedAllProjects) await loadProjects(false);
         else setCategory(currentCategory);
