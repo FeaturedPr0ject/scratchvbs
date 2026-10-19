@@ -615,7 +615,7 @@ class MenuBar extends React.Component {
                                                 src={profileIcon}
                                             />
                                             <span>
-                                                {'scratch-cat'}
+                                                {this.props.username || 'Sign in'}
                                             </span>
                                             <img
                                                 className={styles.dropdownCaretIcon}
