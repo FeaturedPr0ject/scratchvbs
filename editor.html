@@ -23,6 +23,15 @@ body{display:flex;flex-direction:column;overflow:hidden;background:var(--page);c
 .editor-status{color:#eee6ff;font-size:12px;white-space:nowrap;opacity:.96}
 .editor-open-new{display:inline-flex;align-items:center;justify-content:center;min-height:34px;padding:7px 11px;border:1px solid #ffffff70;border-radius:6px;color:#fff;background:#ffffff12;text-decoration:none;font-weight:700;white-space:nowrap;transition:background .15s ease,border-color .15s ease}
 .editor-open-new:hover{background:#ffffff24;border-color:#ffffffb0;text-decoration:none;color:#fff}
+.editor-toolbar{gap:10px}
+.editor-back svg{display:block;width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.scratch-nav-svg{display:block;width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.scratch-search-svg{width:18px;height:18px}
+.scratch-folder-svg{width:25px;height:25px}
+.scratch-topbar-search button{display:grid;place-items:center;background:none!important;background-image:none!important}
+.scratch-topbar-search button:hover{background:#ffffff12!important}
+.scratch-global-logo img{object-fit:contain}
+.editor-status{overflow:hidden;text-overflow:ellipsis;max-width:40vw}
 .editor-frame-wrap{position:relative;isolation:isolate;flex:1;min-height:0;background:#f3f3f6}
 .editor-frame{position:absolute;inset:0;width:100%;height:100%;border:0;background:#fff;display:block}
 .editor-loading{position:absolute;inset:0;display:grid;place-items:center;padding:24px;text-align:center;background:#f7f7fb;color:#68718a;z-index:1;pointer-events:none}
@@ -40,23 +49,22 @@ body{display:flex;flex-direction:column;overflow:hidden;background:var(--page);c
 <body>
 <header class="scratch-global-header">
 <nav class="scratch-global-nav" aria-label="Main navigation">
-<a class="scratch-global-logo" href="./" aria-label="Scratch Explorer home"><img src="https://scratch.mit.edu/images/logo_sm.png" alt="Scratch"></a>
+<a class="scratch-global-logo" href="./" aria-label="Scratch Explorer home"><img src="./scratch-editor/packages/scratch-gui/src/components/menu-bar/scratch-logo.svg" alt="Scratch"></a>
 <a class="scratch-nav-link users" href="./users.html">Users</a>
 <a class="scratch-nav-link featured" href="./">Featured</a>
 <form class="scratch-topbar-search" action="./search.html" method="get" role="search">
-<button type="submit" aria-label="Search projects"></button>
+<button type="submit" aria-label="Search projects"><svg class="scratch-nav-svg scratch-search-svg" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg></button>
 <input type="search" name="q" maxlength="200" placeholder="Search" aria-label="Search Scratch projects" autocomplete="off">
 </form>
-<a class="scratch-topbar-icon" href="./projects.html" title="Shared projects" aria-label="Shared projects"><img src="https://scratch.mit.edu/images/mystuff.png" alt=""></a>
+<a class="scratch-topbar-icon" href="./projects.html" title="Shared projects" aria-label="Shared projects"><svg class="scratch-nav-svg scratch-folder-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5A2.5 2.5 0 0 1 5.5 4H10l2 2h6.5A2.5 2.5 0 0 1 21 8.5v9a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5z"></path><path d="M3.5 8h17"></path></svg></a>
 </nav>
 </header>
 <div class="editor-toolbar">
-<a id="editor-back" class="editor-back" href="./">← Back</a>
+<a id="editor-back" class="editor-back" href="./"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m7 7-7-7 7-7"></path></svg><span>Back</span></a>
 <div class="editor-heading">
-<h1>Scratch Editor</h1>
-<span class="editor-status" id="editor-status">Loading editor…</span>
+<h1 id="editor-project-title">Scratch Editor</h1>
+<span class="editor-status" id="editor-status">Loading project…</span>
 </div>
-<a id="editor-open-new" class="editor-open-new" href="https://scratch-model-realtime-scratch-edit.vercel.app/standalone.html" target="_blank" rel="noopener noreferrer">Open separately ↗</a>
 </div>
 <main class="editor-frame-wrap" aria-label="Scratch editor">
 <iframe id="scratch-editor-frame" class="editor-frame" title="Scratch block editor" allow="camera; microphone; clipboard-read; clipboard-write; fullscreen" allowfullscreen></iframe>
@@ -68,6 +76,7 @@ body{display:flex;flex-direction:column;overflow:hidden;background:var(--page);c
 </div>
 </div>
 </main>
+<script src="./js/common.bundle.js?v=20261019-editor-sync-1"></script>
 <script>
 (function () {
     "use strict";
@@ -78,15 +87,21 @@ body{display:flex;flex-direction:column;overflow:hidden;background:var(--page);c
     var frame = document.getElementById("scratch-editor-frame");
     var status = document.getElementById("editor-status");
     var loading = document.getElementById("editor-loading");
-    var openNew = document.getElementById("editor-open-new");
     var back = document.getElementById("editor-back");
-    var heading = document.querySelector(".editor-heading h1");
+    var heading = document.getElementById("editor-project-title");
+    var projectTitle = "";
+    var username = "";
+
+    try {
+        var savedUser = localStorage.getItem("scratchExplorerUsername") || "";
+        if (/^[a-zA-Z0-9_-]{1,30}$/.test(savedUser)) username = savedUser;
+    } catch (error) {}
+
+    if (username) editorUrl.searchParams.set("username", username);
 
     if (projectIdIsValid) {
-        editorUrl.hash = projectId;
         back.href = "./project.html?id=" + encodeURIComponent(projectId);
-        status.textContent = "Loading project #" + projectId + "…";
-        heading.textContent = "Scratch Editor";
+        status.textContent = "#" + projectId;
         document.title = "Scratch Editor · #" + projectId + " | Scratch Explorer";
     } else {
         back.href = "./";
@@ -95,21 +110,39 @@ body{display:flex;flex-direction:column;overflow:hidden;background:var(--page);c
             loading.querySelector("strong").textContent = "Invalid project ID";
             loading.querySelector("p").textContent = "Open a project page and choose See inside to edit a valid Scratch project.";
         } else {
-            status.textContent = "Starting a new project…";
+            status.textContent = "New project";
         }
     }
 
-    var editorHref = editorUrl.href;
-    frame.src = editorHref;
-    openNew.href = editorHref;
+    async function startEditor() {
+        if (projectIdIsValid && window.ScratchAPI && typeof window.ScratchAPI.getProject === "function") {
+            try {
+                var project = await window.ScratchAPI.getProject(projectId);
+                if (project && String(project.id) === projectId && typeof project.title === "string") {
+                    projectTitle = project.title.trim();
+                }
+            } catch (error) {}
+        }
+
+        if (projectTitle) {
+            heading.textContent = projectTitle;
+            status.textContent = "#" + projectId;
+            document.title = projectTitle + " | Scratch Editor";
+            editorUrl.searchParams.set("title", projectTitle);
+        } else if (projectIdIsValid) {
+            heading.textContent = "Scratch Editor";
+            status.textContent = "#" + projectId;
+        } else {
+            heading.textContent = "Scratch Editor";
+        }
+
+        frame.src = editorUrl.href;
+    }
 
     frame.addEventListener("load", function () {
         loading.hidden = true;
-        if (projectIdIsValid) {
-            status.textContent = "Project #" + projectId + " loaded";
-        } else if (!projectId) {
-            status.textContent = "Editor frame loaded";
-        }
+        if (projectIdIsValid) status.textContent = projectTitle ? "#" + projectId : "Project #" + projectId;
+        else if (!projectId) status.textContent = "Editor ready";
     });
 
     window.addEventListener("message", function (event) {
@@ -124,9 +157,11 @@ body{display:flex;flex-direction:column;overflow:hidden;background:var(--page);c
 
         if (event.data.type === "scratch-editor-ready") {
             loading.hidden = true;
-            status.textContent = projectIdIsValid ? "Project #" + projectId + " loaded" : "Ready";
+            status.textContent = projectIdIsValid ? "#" + projectId : "Editor ready";
         }
     });
+
+    startEditor();
 }());
 </script>
 </body>
