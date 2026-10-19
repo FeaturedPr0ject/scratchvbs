@@ -86,6 +86,15 @@ body{background:#fff}
 
     window.addEventListener("message", function (event) {
         if (event.origin !== editorUrl.origin || !event.data) return;
+        if (event.data.type === "scratch-navigate-to-my-stuff") {
+            var requestedUsername = String(event.data.username || "");
+            var query = /^[a-zA-Z0-9_-]{1,30}$/.test(requestedUsername)
+                ? "?user=" + encodeURIComponent(requestedUsername)
+                : "";
+            window.location.href = "./my-stuff.html" + query;
+            return;
+        }
+
         if (event.data.type === "scratch-navigate-to-project") {
             var requestedProjectId = String(event.data.projectId || "");
             if (!/^\d{1,20}$/.test(requestedProjectId) || requestedProjectId === "0") return;
