@@ -71,6 +71,12 @@ export default appTarget => {
         window.onbeforeunload = () => true;
     }
 
+    const queryParams = new URLSearchParams(window.location.search);
+    const requestedTitle = String(queryParams.get('title') || '').trim();
+    const requestedUsername = String(queryParams.get('username') || '').trim();
+    const projectTitle = requestedTitle ? requestedTitle.slice(0, 100) : undefined;
+    const username = /^[a-zA-Z0-9_-]{1,30}$/.test(requestedUsername) ? requestedUsername : undefined;
+
     const state = new EditorState({
         showTelemetryModal: simulateScratchDesktop
     });
@@ -92,6 +98,8 @@ export default appTarget => {
     } else {
         gui.render({
             canEditTitle: true,
+            projectTitle,
+            username,
             backpackVisible: true,
             showComingSoon: true,
             enableCommunity: true,
