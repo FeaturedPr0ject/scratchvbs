@@ -154,7 +154,7 @@
             if (logo) logo.insertAdjacentElement("afterend", createLink);
             else nav.insertBefore(createLink, nav.firstChild);
         }
-        if (page === "editor.html") {
+        if (page === "editor") {
             createLink.setAttribute("aria-current", "page");
         } else {
             createLink.removeAttribute("aria-current");
@@ -171,7 +171,7 @@
             else if (search) nav.insertBefore(myStuffLink, search);
             else nav.appendChild(myStuffLink);
         }
-        if (page === "my-stuff.html") {
+        if (page === "my-stuff") {
             myStuffLink.setAttribute("aria-current", "page");
         } else {
             myStuffLink.removeAttribute("aria-current");
