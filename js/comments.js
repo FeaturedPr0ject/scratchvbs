@@ -83,16 +83,16 @@
             const url = new URL(value, window.location.origin);
             if (url.hostname !== "scratch.mit.edu" && !url.hostname.endsWith(".scratch.mit.edu")) return "";
             let match = url.pathname.match(/^\/projects\/(\d+)(?:\/(?:remix|editor))?\/?$/);
-            if (match) return "./project.html?id=" + encodeURIComponent(match[1]);
+            if (match) return "./project?id=" + encodeURIComponent(match[1]);
             match = url.pathname.match(/^\/projects\/(\d+)\/comments\/?$/);
-            if (match) return "./project.html?id=" + encodeURIComponent(match[1]) + "#project-comments";
+            if (match) return "./project?id=" + encodeURIComponent(match[1]) + "#project-comments";
             match = url.pathname.match(/^\/users\/([a-zA-Z0-9_-]{1,30})(?:\/(projects|studios|favorites|comments))?\/?$/);
-            if (match && match[2] === "projects") return "./projects.html?user=" + encodeURIComponent(match[1]);
-            if (match) return "./users.html?username=" + encodeURIComponent(match[1]);
-            if (match) return "./users.html?username=" + encodeURIComponent(match[1]);
+            if (match && match[2] === "projects") return "./projects?user=" + encodeURIComponent(match[1]);
+            if (match) return "./users?username=" + encodeURIComponent(match[1]);
+            if (match) return "./users?username=" + encodeURIComponent(match[1]);
             match = url.pathname.match(/^\/studios\/(\d+)(?:\/.*)?$/);
-            if (match) return "./studio.html?id=" + encodeURIComponent(match[1]);
-            if (url.pathname.startsWith("/search/projects")) return "./search.html?q=" + encodeURIComponent(url.searchParams.get("q") || "");
+            if (match) return "./studio?id=" + encodeURIComponent(match[1]);
+            if (url.pathname.startsWith("/search/projects")) return "./search?q=" + encodeURIComponent(url.searchParams.get("q") || "");
             if (url.pathname === "/") return "./";
             return "./";
         } catch (error) {}
@@ -114,7 +114,7 @@
             if (token.charAt(0) === "@") {
                 const username = token.slice(1);
                 const link = makeNode("a", "", token);
-                link.href = "./users.html?username=" + encodeURIComponent(username);
+                link.href = "./users?username=" + encodeURIComponent(username);
                 target.appendChild(link);
                 cursor = match.index + token.length;
             } else {
@@ -162,7 +162,7 @@
         article.dataset.commentId = commentId;
 
         const avatarLink = makeNode("a", "comment-avatar-link");
-        avatarLink.href = "./users.html?username=" + encodeURIComponent(authorInfo.username);
+        avatarLink.href = "./users?username=" + encodeURIComponent(authorInfo.username);
         avatarLink.setAttribute("aria-label", authorInfo.username + " Scratch profile");
 
         const avatar = makeNode("img", "comment-avatar");
@@ -180,7 +180,7 @@
 
         const main = makeNode("div", "comment-main");
         const author = makeNode("a", "comment-author", authorInfo.username);
-        author.href = "./users.html?username=" + encodeURIComponent(authorInfo.username);
+        author.href = "./users?username=" + encodeURIComponent(authorInfo.username);
         main.appendChild(author);
 
         const bubble = makeNode("div", "comment-bubble");
@@ -278,7 +278,7 @@
             container.replaceChildren();
             const empty = makeNode("p", "comment-reply-empty", "No replies yet. You can view the project here.");
             const officialReplyLink = makeNode("a", "comment-reply-link", "Open project");
-            officialReplyLink.href = "./project.html?id=" + encodeURIComponent(activeProjectId) + "#project-comments";
+            officialReplyLink.href = "./project?id=" + encodeURIComponent(activeProjectId) + "#project-comments";
             empty.appendChild(document.createTextNode(" "));
             empty.appendChild(officialReplyLink);
             container.appendChild(empty);
@@ -299,7 +299,7 @@
                     container.appendChild(makeCommentItem(reply));
                 });
                 const officialReplyLink = makeNode("a", "comment-reply-link", "Open project in Explorer");
-                officialReplyLink.href = "./project.html?id=" + encodeURIComponent(activeProjectId) + "#project-comments";
+                officialReplyLink.href = "./project?id=" + encodeURIComponent(activeProjectId) + "#project-comments";
                 const replyHint = makeNode("p", "comment-reply-empty");
                 replyHint.appendChild(document.createTextNode("Want to add a reply? "));
                 replyHint.appendChild(officialReplyLink);
@@ -307,7 +307,7 @@
             } else {
                 const empty = makeNode("p", "comment-reply-empty", "No replies yet. You can view the project here.");
                 const officialReplyLink = makeNode("a", "comment-reply-link", "Open project");
-                officialReplyLink.href = "./project.html?id=" + encodeURIComponent(activeProjectId) + "#project-comments";
+                officialReplyLink.href = "./project?id=" + encodeURIComponent(activeProjectId) + "#project-comments";
                 empty.appendChild(document.createTextNode(" "));
                 empty.appendChild(officialReplyLink);
                 container.appendChild(empty);
