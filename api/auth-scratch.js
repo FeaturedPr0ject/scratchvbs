@@ -1,6 +1,6 @@
 const SITE_ORIGIN = "https://scratchvbs.vercel.app/";
 const CALLBACK_URL = SITE_ORIGIN + "/api/auth-scratch";
-const USERNAME_PATTERN = /^[a-zA-Z0-9_-]{1,30}$/;
+const USERNAME_PATTERN = /^[a-zA-Z0-9_-]{1,30}$/;\nconst SESSION_EPOCH = "scratchvbs-global-reset-2027-01-01";
 
 function sendPage(res, statusCode, title, message, script) {
     res.status(statusCode);
@@ -15,7 +15,7 @@ function sendPage(res, statusCode, title, message, script) {
 export default async function handler(req, res) {
     res.setHeader("Cache-Control", "no-store, max-age=0");
 
-    if (req.method !== "GET") {
+    if (req.method === "GET" && req.query.action === "session-version") {\n        res.setHeader("Content-Type", "application/json; charset=utf-8");\n        res.setHeader("Access-Control-Allow-Origin", SITE_ORIGIN);\n        return res.status(200).json({ epoch: SESSION_EPOCH });\n    }\n\n    if (req.method !== "GET") {
         res.setHeader("Allow", "GET");
         return res.status(405).json({ error: "METHOD_NOT_ALLOWED" });
     }
