@@ -1,0 +1,32 @@
+{
+  "rewrites": [
+    {
+      "source": "/api/search/projects",
+      "destination": "/api/search?type=projects"
+    },
+    {
+      "source": "/api/search/studios",
+      "destination": "/api/search?type=studios"
+    },
+    {
+      "source": "/api/studios/:id/activity",
+      "destination": "/api/studios/:id?section=activity"
+    },
+    {
+      "source": "/api/studios/:id/comments",
+      "destination": "/api/studios/:id?section=comments"
+    },
+    {
+      "source": "/api/studios/:id/curators",
+      "destination": "/api/studios/:id?section=curators"
+    },
+    {
+      "source": "/api/studios/:id/managers",
+      "destination": "/api/studios/:id?section=managers"
+    },
+    {
+      "source": "/api/studios/:id/projects",
+      "destination": "/api/studios/:id?section=projects"
+    }
+  ]
+}
