@@ -51,8 +51,6 @@
     }
 
     function studioImageOf(item, id) {
-        const direct = item && (item.image || item.thumbnail_url || item.thumbnail || (item.gallery && (item.gallery.image || item.gallery.thumbnail_url)));
-        if (typeof direct === "string" && direct) return direct;
         return "https://uploads.scratch.mit.edu/galleries/thumbnails/" + encodeURIComponent(id) + ".png";
     }
 
