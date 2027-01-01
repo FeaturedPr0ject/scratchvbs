@@ -38,7 +38,7 @@ body{background:#fff}
 <script>
 (function () {
     "use strict";
-    var editorUrl = new URL("https://scratch-model-realtime-scratch-edit.vercel.app/standalone.html");
+    var editorUrl = new URL("https://edit-scratchvbs.vercel.app/standalone.html");
     var params = new URLSearchParams(window.location.search);
     var projectId = String(params.get("id") || params.get("project_id") || "").trim();
     var projectIdIsValid = /^\d{1,20}$/.test(projectId);
