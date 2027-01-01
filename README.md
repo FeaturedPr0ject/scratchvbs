@@ -12,7 +12,7 @@
 [![JavaScript](https://img.shields.io/badge/JavaScript-ES6%2B-F7DF1E?style=for-the-badge&logo=javascript&logoColor=111111)](https://developer.mozilla.org/en-US/docs/Web/JavaScript)
 [![Vercel](https://img.shields.io/badge/Deploy-Vercel-000000?style=for-the-badge&logo=vercel&logoColor=white)](https://vercel.com/)
 
-[**Live Demo**](https://scratch-model-realtime.vercel.app/) · [**Search Projects**](https://scratch-model-realtime.vercel.app/search.html) · [Report a Bug](https://github.com/FeaturedPr0ject/scratch-model-realtime/issues) · [Request a Feature](https://github.com/FeaturedPr0ject/scratch-model-realtime/issues)
+[**Live Demo**](https://scratchvbs.vercel.app/) · [**Web Beta**](https://scratchvbs.coneui-a79.workers.dev/) · [**Search Projects**](https://scratch-model-realtime.vercel.app/search.html) · [Report a Bug](https://github.com/FeaturedPr0ject/scratch-model-realtime/issues) · [Request a Feature](https://github.com/FeaturedPr0ject/scratch-model-realtime/issues)
 
 </div>
 
@@ -47,7 +47,7 @@ Explore Scratch is an unofficial, responsive web application for exploring publi
 
 Try the live site:
 
-**[Featured homepage](https://scratch-model-realtime.vercel.app/)** · [User lookup](https://scratch-model-realtime.vercel.app/users.html) · [Search projects](https://scratch-model-realtime.vercel.app/search.html) · [Account Settings](https://scratch-model-realtime.vercel.app/account.html?tab=settings)
+**[Featured homepage](https://scratchvbs.vercel.app/)** · [**Web Beta**](https://scratchvbs.coneui-a79.workers.dev/) · [User lookup](https://scratch-model-realtime.vercel.app/users.html) · [Search projects](https://scratch-model-realtime.vercel.app/search.html) · [Account Settings](https://scratch-model-realtime.vercel.app/account.html?tab=settings)
 
 To search for a user, open **Users** and enter a Scratch username such as `ConeUi`. You can also open a user's shared projects directly through the site's **View all** link.
 
