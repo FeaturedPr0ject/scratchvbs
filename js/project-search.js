@@ -93,7 +93,7 @@
         const hasValidId = /^\d{1,20}$/.test(id);
         const card = makeNode(hasValidId ? "a" : "div", "result-card");
         if (hasValidId) {
-            card.href = "./project.html?id=" + encodeURIComponent(id);
+            card.href = "./project?id=" + encodeURIComponent(id);
         } else {
             card.classList.add("result-card-unavailable");
             card.setAttribute("aria-label", projectTitle + " (project page unavailable)");
@@ -135,7 +135,7 @@
         const hasValidId = /^\d{1,20}$/.test(id);
         const card = makeNode(hasValidId ? "a" : "div", "result-card");
         if (hasValidId) {
-            card.href = "./studio.html?id=" + encodeURIComponent(id);
+            card.href = "./studio?id=" + encodeURIComponent(id);
         } else {
             card.classList.add("result-card-unavailable");
             card.setAttribute("aria-label", studioTitle + " (studio page unavailable)");
@@ -246,7 +246,7 @@
         loadMoreButton.disabled = true;
         const kind = currentType === "studios" ? "studios" : "projects";
         setStatus(append ? "Loading more " + kind + "…" : "Searching Scratch " + kind + "…");
-        const url = new URL("./search.html", window.location.href);
+        const url = new URL("./search", window.location.href);
         if (currentType === "studios") url.searchParams.set("type", "studios");
         url.searchParams.set("q", normalized);
         history.replaceState(null, "", url.pathname + url.search + url.hash);
