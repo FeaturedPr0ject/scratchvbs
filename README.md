@@ -1,6 +1,6 @@
 <div align="center">
 
-# ScratchVBS - Scratch VBS
+# ScratchVBS
 
 **A lightweight Scratch profile and project explorer powered by the public Scratch API.**
 
