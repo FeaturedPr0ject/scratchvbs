@@ -202,7 +202,7 @@
                         cache: "no-store"
                     });
                     const data = await response.json();
-                    if (!response.ok || !/^\\d{8}$/.test(data.code) || !Number.isFinite(data.createdAt)) {
+                    if (!response.ok || !/^\d{8}$/.test(data.code) || !Number.isFinite(data.createdAt)) {
                         throw new Error("CODE_GENERATION_FAILED");
                     }
                     pendingCode = data.code;
