@@ -74,7 +74,7 @@
     }
 
     function studioUrl(id) {
-        return /^\d{1,20}$/.test(String(id || "")) ? "./studio.html?id=" + encodeURIComponent(id) : "./";
+        return /^\d{1,20}$/.test(String(id || "")) ? "/studio?id=" + encodeURIComponent(id) : "./";
     }
 
     function thumbnailUrl(studio) {
