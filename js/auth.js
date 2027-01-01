@@ -27,17 +27,50 @@
 
     const usernamePattern = /^[a-zA-Z0-9_-]{1,30}$/;
     let currentUser = "";
+    let sessionEpoch = "";
 
-    try {
-        const savedUser = localStorage.getItem("scratchExplorerUsername") ||
-            sessionStorage.getItem("scratchExplorerUsername") ||
-            "";
-        if (usernamePattern.test(savedUser)) {
-            currentUser = savedUser;
-            localStorage.setItem("scratchExplorerUsername", currentUser);
+    function clearLocalSession() {
+        currentUser = "";
+        try {
+            localStorage.removeItem("scratchExplorerUsername");
+            localStorage.removeItem("scratchExplorerSessionEpoch");
+            sessionStorage.removeItem("scratchExplorerUsername");
+        } catch (error) {}
+        renderUser();
+    }
+
+    async function validateGlobalSession() {
+        try {
+            const response = await fetch("/api/auth-scratch?action=session-version", {
+                headers: { "Accept": "application/json" },
+                cache: "no-store"
+            });
+            if (!response.ok) throw new Error("SESSION_VERSION_UNAVAILABLE");
+            const data = await response.json();
+            if (typeof data.epoch !== "string" || !data.epoch) throw new Error("SESSION_VERSION_INVALID");
+
+            const previousEpoch = localStorage.getItem("scratchExplorerSessionEpoch") || "";
+            if (previousEpoch !== data.epoch) {
+                clearLocalSession();
+                localStorage.setItem("scratchExplorerSessionEpoch", data.epoch);
+            } else if (!currentUser) {
+                const savedUser = localStorage.getItem("scratchExplorerUsername") ||
+                    sessionStorage.getItem("scratchExplorerUsername") || "";
+                if (usernamePattern.test(savedUser)) {
+                    currentUser = savedUser;
+                    localStorage.setItem("scratchExplorerUsername", currentUser);
+                }
+            }
+
+            sessionEpoch = data.epoch;
+            renderUser();
+            return true;
+        } catch (error) {
+            clearLocalSession();
+            setStatus("Could not validate the sign-in session. Please refresh and try again.");
+            return false;
         }
-        sessionStorage.removeItem("scratchExplorerUsername");
-    } catch (error) {}
+    }
 
     function setStatus(message) {
         status.textContent = message;
@@ -178,8 +211,10 @@
         const username = event.data.username;
         if (typeof username !== "string" || !usernamePattern.test(username)) return;
 
+        if (!sessionEpoch) return;
         currentUser = username;
         try {
+            localStorage.setItem("scratchExplorerSessionEpoch", sessionEpoch);
             localStorage.setItem("scratchExplorerUsername", currentUser);
             sessionStorage.removeItem("scratchExplorerUsername");
         } catch (error) {}
@@ -200,4 +235,7 @@
     });
 
     renderUser();
+    validateGlobalSession().then(function () {
+        window.setInterval(validateGlobalSession, 20000);
+    });
 })();
