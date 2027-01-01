@@ -65,9 +65,9 @@
     }
 
     function setProjectLinks(id) {
-        const projectUrl = "./project.html?id=" + encodeURIComponent(id);
+        const projectUrl = "./project?id=" + encodeURIComponent(id);
         document.getElementById("project-remix").href = "#utility-status";
-        document.getElementById("project-editor").href = "./editor.html?id=" + encodeURIComponent(id);
+        document.getElementById("project-editor").href = "./editor?id=" + encodeURIComponent(id);
         document.getElementById("project-report").href = "#utility-status";
         document.getElementById("project-add-studio").href = "#utility-status";
         iframe.src = "https://scratch.mit.edu/projects/" + encodeURIComponent(id) + "/embed";
@@ -133,7 +133,7 @@
             if (project.author && project.author.username) {
                 const username = String(project.author.username);
                 author.textContent = username;
-                author.href = "./users.html?username=" + encodeURIComponent(username);
+                author.href = "./users?username=" + encodeURIComponent(username);
                 loadAuthorAvatar(username);
             } else {
                 author.textContent = "Unknown Scratch user";
