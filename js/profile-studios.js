@@ -185,7 +185,7 @@
 
     function openAll(kind) {
         if (!currentUsername) return;
-        const target = "./studio-list.html?username=" + encodeURIComponent(currentUsername) +
+        const target = "./studio-list?username=" + encodeURIComponent(currentUsername) +
             "&type=" + encodeURIComponent(kind);
         window.location.href = target;
     }
