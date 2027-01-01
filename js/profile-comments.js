@@ -108,7 +108,7 @@
             if (match) return safeProfileUrl(match[1]);
             if (match) return safeProfileUrl(match[1]);
             match = url.pathname.match(/^\/studios\/(\d+)(?:\/.*)?$/);
-            if (match) return "./studio.html?id=" + encodeURIComponent(match[1]);
+            if (match) return "/studio?id=" + encodeURIComponent(match[1]);
             if (url.pathname.startsWith("/search/projects")) return "./search.html?q=" + encodeURIComponent(url.searchParams.get("q") || "");
             if (url.pathname === "/") return "./";
             return "./";
