@@ -1,8 +1,44 @@
 {
   "rewrites": [
     {
-      "source": "/studio",
-      "destination": "/studio.html"
+      "source": "/featured",
+      "destination": "/featured.html"
+    },
+    {
+      "source": "/users",
+      "destination": "/users.html"
+    },
+    {
+      "source": "/projects",
+      "destination": "/projects.html"
+    },
+    {
+      "source": "/project",
+      "destination": "/project.html"
+    },
+    {
+      "source": "/search",
+      "destination": "/search.html"
+    },
+    {
+      "source": "/account",
+      "destination": "/account.html"
+    },
+    {
+      "source": "/cookies",
+      "destination": "/cookies.html"
+    },
+    {
+      "source": "/editor",
+      "destination": "/editor.html"
+    },
+    {
+      "source": "/my-stuff",
+      "destination": "/my-stuff.html"
+    },
+    {
+      "source": "/studio-list",
+      "destination": "/studio-list.html"
     },
     {
       "source": "/api/search/projects",
@@ -31,6 +67,10 @@
     {
       "source": "/api/studios/:id/projects",
       "destination": "/api/studios/:id?section=projects"
+    },
+    {
+      "source": "/studio",
+      "destination": "/studio.html"
     }
   ]
 }
