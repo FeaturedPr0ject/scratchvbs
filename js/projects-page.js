@@ -42,10 +42,10 @@
             };
 
             const userLink = node("a", "", user.username);
-            userLink.href = "./users.html?username=" + encodeURIComponent(user.username);
+            userLink.href = "./users?username=" + encodeURIComponent(user.username);
             heading.replaceChildren(userLink, document.createTextNode(" » Shared Projects"));
             document.title = user.username + " » Shared Projects";
-            profileLink.href = "./users.html?username=" + encodeURIComponent(user.username);
+            profileLink.href = "./users?username=" + encodeURIComponent(user.username);
 
             const items = await api.getProjects(user.username, 25);
             grid.replaceChildren();
@@ -59,7 +59,7 @@
             projectsHeading.textContent = "Shared Projects (" + items.length + ")";
             items.forEach(function (project) {
                 const card = node("a", "project-card");
-                card.href = "./project.html?id=" + encodeURIComponent(project.id);
+                card.href = "./project?id=" + encodeURIComponent(project.id);
 
                 const image = node("img", "project-image");
                 image.src = api.thumbnailUrl(project.id);
