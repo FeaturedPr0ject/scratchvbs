@@ -61,7 +61,7 @@
 
         const title = studioTitleOf(item, id);
         const card = node("a", "studio-list-card");
-        card.href = "./studio.html?id=" + encodeURIComponent(id);
+        card.href = "/studio?id=" + encodeURIComponent(id);
         card.setAttribute("aria-label", "Open studio " + title);
 
         const media = node("span", "studio-list-media");
