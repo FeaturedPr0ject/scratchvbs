@@ -91,14 +91,14 @@ body{background:#fff}
             var query = /^[a-zA-Z0-9_-]{1,30}$/.test(requestedUsername)
                 ? "?user=" + encodeURIComponent(requestedUsername)
                 : "";
-            window.location.href = "./my-stuff.html" + query;
+            window.location.href = "./my-stuff" + query;
             return;
         }
 
         if (event.data.type === "scratch-navigate-to-project") {
             var requestedProjectId = String(event.data.projectId || "");
             if (!/^\d{1,20}$/.test(requestedProjectId) || requestedProjectId === "0") return;
-            window.location.href = "./project.html?id=" + encodeURIComponent(requestedProjectId);
+            window.location.href = "./project?id=" + encodeURIComponent(requestedProjectId);
         }
     });
 
