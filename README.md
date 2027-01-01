@@ -1,18 +1,18 @@
 <div align="center">
 
-# Explore Scratch - Scratch VBS
+# ScratchVBS - Scratch VBS
 
 **A lightweight Scratch profile and project explorer powered by the public Scratch API.**
 
-[![License: MIT](https://img.shields.io/github/license/FeaturedPr0ject/scratch-model-realtime?style=for-the-badge&color=855CD6)](LICENSE)
-[![Last Commit](https://img.shields.io/github/last-commit/FeaturedPr0ject/scratch-model-realtime?style=for-the-badge&color=855CD6)](https://github.com/FeaturedPr0ject/scratch-model-realtime/commits/main)
-[![Repo Size](https://img.shields.io/github/repo-size/FeaturedPr0ject/scratch-model-realtime?style=for-the-badge&color=855CD6)](https://github.com/FeaturedPr0ject/scratch-model-realtime)
+[![License: MIT](https://img.shields.io/github/license/FeaturedPr0ject/scratchvbs?style=for-the-badge&color=855CD6)](LICENSE)
+[![Last Commit](https://img.shields.io/github/last-commit/FeaturedPr0ject/scratchvbs?style=for-the-badge&color=855CD6)](https://github.com/FeaturedPr0ject/scratchvbs/commits/main)
+[![Repo Size](https://img.shields.io/github/repo-size/FeaturedPr0ject/scratchvbs?style=for-the-badge&color=855CD6)](https://github.com/FeaturedPr0ject/scratchvbs)
 [![HTML5](https://img.shields.io/badge/HTML5-Markup-E34F26?style=for-the-badge&logo=html5&logoColor=white)](https://developer.mozilla.org/en-US/docs/Web/HTML)
 [![CSS3](https://img.shields.io/badge/CSS3-Styles-663399?style=for-the-badge&logo=css3&logoColor=white)](https://developer.mozilla.org/en-US/docs/Web/CSS)
 [![JavaScript](https://img.shields.io/badge/JavaScript-ES6%2B-F7DF1E?style=for-the-badge&logo=javascript&logoColor=111111)](https://developer.mozilla.org/en-US/docs/Web/JavaScript)
-[![Vercel](https://img.shields.io/badge/Deploy-Vercel-000000?style=for-the-badge&logo=vercel&logoColor=white)](https://vercel.com/)
+[![the hosting platform](https://img.shields.io/badge/Deploy-the hosting platform-000000?style=for-the-badge&logo=vercel&logoColor=white)](https://vercel.com/)
 
-[**Live Demo**](https://scratchvbs.vercel.app/) · [**Web Beta**](https://scratchvbs.coneui-a79.workers.dev/) · [**Search Projects**](https://scratch-model-realtime.vercel.app/search.html) · [Report a Bug](https://github.com/FeaturedPr0ject/scratch-model-realtime/issues) · [Request a Feature](https://github.com/FeaturedPr0ject/scratch-model-realtime/issues)
+[**Live Demo**](https://scratchvbs.vercel.app/) · [**Web Beta**](https://scratchvbs.coneui-a79.workers.dev/) · [**Search Projects**](https://scratchvbs.vercel.app/search.html) · [Report a Bug](https://github.com/FeaturedPr0ject/scratchvbs/issues) · [Request a Feature](https://github.com/FeaturedPr0ject/scratchvbs/issues)
 
 </div>
 
@@ -20,7 +20,7 @@
 
 ## Overview
 
-Explore Scratch is an unofficial, responsive web application for exploring public Scratch user profiles, shared projects, and featured community content. It uses Scratch's public API and lightweight Vercel serverless functions to relay API responses to the browser without relying on direct cross-origin requests from the frontend.
+ScratchVBS is an unofficial, responsive web application for exploring public Scratch user profiles, shared projects, and featured community content. It uses Scratch's public API and lightweight serverless functions to relay API responses to the browser without relying on direct cross-origin requests from the frontend.
 
 > This project is an independent community tool. It is not affiliated with, endorsed by, or an official product of Scratch or the Scratch Team.
 
@@ -28,7 +28,7 @@ Explore Scratch is an unofficial, responsive web application for exploring publi
 
 - **Featured homepage** — the root page displays Featured Projects, Featured Studios, and Scratch Design Studio.
 - **Same-tab Explorer navigation** — project, user, and studio cards route to internal Explorer pages instead of opening a new tab or navigating to Scratch. Links to Scratch project/user/studio pages in comments and activity are mapped to local pages where supported.
-- **Studio detail pages** — a Scratch-style two-column studio page with Scratch SVG icons, 4:3 project tiles, and Projects, Comments, Curators, and Activity tabs. The Curators view shows Managers first and Curators below in wide avatar cards. The studio host is labeled when identifiable; tabs load public data through same-origin Vercel proxies and remain inside Explorer.
+- **Studio detail pages** — a Scratch-style two-column studio page with Scratch SVG icons, 4:3 project tiles, and Projects, Comments, Curators, and Activity tabs. The Curators view shows Managers first and Curators below in wide avatar cards. The studio host is labeled when identifiable; tabs load public data through same-origin same-origin API proxies and remain inside Explorer.
 - **User lookup** — open `users.html` to search for a Scratch username and view its public profile.
 - **Profile comments** — display public comments on a Scratch profile, including authors, avatars, content, available timestamps, replies, and paginated loading.
 - **Profile details** — display the account name, avatar, join date, country, bio, and status when those fields are available.
@@ -40,14 +40,14 @@ Explore Scratch is an unofficial, responsive web application for exploring publi
 - **Message count lookup** — request the count endpoint and show a count when the API returns a readable value.
 - **Responsive interface** — layouts adapt to desktop and mobile screens, with 4:3 project thumbnails.
 - **Appearance Settings** — a narrower Scratch-style settings page with saved accent-color preferences and a range slider whose actual track follows the selected theme color.
-- **Same-origin API proxy** — Vercel Functions forward requests to Scratch's API to work around browser CORS restrictions.
+- **Same-origin API proxy** — Serverless Functions forward requests to Scratch's API to work around browser CORS restrictions.
 - **No frontend framework or build step** — the interface is built with HTML, CSS, and plain JavaScript.
 
 ## Preview
 
 Try the live site:
 
-**[Featured homepage](https://scratchvbs.vercel.app/)** · [**Web Beta**](https://scratchvbs.coneui-a79.workers.dev/) · [User lookup](https://scratch-model-realtime.vercel.app/users.html) · [Search projects](https://scratch-model-realtime.vercel.app/search.html) · [Account Settings](https://scratch-model-realtime.vercel.app/account.html?tab=settings)
+**[Featured homepage](https://scratchvbs.vercel.app/)** · [**Web Beta**](https://scratchvbs.coneui-a79.workers.dev/) · [User lookup](https://scratchvbs.vercel.app/users.html) · [Search projects](https://scratchvbs.vercel.app/search.html) · [Account Settings](https://scratchvbs.vercel.app/account.html?tab=settings)
 
 To search for a user, open **Users** and enter a Scratch username such as `ConeUi`. You can also open a user's shared projects directly through the site's **View all** link.
 
@@ -59,12 +59,12 @@ To search for a user, open **Users** and enter a Scratch username such as `ConeU
 | CSS3 | Responsive styling and layout |
 | Vanilla JavaScript | API requests, JSON processing, and UI rendering |
 | Scratch Public API | Public profiles, projects, featured content, and message counts |
-| Vercel Functions | Same-origin API proxy endpoints |
+| Serverless Functions | Same-origin API proxy endpoints |
 | Shields.io | Repository badges in this README |
 
 ## How It Works
 
-The browser calls endpoints hosted on the same origin as the application. The corresponding Vercel Functions request data from `api.scratch.mit.edu` and return the response to the frontend.
+The browser calls endpoints hosted on the same origin as the application. The corresponding Serverless Functions request data from `api.scratch.mit.edu` and return the response to the frontend.
 
 ```text
 Browser
@@ -188,17 +188,17 @@ The app uses a same-origin proxy for browser requests to avoid direct frontend C
 
 ## Run Locally
 
-The deployed site is available without installing anything. To run the project locally with its Vercel API functions:
+The deployed site is available without installing anything. To run the project locally with its the hosting platform API functions:
 
-1. Install [Node.js](https://nodejs.org/) and the [Vercel CLI](https://vercel.com/docs/cli).
+1. Install [Node.js](https://nodejs.org/) and the [the hosting platform CLI](https://vercel.com/docs/cli).
 2. Clone the repository:
 
    ```bash
-   git clone https://github.com/FeaturedPr0ject/scratch-model-realtime.git
+   git clone https://github.com/FeaturedPr0ject/scratchvbs.git
    cd scratch-model-realtime
    ```
 
-3. Start Vercel's local development environment:
+3. Start the local development environment:
 
    ```bash
    npx vercel dev
@@ -206,23 +206,14 @@ The deployed site is available without installing anything. To run the project l
 
 4. Open the local URL printed by the CLI.
 
-The API proxy routes need to run for profile and project requests to work. Opening `index.html` directly as a `file://` URL will not provide the Vercel API routes.
-
-## Deploy on Vercel
-
-1. Import this repository into [Vercel](https://vercel.com/new).
-2. Keep the project as a static frontend with the `api/` serverless functions.
-3. Deploy from the `main` branch.
-4. Open the deployment URL and test a known public Scratch username.
-
-This repository does not currently require a frontend build command or a package installation step. Vercel Functions run the files under `api/` as server-side endpoints.
+The API proxy routes need to run for profile and project requests to work. Opening `index.html` directly as a `file://` URL will not provide the the hosting platform API routes.
 
 ## Troubleshooting
 
 - **Featured content does not load:** check the deployment's `/api/featured` response and confirm Scratch's upstream endpoint is available.
 - **User or project lookup fails:** check the relevant `/api/` request in the browser's Network panel and review its HTTP status.
 - **Rate limit errors:** wait and try again later. Avoid repeatedly sending the same request.
-- **Changes do not appear:** wait for the latest Vercel deployment to finish, then hard-refresh with `Ctrl + F5`.
+- **Changes do not appear:** wait for the latest the hosting platform deployment to finish, then hard-refresh with `Ctrl + F5`.
 - **Message count is unavailable:** Scratch controls that endpoint's response and availability; the site cannot guarantee a count for every user.
 
 ## Contributing
@@ -234,7 +225,7 @@ Suggestions, bug reports, and pull requests are welcome.
 3. Make a focused change and test it locally with `npx vercel dev`.
 4. Open a pull request with a clear summary of the change.
 
-For bugs or ideas, use [GitHub Issues](https://github.com/FeaturedPr0ject/scratch-model-realtime/issues).
+For bugs or ideas, use [GitHub Issues](https://github.com/FeaturedPr0ject/scratchvbs/issues).
 
 ## License
 
@@ -244,7 +235,7 @@ This project is licensed under the [MIT License](LICENSE).
 
 - [Scratch](https://scratch.mit.edu/) for the public platform and API.
 - [Shields.io](https://shields.io/) for repository badges.
-- [Vercel](https://vercel.com/) for hosting and serverless functions.
+- [the hosting platform](https://vercel.com/) for hosting and serverless functions.
 
 ---
 
