@@ -3,6 +3,50 @@
   "trailingSlash": false,
   "rewrites": [
     {
+      "source": "/account",
+      "destination": "/pages/account.html"
+    },
+    {
+      "source": "/cookies",
+      "destination": "/pages/cookies.html"
+    },
+    {
+      "source": "/editor",
+      "destination": "/pages/editor.html"
+    },
+    {
+      "source": "/featured",
+      "destination": "/pages/featured.html"
+    },
+    {
+      "source": "/my-stuff",
+      "destination": "/pages/my-stuff.html"
+    },
+    {
+      "source": "/project",
+      "destination": "/pages/project.html"
+    },
+    {
+      "source": "/projects",
+      "destination": "/pages/projects.html"
+    },
+    {
+      "source": "/search",
+      "destination": "/pages/search.html"
+    },
+    {
+      "source": "/studio-list",
+      "destination": "/pages/studio-list.html"
+    },
+    {
+      "source": "/studio",
+      "destination": "/pages/studio.html"
+    },
+    {
+      "source": "/users",
+      "destination": "/pages/users.html"
+    },
+    {
       "source": "/api/search/projects",
       "destination": "/api/search?type=projects"
     },
