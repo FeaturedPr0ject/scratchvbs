@@ -1,64 +1,100 @@
-const SITE_ORIGIN = "https://scratchvbs.vercel.app/";
-const CALLBACK_URL = SITE_ORIGIN + "/api/auth-scratch";
-const USERNAME_PATTERN = /^[a-zA-Z0-9_-]{1,30}$/;\nconst SESSION_EPOCH = "scratchvbs-global-reset-2027-01-01";
+import { randomInt } from "crypto";
 
-function sendPage(res, statusCode, title, message, script) {
-    res.status(statusCode);
-    res.setHeader("Content-Type", "text/html; charset=utf-8");
+const SESSION_EPOCH = "scratchvbs-global-reset-2027-01-01";
+const PROJECT_ID = "1455347247";
+const USERNAME_PATTERN = /^[a-zA-Z0-9_-]{1,30}$/;
+const CODE_PATTERN = /^\\d{8}$/;
+
+function json(res, status, body) {
+    res.status(status);
+    res.setHeader("Content-Type", "application/json; charset=utf-8");
     res.setHeader("Cache-Control", "no-store, max-age=0");
     res.setHeader("X-Content-Type-Options", "nosniff");
-    res.setHeader("Referrer-Policy", "no-referrer");
-    res.setHeader("Content-Security-Policy", "default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; frame-ancestors 'none'");
-    res.send("<!doctype html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>" + title + "</title><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f9f7ff;color:#49415e;font:16px/1.5 Arial,sans-serif}.card{width:min(420px,calc(100% - 40px));padding:26px;border:1px solid #e1d9f4;border-radius:14px;background:#fff;box-shadow:0 8px 30px #36205212}h1{font-size:22px;margin:0 0 10px;color:#6941a5}p{margin:0}</style></head><body><main class=\"card\"><h1>" + title + "</h1><p>" + message + "</p></main><script>" + (script || "") + "</script></body></html>");
+    return res.json(body);
+}
+
+function timestampValue(value) {
+    if (typeof value === "number" && Number.isFinite(value)) {
+        return value < 1000000000000 ? value * 1000 : value;
+    }
+    if (typeof value === "string") {
+        const numeric = Number(value);
+        if (value.trim() && Number.isFinite(numeric)) {
+            return numeric < 1000000000000 ? numeric * 1000 : numeric;
+        }
+        const parsed = Date.parse(value);
+        if (Number.isFinite(parsed)) return parsed;
+    }
+    return 0;
 }
 
 export default async function handler(req, res) {
     res.setHeader("Cache-Control", "no-store, max-age=0");
 
-    if (req.method === "GET" && req.query.action === "session-version") {\n        res.setHeader("Content-Type", "application/json; charset=utf-8");\n        res.setHeader("Access-Control-Allow-Origin", SITE_ORIGIN);\n        return res.status(200).json({ epoch: SESSION_EPOCH });\n    }\n\n    if (req.method !== "GET") {
+    if (req.method !== "GET") {
         res.setHeader("Allow", "GET");
-        return res.status(405).json({ error: "METHOD_NOT_ALLOWED" });
+        return json(res, 405, { error: "METHOD_NOT_ALLOWED" });
     }
 
-    const privateCode = typeof req.query.privateCode === "string" ? req.query.privateCode.trim() : "";
+    const action = typeof req.query.action === "string" ? req.query.action : "";
 
-    if (!privateCode) {
-        if (req.query.error) {
-            return sendPage(res, 400, "Sign-in cancelled", "Scratch account verification was cancelled. You can close this window and try again.");
+    if (action === "session-version") {
+        return json(res, 200, { epoch: SESSION_EPOCH });
+    }
+
+    if (action === "start") {
+        const code = String(randomInt(10000000, 100000000));
+        return json(res, 200, { code, createdAt: Date.now(), expiresIn: 300000 });
+    }
+
+    if (action === "verify") {
+        const code = typeof req.query.code === "string" ? req.query.code : "";
+        const since = Number(req.query.since);
+        const now = Date.now();
+
+        if (!CODE_PATTERN.test(code) || !Number.isFinite(since) || since > now || now - since > 300000) {
+            return json(res, 400, { error: "INVALID_OR_EXPIRED_CODE" });
         }
 
-        const redirect = Buffer.from(CALLBACK_URL, "utf8").toString("base64");
-        const authUrl = new URL("https://auth.itinerary.eu.org/auth/");
-        authUrl.searchParams.set("redirect", redirect);
-        authUrl.searchParams.set("name", "Scratch Explorer");
-        return res.redirect(302, authUrl.toString());
-    }
+        try {
+            const logsUrl = new URL("https://clouddata.scratch.mit.edu/logs");
+            logsUrl.searchParams.set("projectid", PROJECT_ID);
+            logsUrl.searchParams.set("limit", "100");
+            logsUrl.searchParams.set("offset", "0");
 
-    if (privateCode.length > 512) {
-        return sendPage(res, 400, "Sign-in failed", "The verification code was invalid. Close this window and try again.");
-    }
+            const upstream = await fetch(logsUrl.toString(), {
+                headers: {
+                    "Accept": "application/json",
+                    "User-Agent": "ScratchVBS/1.0"
+                },
+                cache: "no-store"
+            });
 
-    try {
-        const verificationUrl = new URL("https://auth.itinerary.eu.org/api/auth/verifyToken");
-        verificationUrl.searchParams.set("privateCode", privateCode);
-        const upstream = await fetch(verificationUrl.toString(), {
-            headers: { "Accept": "application/json" },
-            cache: "no-store"
-        });
-        if (!upstream.ok) {
-            return sendPage(res, 502, "Sign-in unavailable", "Scratch Auth could not verify this sign-in right now. Please try again later.");
+            if (!upstream.ok) return json(res, 502, { error: "SCRATCH_CLOUD_UNAVAILABLE" });
+
+            const logs = await upstream.json();
+            if (!Array.isArray(logs)) return json(res, 502, { error: "INVALID_CLOUD_RESPONSE" });
+
+            const match = logs.find(function (entry) {
+                if (!entry || String(entry.value) !== code) return false;
+                const loggedAt = timestampValue(entry.timestamp);
+                return loggedAt >= since && loggedAt <= now + 30000;
+            });
+
+            if (!match) return json(res, 404, { error: "CODE_NOT_FOUND" });
+            if (typeof match.user !== "string" || !USERNAME_PATTERN.test(match.user)) {
+                return json(res, 422, { error: "INVALID_SCRATCH_USER" });
+            }
+
+            return json(res, 200, {
+                username: match.user,
+                variable: typeof match.name === "string" ? match.name : "",
+                verifiedAt: timestampValue(match.timestamp)
+            });
+        } catch (error) {
+            return json(res, 502, { error: "SCRATCH_CLOUD_UNAVAILABLE" });
         }
-
-        const result = await upstream.json();
-        if (result.valid !== true || result.redirect !== CALLBACK_URL || typeof result.username !== "string" || !USERNAME_PATTERN.test(result.username)) {
-            return sendPage(res, 403, "Verification failed", "The Scratch identity could not be verified for Scratch Explorer. Close this window and retry sign-in.");
-        }
-
-        const username = JSON.stringify(result.username);
-        const origin = JSON.stringify(SITE_ORIGIN);
-        const script = "if(window.opener&&!window.opener.closed){window.opener.postMessage({type:'scratch-explorer-auth',username:" + username + "}," + origin + ");document.querySelector('p').textContent='Sign-in complete. This window will close automatically.';setTimeout(function(){window.close()},500)}else{document.querySelector('p').textContent='Sign-in was verified. Return to Scratch Explorer to continue.'}";
-        return sendPage(res, 200, "Sign-in complete", "Your Scratch identity has been verified.", script);
-    } catch (error) {
-        return sendPage(res, 502, "Sign-in unavailable", "A network error prevented verification. Please try again later.");
     }
+
+    return json(res, 400, { error: "UNKNOWN_ACTION" });
 }
