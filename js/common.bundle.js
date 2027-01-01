@@ -114,11 +114,11 @@
     }
 
     function profileUrl(username) {
-        return "./users.html?username=" + encode(username);
+        return "./users?username=" + encode(username);
     }
 
     function projectUrl(projectId) {
-        return "./project.html?id=" + encode(projectId);
+        return "./project?id=" + encode(projectId);
     }
 
     global.ScratchAPI = {
