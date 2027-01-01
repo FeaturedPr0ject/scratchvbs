@@ -79,7 +79,7 @@
 
         const myStuffLink = document.createElement("a");
         myStuffLink.id = "account-my-stuff-link";
-        myStuffLink.href = "./my-stuff.html";
+        myStuffLink.href = "./my-stuff";
         myStuffLink.textContent = "My Stuff";
 
         if (accountProfileLink && accountProfileLink.parentElement === links) {
@@ -102,14 +102,14 @@
             panelTitle.textContent = currentUser ? "Account" : "Sign in";
             panelTitle.hidden = Boolean(currentUser);
         }
-        if (accountProfileLink) accountProfileLink.href = currentUser ? "./users.html?username=" + encodeURIComponent(currentUser) : "./users.html";
+        if (accountProfileLink) accountProfileLink.href = currentUser ? "./users?username=" + encodeURIComponent(currentUser) : "./users";
         if (headerActivityLink) {
-            headerActivityLink.href = currentUser ? "./users.html?username=" + encodeURIComponent(currentUser) + "#activity-column" : "./users.html";
+            headerActivityLink.href = currentUser ? "./users?username=" + encodeURIComponent(currentUser) + "#activity-column" : "./users";
             headerActivityLink.title = currentUser ? "Your public activity" : "Explore user activity";
             headerActivityLink.setAttribute("aria-label", headerActivityLink.title);
         }
         if (headerProjectsLink) {
-            headerProjectsLink.href = "./my-stuff.html";
+            headerProjectsLink.href = "./my-stuff";
             headerProjectsLink.title = "My Stuff";
             headerProjectsLink.setAttribute("aria-label", "My Stuff");
         }
