@@ -25,7 +25,7 @@
 
         if (studioId) {
             const visit = create("a", "featured-visit", "Visit the studio");
-            visit.href = "./studio.html?id=" + encodeURIComponent(studioId);
+            visit.href = "/studio?id=" + encodeURIComponent(studioId);
             header.appendChild(visit);
         } else {
             header.appendChild(create("span", "featured-source", ""));
@@ -53,7 +53,7 @@
             const card = create("a", "featured-card");
             const isStudio = kind === "studio";
             const destination = isStudio
-                ? "./studio.html?id=" + encodeURIComponent(item.id)
+                ? "/studio?id=" + encodeURIComponent(item.id)
                 : "./project.html?id=" + encodeURIComponent(item.id);
             card.href = destination;
 
