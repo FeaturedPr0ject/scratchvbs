@@ -1,6 +1,6 @@
 <div align="center">
 
-# Explore Scratch
+# Explore Scratch - Scratch VBS
 
 **A lightweight Scratch profile and project explorer powered by the public Scratch API.**
 
