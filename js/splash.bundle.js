@@ -57,16 +57,16 @@
             const url = new URL(value, window.location.origin);
             if (url.hostname !== "scratch.mit.edu" && !url.hostname.endsWith(".scratch.mit.edu")) return "";
             let match = url.pathname.match(/^\/projects\/(\d+)(?:\/(?:remix|editor))?\/?$/);
-            if (match) return "./project.html?id=" + encodeURIComponent(match[1]);
+            if (match) return "./project?id=" + encodeURIComponent(match[1]);
             match = url.pathname.match(/^\/projects\/(\d+)\/comments\/?$/);
-            if (match) return "./project.html?id=" + encodeURIComponent(match[1]) + "#project-comments";
+            if (match) return "./project?id=" + encodeURIComponent(match[1]) + "#project-comments";
             match = url.pathname.match(/^\/users\/([a-zA-Z0-9_-]{1,30})(?:\/(projects|studios|favorites|comments))?\/?$/);
-            if (match && match[2] === "projects") return "./projects.html?user=" + encodeURIComponent(match[1]);
-            if (match) return "./users.html?username=" + encodeURIComponent(match[1]);
-            if (match) return "./users.html?username=" + encodeURIComponent(match[1]);
+            if (match && match[2] === "projects") return "./projects?user=" + encodeURIComponent(match[1]);
+            if (match) return "./users?username=" + encodeURIComponent(match[1]);
+            if (match) return "./users?username=" + encodeURIComponent(match[1]);
             match = url.pathname.match(/^\/studios\/(\d+)(?:\/.*)?$/);
             if (match) return "/studio?id=" + encodeURIComponent(match[1]);
-            if (url.pathname.startsWith("/search/projects")) return "./search.html?q=" + encodeURIComponent(url.searchParams.get("q") || "");
+            if (url.pathname.startsWith("/search/projects")) return "./search?q=" + encodeURIComponent(url.searchParams.get("q") || "");
             if (url.pathname === "/") return "./";
             return "./";
         } catch (error) {}
@@ -134,7 +134,7 @@
         const wip = firstSharedProject;
         if (wip) {
             const wipLink = element("a", "wip-project");
-            wipLink.href = "./project.html?id=" + encodeURIComponent(wip.id);
+            wipLink.href = "./project?id=" + encodeURIComponent(wip.id);
             const wipImage = element("img");
             wipImage.src = api.thumbnailUrl(wip.id);
             wipImage.alt = wip.title || "Project";
@@ -201,7 +201,7 @@
         projects.style.transform = "translateX(0)";
         carouselOffset = 0;
         projectCount = Array.isArray(items) ? items.length : 0;
-        viewAll.href = "./projects.html?user=" + encodeURIComponent(username);
+        viewAll.href = "./projects?user=" + encodeURIComponent(username);
         if (!projectCount) {
             projects.appendChild(element("p", "muted empty-projects", i18n.t("noProjects")));
             return;
@@ -210,7 +210,7 @@
         items.forEach(function (project) {
             const card = element("article", "project-card");
             const imageLink = element("a", "project-image-link");
-            imageLink.href = "./project.html?id=" + encodeURIComponent(project.id);
+            imageLink.href = "./project?id=" + encodeURIComponent(project.id);
             const image = element("img", "project-image");
             image.src = api.thumbnailUrl(project.id);
             image.alt = project.title || "Scratch project";
