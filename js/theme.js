@@ -139,7 +139,7 @@
         const nav = document.querySelector(".scratch-global-nav");
         if (!nav) return;
 
-        const page = window.location.pathname.split("/").pop() || "index.html";
+        const page = window.location.pathname.split("/").pop() || "index";
         const logo = nav.querySelector(".scratch-global-logo");
         const featured = nav.querySelector(".scratch-nav-link.featured");
         const search = nav.querySelector(".scratch-topbar-search");
@@ -148,7 +148,7 @@
         if (!createLink) {
             createLink = document.createElement("a");
             createLink.className = "scratch-nav-link create";
-            createLink.href = "./editor.html";
+            createLink.href = "./editor";
             createLink.textContent = "Create";
             createLink.setAttribute("aria-label", "Create a Scratch project");
             if (logo) logo.insertAdjacentElement("afterend", createLink);
@@ -164,7 +164,7 @@
         if (!myStuffLink) {
             myStuffLink = document.createElement("a");
             myStuffLink.className = "scratch-nav-link my-stuff";
-            myStuffLink.href = "./my-stuff.html";
+            myStuffLink.href = "./my-stuff";
             myStuffLink.textContent = "My Stuff";
             myStuffLink.setAttribute("aria-label", "View your Scratch projects");
             if (featured) featured.insertAdjacentElement("afterend", myStuffLink);
