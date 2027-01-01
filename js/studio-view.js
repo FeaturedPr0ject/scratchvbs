@@ -245,9 +245,7 @@
         elements.title.textContent = title;
         document.title = title + " | Scratch Explorer";
 
-        const image = typeof studio.image === "string" && studio.image
-            ? studio.image
-            : "https://uploads.scratch.mit.edu/galleries/thumbnails/" + encodeURIComponent(studioId) + ".png";
+        const image = "https://uploads.scratch.mit.edu/galleries/thumbnails/" + encodeURIComponent(studioId) + ".png";
         elements.image.src = image;
         elements.image.alt = "Studio " + title;
         appendImageFallback(elements.image, "https://uploads.scratch.mit.edu/galleries/thumbnails/" + encodeURIComponent(studioId) + ".png");
