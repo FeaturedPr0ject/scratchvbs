@@ -123,7 +123,7 @@
             match = url.pathname.match(/^\/users\/([a-zA-Z0-9_-]{1,30})\/?$/);
             if (match) return userUrl(match[1]);
             match = url.pathname.match(/^\/studios\/(\d+)(?:\/.*)?$/);
-            if (match) return "./studio.html?id=" + encodeURIComponent(match[1]);
+            if (match) return "/studio?id=" + encodeURIComponent(match[1]);
             if (url.pathname.startsWith("/search/projects")) return "./search.html?q=" + encodeURIComponent(url.searchParams.get("q") || "");
             return "./";
         } catch (error) {
