@@ -4,47 +4,47 @@
   "rewrites": [
     {
       "source": "/account",
-      "destination": "/pages/account.html"
+      "destination": "/pages/account"
     },
     {
       "source": "/cookies",
-      "destination": "/pages/cookies.html"
+      "destination": "/pages/cookies"
     },
     {
       "source": "/editor",
-      "destination": "/pages/editor.html"
+      "destination": "/pages/editor"
     },
     {
       "source": "/featured",
-      "destination": "/pages/featured.html"
+      "destination": "/pages/featured"
     },
     {
       "source": "/my-stuff",
-      "destination": "/pages/my-stuff.html"
+      "destination": "/pages/my-stuff"
     },
     {
       "source": "/project",
-      "destination": "/pages/project.html"
+      "destination": "/pages/project"
     },
     {
       "source": "/projects",
-      "destination": "/pages/projects.html"
+      "destination": "/pages/projects"
     },
     {
       "source": "/search",
-      "destination": "/pages/search.html"
+      "destination": "/pages/search"
     },
     {
       "source": "/studio-list",
-      "destination": "/pages/studio-list.html"
+      "destination": "/pages/studio-list"
     },
     {
       "source": "/studio",
-      "destination": "/pages/studio.html"
+      "destination": "/pages/studio"
     },
     {
       "source": "/users",
-      "destination": "/pages/users.html"
+      "destination": "/pages/users"
     },
     {
       "source": "/api/search/projects",
