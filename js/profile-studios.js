@@ -78,9 +78,6 @@
     }
 
     function thumbnailUrl(studio) {
-        if (typeof studio.image === "string" && studio.image) return studio.image;
-        if (typeof studio.thumbnail_url === "string" && studio.thumbnail_url) return studio.thumbnail_url;
-        if (typeof studio.thumbnail === "string" && studio.thumbnail) return studio.thumbnail;
         return "https://uploads.scratch.mit.edu/galleries/thumbnails/" + encodeURIComponent(studio.id) + ".png";
     }
 
