@@ -17,6 +17,10 @@
     const continueButton = document.getElementById("sign-in-continue");
     const signOutButton = document.getElementById("sign-in-out");
     const globalSearchInput = document.querySelector(".scratch-topbar-search input[name='q']");
+    const signInDescription = anonymous && anonymous.querySelector("p");
+    const signInNote = anonymous && anonymous.querySelector(".sign-in-note");
+    if (signInDescription) signInDescription.textContent = "Use a one-time code to verify your Scratch account.";
+    if (signInNote) signInNote.textContent = "Your code is checked against the public Scratch Cloud log. Never share it with anyone else.";
 
     if (globalSearchInput) {
         const currentQuery = new URLSearchParams(window.location.search).get("q");
@@ -281,23 +285,6 @@
         } catch (error) {}
         renderUser();
         setStatus("Signed out on this tab.");
-    });
-
-    window.addEventListener("message", function (event) {
-        if (event.origin !== window.location.origin || !event.data || event.data.type !== "scratch-explorer-auth") return;
-        const username = event.data.username;
-        if (typeof username !== "string" || !usernamePattern.test(username)) return;
-
-        if (!sessionEpoch) return;
-        currentUser = username;
-        try {
-            localStorage.setItem("scratchExplorerSessionEpoch", sessionEpoch);
-            localStorage.setItem("scratchExplorerUsername", currentUser);
-            sessionStorage.removeItem("scratchExplorerUsername");
-        } catch (error) {}
-
-        renderUser();
-        setStatus("Scratch identity verified successfully.");
     });
 
     document.addEventListener("click", function (event) {
