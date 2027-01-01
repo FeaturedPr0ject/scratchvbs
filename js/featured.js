@@ -54,7 +54,7 @@
             const isStudio = kind === "studio";
             const destination = isStudio
                 ? "/studio?id=" + encodeURIComponent(item.id)
-                : "./project.html?id=" + encodeURIComponent(item.id);
+                : "./project?id=" + encodeURIComponent(item.id);
             card.href = destination;
 
             const media = create("span", "featured-media");
