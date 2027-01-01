@@ -65,7 +65,7 @@ import dropdownCaret from './dropdown-caret.svg';
 import debugIcon from '../debug-modal/icons/icon--debug.svg';
 
 import scratchLogo from './scratch-logo.svg';
-import scratchvbsLogo from '../../../../../pages/scratchvbs.svg';
+import scratchvbsLogo from './scratchvbs.svg';
 import scratchLogoAndroid from './scratch-logo-android.svg';
 import ninetiesLogo from './nineties_logo.svg';
 import catLogo from './cat_logo.svg';
