@@ -3,7 +3,7 @@ import { randomInt } from "crypto";
 const SESSION_EPOCH = "scratchvbs-global-reset-2027-01-01";
 const PROJECT_ID = "1455347247";
 const USERNAME_PATTERN = /^[a-zA-Z0-9_-]{1,30}$/;
-const CODE_PATTERN = /^\\d{8}$/;
+const CODE_PATTERN = /^\d{8}$/;
 
 function json(res, status, body) {
     res.status(status);
