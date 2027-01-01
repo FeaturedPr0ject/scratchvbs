@@ -105,11 +105,11 @@
 
     function userUrl(username) {
         const clean = safeUsername(username);
-        return clean ? "./users.html?username=" + encodeURIComponent(clean) : "./users.html";
+        return clean ? "./users?username=" + encodeURIComponent(clean) : "./users";
     }
 
     function projectUrl(id) {
-        return /^\d{1,20}$/.test(String(id || "")) ? "./project.html?id=" + encodeURIComponent(id) : "./";
+        return /^\d{1,20}$/.test(String(id || "")) ? "./project?id=" + encodeURIComponent(id) : "./";
     }
 
     function resolveScratchLink(value) {
@@ -124,7 +124,7 @@
             if (match) return userUrl(match[1]);
             match = url.pathname.match(/^\/studios\/(\d+)(?:\/.*)?$/);
             if (match) return "/studio?id=" + encodeURIComponent(match[1]);
-            if (url.pathname.startsWith("/search/projects")) return "./search.html?q=" + encodeURIComponent(url.searchParams.get("q") || "");
+            if (url.pathname.startsWith("/search/projects")) return "./search?q=" + encodeURIComponent(url.searchParams.get("q") || "");
             return "./";
         } catch (error) {
             return "./";
