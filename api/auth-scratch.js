@@ -1,4 +1,4 @@
-const SITE_ORIGIN = "https://scratch-model-realtime.vercel.app";
+const SITE_ORIGIN = "https://scratchvbs.vercel.app/";
 const CALLBACK_URL = SITE_ORIGIN + "/api/auth-scratch";
 const USERNAME_PATTERN = /^[a-zA-Z0-9_-]{1,30}$/;
 
