@@ -133,7 +133,7 @@
 
         const row = node("article", "project-row");
         const imageLink = node("a", "project-thumb-link");
-        imageLink.href = "./project.html?id=" + encodeURIComponent(id);
+        imageLink.href = "./project?id=" + encodeURIComponent(id);
         imageLink.setAttribute("aria-label", "View " + String(project.title || "Scratch project"));
 
         const image = node("img", "project-thumb");
@@ -152,13 +152,13 @@
 
         const main = node("div", "project-row-main");
         const title = node("a", "project-row-title", String(project.title || "Untitled project"));
-        title.href = "./project.html?id=" + encodeURIComponent(id);
+        title.href = "./project?id=" + encodeURIComponent(id);
         title.title = String(project.title || "Untitled project");
 
         const modified = node("span", "project-modified", formatDate(project));
         const actions = node("div", "project-row-actions");
         const inside = node("a", "scratch-old-button", "See inside");
-        inside.href = "./editor.html?id=" + encodeURIComponent(id);
+        inside.href = "./editor?id=" + encodeURIComponent(id);
         actions.appendChild(inside);
         main.append(title, modified, actions);
 
@@ -181,7 +181,7 @@
         const titleText = String(studio.title || studio.name || ("Studio " + id));
         const row = node("article", "project-row");
         const imageLink = node("a", "project-thumb-link");
-        imageLink.href = "./studio.html?id=" + encodeURIComponent(id);
+        imageLink.href = "./studio?id=" + encodeURIComponent(id);
         imageLink.setAttribute("aria-label", "Open " + titleText);
 
         const image = node("img", "project-thumb");
@@ -197,11 +197,11 @@
 
         const main = node("div", "project-row-main");
         const title = node("a", "project-row-title", titleText);
-        title.href = "./studio.html?id=" + encodeURIComponent(id);
+        title.href = "./studio?id=" + encodeURIComponent(id);
         const modified = node("span", "project-modified", "Scratch studio");
         const actions = node("div", "project-row-actions");
         const open = node("a", "scratch-old-button", "Open Studio");
-        open.href = "./studio.html?id=" + encodeURIComponent(id);
+        open.href = "./studio?id=" + encodeURIComponent(id);
         actions.appendChild(open);
         main.append(title, modified, actions);
 
