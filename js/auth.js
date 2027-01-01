@@ -28,6 +28,9 @@
     const usernamePattern = /^[a-zA-Z0-9_-]{1,30}$/;
     let currentUser = "";
     let sessionEpoch = "";
+    let pendingCode = "";
+    let pendingSince = 0;
+    let progressLink = null;
 
     function clearLocalSession() {
         currentUser = "";
@@ -175,29 +178,103 @@
         }
     });
 
-    continueButton.addEventListener("click", function () {
-        setStatus("Opening secure Scratch identity verification…");
-        const width = 480;
-        const height = 680;
-        const left = Math.max(0, Math.round(window.screenX + (window.outerWidth - width) / 2));
-        const top = Math.max(0, Math.round(window.screenY + (window.outerHeight - height) / 2));
-        const popup = window.open(
-            "/api/auth-scratch",
-            "scratchExplorerAuth",
-            "popup=yes,width=" + width + ",height=" + height + ",left=" + left + ",top=" + top + ",resizable=yes,scrollbars=yes"
-        );
+    if (continueButton) {
+        continueButton.textContent = "Sign in";
+        progressLink = document.createElement("a");
+        progressLink.href = "https://scratch.mit.edu/projects/1455347247/";
+        progressLink.textContent = "Sign in Progess";
+        progressLink.target = "_blank";
+        progressLink.rel = "noopener noreferrer";
+        progressLink.hidden = true;
+        progressLink.style.display = "block";
+        progressLink.style.marginTop = "10px";
+        progressLink.style.fontSize = "13px";
+        progressLink.style.fontWeight = "600";
+        continueButton.insertAdjacentElement("afterend", progressLink);
 
-        if (!popup) {
-            setStatus("The sign-in window was blocked. Allow popups for this site and try again.");
-            return;
-        }
+        continueButton.addEventListener("click", async function () {
+            if (!pendingCode) {
+                continueButton.disabled = true;
+                setStatus("Generating your 8-digit sign-in code…");
+                try {
+                    const response = await fetch("/api/auth-scratch?action=start", {
+                        headers: { "Accept": "application/json" },
+                        cache: "no-store"
+                    });
+                    const data = await response.json();
+                    if (!response.ok || !/^\\d{8}$/.test(data.code) || !Number.isFinite(data.createdAt)) {
+                        throw new Error("CODE_GENERATION_FAILED");
+                    }
+                    pendingCode = data.code;
+                    pendingSince = data.createdAt;
+                    try {
+                        await navigator.clipboard.writeText(pendingCode);
+                        setStatus("Your 8-digit code was copied. Enter it in the Scratch project, then press Enter.");
+                    } catch (error) {
+                        setStatus("Your code is " + pendingCode + ". Copy it, enter it in the Scratch project, then press Enter.");
+                    }
+                    progressLink.hidden = false;
+                } catch (error) {
+                    setStatus("Could not create a sign-in code. Please try again.");
+                } finally {
+                    continueButton.disabled = false;
+                }
+                return;
+            }
 
-        popup.focus();
-        setStatus("Complete the identity check in the small sign-in window.");
-    });
+            continueButton.disabled = true;
+            setStatus("Checking Scratch Cloud…");
+            try {
+                const query = new URLSearchParams({
+                    action: "verify",
+                    code: pendingCode,
+                    since: String(pendingSince)
+                });
+                const response = await fetch("/api/auth-scratch?" + query.toString(), {
+                    headers: { "Accept": "application/json" },
+                    cache: "no-store"
+                });
+                const data = await response.json();
+                if (!response.ok || typeof data.username !== "string" || !usernamePattern.test(data.username)) {
+                    if (response.status === 404) {
+                        setStatus("Code not found yet. Enter the code in the Scratch project and press Enter, then try Sign in again.");
+                    } else {
+                        setStatus("Sign-in verification failed. Please generate a new code and try again.");
+                        pendingCode = "";
+                        pendingSince = 0;
+                        progressLink.hidden = true;
+                    }
+                    return;
+                }
+
+                if (!sessionEpoch) {
+                    const valid = await validateGlobalSession();
+                    if (!valid) throw new Error("SESSION_UNAVAILABLE");
+                }
+                currentUser = data.username;
+                try {
+                    localStorage.setItem("scratchExplorerSessionEpoch", sessionEpoch);
+                    localStorage.setItem("scratchExplorerUsername", currentUser);
+                    sessionStorage.removeItem("scratchExplorerUsername");
+                } catch (error) {}
+                pendingCode = "";
+                pendingSince = 0;
+                progressLink.hidden = true;
+                renderUser();
+                setStatus("Signed in as " + currentUser + ". Avatar synced.");
+            } catch (error) {
+                setStatus("Could not check Scratch Cloud right now. Please try again.");
+            } finally {
+                continueButton.disabled = false;
+            }
+        });
+    }
 
     signOutButton.addEventListener("click", function () {
         currentUser = "";
+        pendingCode = "";
+        pendingSince = 0;
+        if (progressLink) progressLink.hidden = true;
         try {
             localStorage.removeItem("scratchExplorerUsername");
             sessionStorage.removeItem("scratchExplorerUsername");
