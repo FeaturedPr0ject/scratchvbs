@@ -10,7 +10,6 @@
 [![HTML5](https://img.shields.io/badge/HTML5-Markup-E34F26?style=for-the-badge&logo=html5&logoColor=white)](https://developer.mozilla.org/en-US/docs/Web/HTML)
 [![CSS3](https://img.shields.io/badge/CSS3-Styles-663399?style=for-the-badge&logo=css3&logoColor=white)](https://developer.mozilla.org/en-US/docs/Web/CSS)
 [![JavaScript](https://img.shields.io/badge/JavaScript-ES6%2B-F7DF1E?style=for-the-badge&logo=javascript&logoColor=111111)](https://developer.mozilla.org/en-US/docs/Web/JavaScript)
-[![the hosting platform](https://img.shields.io/badge/Deploy-the hosting platform-000000?style=for-the-badge&logo=vercel&logoColor=white)](https://vercel.com/)
 
 [**Live Demo**](https://scratchvbs.vercel.app/) · [**Web Beta**](https://scratchvbs.coneui-a79.workers.dev/) · [**Search Projects**](https://scratchvbs.vercel.app/search.html) · [Report a Bug](https://github.com/FeaturedPr0ject/scratchvbs/issues) · [Request a Feature](https://github.com/FeaturedPr0ject/scratchvbs/issues)
 
@@ -188,7 +187,7 @@ The app uses a same-origin proxy for browser requests to avoid direct frontend C
 
 ## Run Locally
 
-The deployed site is available without installing anything. To run the project locally with its the hosting platform API functions:
+The deployed site is available without installing anything. To run the project locally with its API functions:
 
 1. Install [Node.js](https://nodejs.org/) and the [the hosting platform CLI](https://vercel.com/docs/cli).
 2. Clone the repository:
@@ -206,14 +205,14 @@ The deployed site is available without installing anything. To run the project l
 
 4. Open the local URL printed by the CLI.
 
-The API proxy routes need to run for profile and project requests to work. Opening `index.html` directly as a `file://` URL will not provide the the hosting platform API routes.
+The API proxy routes need to run for profile and project requests to work. Opening `index.html` directly as a `file://` URL will not provide the API routes.
 
 ## Troubleshooting
 
 - **Featured content does not load:** check the deployment's `/api/featured` response and confirm Scratch's upstream endpoint is available.
 - **User or project lookup fails:** check the relevant `/api/` request in the browser's Network panel and review its HTTP status.
 - **Rate limit errors:** wait and try again later. Avoid repeatedly sending the same request.
-- **Changes do not appear:** wait for the latest the hosting platform deployment to finish, then hard-refresh with `Ctrl + F5`.
+- **Changes do not appear:** wait for the latest deployment to finish, then hard-refresh with `Ctrl + F5`.
 - **Message count is unavailable:** Scratch controls that endpoint's response and availability; the site cannot guarantee a count for every user.
 
 ## Contributing
