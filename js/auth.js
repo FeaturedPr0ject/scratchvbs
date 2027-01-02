@@ -201,16 +201,14 @@
                 continueButton.disabled = true;
                 setStatus("Generating your 8-digit sign-in code…");
                 try {
-                    const response = await fetch("/api/auth-scratch?action=start", {
-                        headers: { "Accept": "application/json" },
-                        cache: "no-store"
-                    });
-                    const data = await response.json();
-                    if (!response.ok || !/^\d{8}$/.test(data.code) || !Number.isFinite(data.createdAt)) {
-                        throw new Error("CODE_GENERATION_FAILED");
+                    const random = new Uint32Array(1);
+                    if (window.crypto && typeof window.crypto.getRandomValues === "function") {
+                        window.crypto.getRandomValues(random);
+                    } else {
+                        random[0] = Math.floor(Math.random() * 0x100000000);
                     }
-                    pendingCode = data.code;
-                    pendingSince = data.createdAt;
+                    pendingCode = String(10000000 + (random[0] % 90000000));
+                    pendingSince = Date.now();
                     try {
                         await navigator.clipboard.writeText(pendingCode);
                         setStatus("Your 8-digit code was copied. Enter it in the Scratch project, then press Enter.");
