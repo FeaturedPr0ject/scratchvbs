@@ -142,9 +142,9 @@
             panelTitle.textContent = currentUser ? "Account" : "Sign in";
             panelTitle.hidden = Boolean(currentUser);
         }
-        if (accountProfileLink) accountProfileLink.href = currentUser ? "./users?username=" + encodeURIComponent(currentUser) : "./users";
+        if (accountProfileLink) accountProfileLink.href = currentUser ? "./search?view=users&username=" + encodeURIComponent(currentUser) : "./search?view=users";
         if (headerActivityLink) {
-            headerActivityLink.href = currentUser ? "./users?username=" + encodeURIComponent(currentUser) + "#activity-column" : "./users";
+            headerActivityLink.href = currentUser ? "./search?view=users&username=" + encodeURIComponent(currentUser) + "#activity-column" : "./search?view=users";
             headerActivityLink.title = currentUser ? "Your public activity" : "Explore user activity";
             headerActivityLink.setAttribute("aria-label", headerActivityLink.title);
         }
