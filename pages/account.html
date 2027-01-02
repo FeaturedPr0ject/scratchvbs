@@ -62,13 +62,12 @@ a{color:var(--user-accent-dark,#6941a5)}
 <header class="scratch-global-header">
 <nav class="scratch-global-nav" aria-label="Main navigation">
 <a class="scratch-global-logo" href="./" aria-label="ScratchVBS home"><img src="/pages/scratchvbs.svg" alt="ScratchVBS"></a>
-<a class="scratch-nav-link users" href="./users">Users</a>
 <a class="scratch-nav-link featured" href="./">Featured</a>
 <form class="scratch-topbar-search" action="./search" method="get" role="search">
 <button type="submit" aria-label="Search projects"></button>
 <input type="search" name="q" maxlength="200" placeholder="Search" aria-label="Search Scratch projects" autocomplete="off">
 </form>
-<a class="scratch-topbar-icon" id="scratch-header-activity" href="./users" title="Public activity" aria-label="Public activity"><img src="https://scratch.mit.edu/images/nav-notifications.png" alt=""></a>
+<a class="scratch-topbar-icon" id="scratch-header-activity" href="./search?view=users" title="Public activity" aria-label="Public activity"><img src="https://scratch.mit.edu/images/nav-notifications.png" alt=""></a>
 <a class="scratch-topbar-icon" id="scratch-header-projects" href="./projects" title="Shared projects" aria-label="Shared projects"><img src="https://scratch.mit.edu/images/mystuff.png" alt=""></a>
 <div class="sign-in-wrap scratch-account-wrap">
 <button class="sign-in-link scratch-account-toggle" id="sign-in-toggle" type="button" aria-expanded="false" aria-controls="sign-in-panel">
@@ -85,7 +84,7 @@ a{color:var(--user-accent-dark,#6941a5)}
 </div>
 <div id="sign-in-authenticated" hidden>
 <nav class="account-menu-links" aria-label="Account pages">
-<a id="account-profile-link" href="./users">Profile</a>
+<a id="account-profile-link" href="./search?view=users">Profile</a>
 <a href="./account?tab=settings">Account settings</a>
 <button class="account-menu-signout" id="sign-in-out" type="button">Sign out</button>
 </nav>

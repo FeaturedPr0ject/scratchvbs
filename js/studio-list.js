@@ -154,9 +154,9 @@
         const label = type === "following" ? "Studios I'm Following" : "Studios I Curate";
         document.title = label + " | " + username + " | Scratch Explorer";
         usernameLink.textContent = username;
-        usernameLink.href = "./users?username=" + encodeURIComponent(username);
+        usernameLink.href = "./search?view=users&username=" + encodeURIComponent(username);
         heading.textContent = label;
-        back.href = "./users?username=" + encodeURIComponent(username);
+        back.href = "./search?view=users&username=" + encodeURIComponent(username);
         avatar.src = "https://cdn2.scratch.mit.edu/get_image/user/default_90x90.png";
         avatar.alt = username + " avatar";
         avatar.onerror = function () {

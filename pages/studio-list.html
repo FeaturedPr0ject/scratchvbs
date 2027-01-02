@@ -51,13 +51,12 @@ button{font:inherit}
 <header class="scratch-global-header">
 <nav class="scratch-global-nav" aria-label="Main navigation">
 <a class="scratch-global-logo" href="./" aria-label="ScratchVBS home"><img src="/pages/scratchvbs.svg" alt="ScratchVBS"></a>
-<a class="scratch-nav-link users" href="./users" aria-current="page">Users</a>
 <a class="scratch-nav-link featured" href="./">Featured</a>
 <form class="scratch-topbar-search" action="./search" method="get" role="search">
 <button type="submit" aria-label="Search projects"></button>
 <input type="search" name="q" maxlength="200" placeholder="Search" aria-label="Search Scratch projects" autocomplete="off">
 </form>
-<a class="scratch-topbar-icon" href="./users" title="Public activity" aria-label="Public activity"><img src="https://scratch.mit.edu/images/nav-notifications.png" alt=""></a>
+<a class="scratch-topbar-icon" href="./search?view=users" title="Public activity" aria-label="Public activity"><img src="https://scratch.mit.edu/images/nav-notifications.png" alt=""></a>
 <a class="scratch-topbar-icon" href="./projects" title="Shared projects" aria-label="Shared projects"><img src="https://scratch.mit.edu/images/mystuff.png" alt=""></a>
 <div class="sign-in-wrap scratch-account-wrap">
 <button class="sign-in-link scratch-account-toggle" id="sign-in-toggle" type="button" aria-expanded="false" aria-controls="sign-in-panel">
@@ -68,7 +67,7 @@ button{font:inherit}
 <section class="sign-in-panel" id="sign-in-panel" aria-label="Account" hidden>
 <h2>Sign in</h2>
 <div id="sign-in-anonymous"><p>Verify your Scratch identity to sign in to Scratch Explorer.</p><p class="sign-in-note">Verification is handled by Scratch Auth, a community service. Never enter your Scratch password on this website.</p><button class="sign-in-action" id="sign-in-continue" type="button">Continue with Scratch Auth</button></div>
-<div id="sign-in-authenticated" hidden><nav class="account-menu-links" aria-label="Account pages"><a id="account-profile-link" href="./users">Profile</a><a href="./account?tab=settings">Account settings</a><button class="account-menu-signout" id="sign-in-out" type="button">Sign out</button></nav></div>
+<div id="sign-in-authenticated" hidden><nav class="account-menu-links" aria-label="Account pages"><a id="account-profile-link" href="./search?view=users">Profile</a><a href="./account?tab=settings">Account settings</a><button class="account-menu-signout" id="sign-in-out" type="button">Sign out</button></nav></div>
 <p class="sign-in-status" id="sign-in-status" role="status" aria-live="polite"></p>
 </section>
 </div>
@@ -77,10 +76,10 @@ button{font:inherit}
 <main class="studio-list-shell">
 <div class="studio-list-header">
 <img id="studio-list-avatar" class="studio-list-avatar" alt="" src="https://scratch.mit.edu/images/avatars/default.png">
-<h1 class="studio-list-heading"><a class="studio-list-user" id="studio-list-user" href="./users">Scratcher</a><span class="studio-list-heading-separator">»</span><span id="studio-list-heading">Studios</span> <span class="studio-list-count" id="studio-list-count"></span></h1>
+<h1 class="studio-list-heading"><a class="studio-list-user" id="studio-list-user" href="./search?view=users">Scratcher</a><span class="studio-list-heading-separator">»</span><span id="studio-list-heading">Studios</span> <span class="studio-list-count" id="studio-list-count"></span></h1>
 </div>
 <div class="studio-list-content">
-<a class="studio-list-back" id="studio-list-back" href="./users">‹ Back to profile</a>
+<a class="studio-list-back" id="studio-list-back" href="./search?view=users">‹ Back to profile</a>
 <p class="studio-list-status" id="studio-list-status" role="status" aria-live="polite">Loading studios…</p>
 <div class="studio-list-grid" id="studio-list-grid"></div>
 <div class="studio-list-more-wrap"><button class="studio-list-more" id="studio-list-more" type="button" hidden>Load more studios</button></div>

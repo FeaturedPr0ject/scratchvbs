@@ -105,7 +105,7 @@
 
     function userUrl(username) {
         const clean = safeUsername(username);
-        return clean ? "./users?username=" + encodeURIComponent(clean) : "./users";
+        return clean ? "./search?view=users&username=" + encodeURIComponent(clean) : "./search?view=users";
     }
 
     function projectUrl(id) {

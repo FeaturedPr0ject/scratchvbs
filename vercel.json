@@ -35,6 +35,18 @@
       "destination": "/pages/search"
     },
     {
+      "source": "/users/:username/:section",
+      "destination": "/search?view=users&username=:username"
+    },
+    {
+      "source": "/users/:username",
+      "destination": "/search?view=users&username=:username"
+    },
+    {
+      "source": "/users",
+      "destination": "/search?view=users"
+    },
+    {
       "source": "/studio-list",
       "destination": "/pages/studio-list"
     },

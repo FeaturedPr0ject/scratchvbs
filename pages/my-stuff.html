@@ -102,13 +102,12 @@ main.my-stuff-layout{display:grid;grid-template-columns:268px minmax(0,784px);al
 <header class="scratch-global-header">
 <nav class="scratch-global-nav" aria-label="Main navigation">
 <a class="scratch-global-logo" href="./" aria-label="ScratchVBS home"><img src="/pages/scratchvbs.svg" alt="ScratchVBS"></a>
-<a class="scratch-nav-link users" href="./users">Users</a>
 <a class="scratch-nav-link featured" href="./" >Featured</a>
 <form class="scratch-topbar-search" action="./search" method="get" role="search">
 <button type="submit" aria-label="Search projects"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg></button>
 <input type="search" name="q" maxlength="200" placeholder="Search" aria-label="Search Scratch projects" autocomplete="off">
 </form>
-<a class="scratch-topbar-icon" id="scratch-header-activity" href="./users" title="Public activity" aria-label="Public activity"><svg viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"></rect><path d="M4 6l8 7 8-7"></path></svg></a>
+<a class="scratch-topbar-icon" id="scratch-header-activity" href="./search?view=users" title="Public activity" aria-label="Public activity"><svg viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"></rect><path d="M4 6l8 7 8-7"></path></svg></a>
 <a class="scratch-topbar-icon" id="scratch-header-projects" href="./projects" title="Shared projects" aria-label="Shared projects"><svg viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><path d="M3.5 9h17"></path></svg></a>
 <div class="sign-in-wrap scratch-account-wrap">
 <button class="sign-in-link scratch-account-toggle" id="sign-in-toggle" type="button" aria-expanded="false" aria-controls="sign-in-panel">
@@ -125,7 +124,7 @@ main.my-stuff-layout{display:grid;grid-template-columns:268px minmax(0,784px);al
 </div>
 <div id="sign-in-authenticated" hidden>
 <nav class="account-menu-links" aria-label="Account pages">
-<a id="account-profile-link" href="./users">Profile</a>
+<a id="account-profile-link" href="./search?view=users">Profile</a>
 <a href="./account?tab=settings">Account settings</a>
 <button class="account-menu-signout" id="sign-in-out" type="button">Sign out</button>
 </nav>

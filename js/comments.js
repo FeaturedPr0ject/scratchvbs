@@ -88,8 +88,8 @@
             if (match) return "./project?id=" + encodeURIComponent(match[1]) + "#project-comments";
             match = url.pathname.match(/^\/users\/([a-zA-Z0-9_-]{1,30})(?:\/(projects|studios|favorites|comments))?\/?$/);
             if (match && match[2] === "projects") return "./projects?user=" + encodeURIComponent(match[1]);
-            if (match) return "./users?username=" + encodeURIComponent(match[1]);
-            if (match) return "./users?username=" + encodeURIComponent(match[1]);
+            if (match) return "./search?view=users&username=" + encodeURIComponent(match[1]);
+            if (match) return "./search?view=users&username=" + encodeURIComponent(match[1]);
             match = url.pathname.match(/^\/studios\/(\d+)(?:\/.*)?$/);
             if (match) return "./studio?id=" + encodeURIComponent(match[1]);
             if (url.pathname.startsWith("/search/projects")) return "./search?q=" + encodeURIComponent(url.searchParams.get("q") || "");
@@ -114,7 +114,7 @@
             if (token.charAt(0) === "@") {
                 const username = token.slice(1);
                 const link = makeNode("a", "", token);
-                link.href = "./users?username=" + encodeURIComponent(username);
+                link.href = "./search?view=users&username=" + encodeURIComponent(username);
                 target.appendChild(link);
                 cursor = match.index + token.length;
             } else {
@@ -162,7 +162,7 @@
         article.dataset.commentId = commentId;
 
         const avatarLink = makeNode("a", "comment-avatar-link");
-        avatarLink.href = "./users?username=" + encodeURIComponent(authorInfo.username);
+        avatarLink.href = "./search?view=users&username=" + encodeURIComponent(authorInfo.username);
         avatarLink.setAttribute("aria-label", authorInfo.username + " Scratch profile");
 
         const avatar = makeNode("img", "comment-avatar");
@@ -180,7 +180,7 @@
 
         const main = makeNode("div", "comment-main");
         const author = makeNode("a", "comment-author", authorInfo.username);
-        author.href = "./users?username=" + encodeURIComponent(authorInfo.username);
+        author.href = "./search?view=users&username=" + encodeURIComponent(authorInfo.username);
         main.appendChild(author);
 
         const bubble = makeNode("div", "comment-bubble");

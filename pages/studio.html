@@ -113,13 +113,12 @@ a:hover{text-decoration:underline}
 <header class="scratch-global-header">
 <nav class="scratch-global-nav" aria-label="Main navigation">
 <a class="scratch-global-logo" href="./" aria-label="ScratchVBS home"><img src="/pages/scratchvbs.svg" alt="ScratchVBS"></a>
-<a class="scratch-nav-link users" href="./users">Users</a>
 <a class="scratch-nav-link featured" href="./">Featured</a>
 <form class="scratch-topbar-search" action="./search" method="get" role="search">
 <button type="submit" aria-label="Search projects"></button>
 <input type="search" name="q" maxlength="200" placeholder="Search" aria-label="Search Scratch projects" autocomplete="off">
 </form>
-<a class="scratch-topbar-icon" id="scratch-header-activity" href="./users" title="Public activity" aria-label="Public activity"><img src="https://scratch.mit.edu/images/nav-notifications.png" alt=""></a>
+<a class="scratch-topbar-icon" id="scratch-header-activity" href="./search?view=users" title="Public activity" aria-label="Public activity"><img src="https://scratch.mit.edu/images/nav-notifications.png" alt=""></a>
 <a class="scratch-topbar-icon" id="scratch-header-projects" href="./projects" title="Shared projects" aria-label="Shared projects"><img src="https://scratch.mit.edu/images/mystuff.png" alt=""></a>
 <div class="sign-in-wrap scratch-account-wrap">
 <button class="sign-in-link scratch-account-toggle" id="sign-in-toggle" type="button" aria-expanded="false" aria-controls="sign-in-panel">
@@ -136,7 +135,7 @@ a:hover{text-decoration:underline}
 </div>
 <div id="sign-in-authenticated" hidden>
 <nav class="account-menu-links" aria-label="Account pages">
-<a id="account-profile-link" href="./users">Profile</a>
+<a id="account-profile-link" href="./search?view=users">Profile</a>
 <a href="./account?tab=settings">Account settings</a>
 <button class="account-menu-signout" id="sign-in-out" type="button">Sign out</button>
 </nav>
@@ -157,7 +156,7 @@ a:hover{text-decoration:underline}
 <img class="studio-cover" id="studio-image" src="https://uploads.scratch.mit.edu/galleries/thumbnails/28715018.png" alt="Studio thumbnail" loading="lazy">
 <div class="studio-owner" id="studio-owner" hidden>
 <img class="studio-owner-avatar" id="studio-owner-avatar" alt="" loading="lazy">
-<div class="studio-owner-copy"><span class="studio-owner-caption">Studio owner</span><a class="studio-owner-name" id="studio-owner-name" href="./users">Loading owner…</a></div>
+<div class="studio-owner-copy"><span class="studio-owner-caption">Studio owner</span><a class="studio-owner-name" id="studio-owner-name" href="./search?view=users">Loading owner…</a></div>
 </div>
 
 <div class="studio-description" id="studio-description" tabindex="0" aria-label="Studio description">Loading studio description…</div>
