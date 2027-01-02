@@ -31,7 +31,7 @@
     }
 
     function safeProfileUrl(username) {
-        return "./users?username=" + encodeURIComponent(username);
+        return "./search?view=users&username=" + encodeURIComponent(username);
     }
 
     function normalizeUrl(value) {

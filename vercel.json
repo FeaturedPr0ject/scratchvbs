@@ -3,6 +3,10 @@
   "trailingSlash": false,
   "rewrites": [
     {
+      "source": "/users",
+      "destination": "/pages/search?view=users"
+    },
+    {
       "source": "/account",
       "destination": "/pages/account"
     },
@@ -41,10 +45,6 @@
     {
       "source": "/studio",
       "destination": "/pages/studio"
-    },
-    {
-      "source": "/users",
-      "destination": "/pages/users"
     },
     {
       "source": "/api/search/projects",

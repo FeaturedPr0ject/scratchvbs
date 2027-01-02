@@ -62,8 +62,8 @@
             if (match) return "./project?id=" + encodeURIComponent(match[1]) + "#project-comments";
             match = url.pathname.match(/^\/users\/([a-zA-Z0-9_-]{1,30})(?:\/(projects|studios|favorites|comments))?\/?$/);
             if (match && match[2] === "projects") return "./projects?user=" + encodeURIComponent(match[1]);
-            if (match) return "./users?username=" + encodeURIComponent(match[1]);
-            if (match) return "./users?username=" + encodeURIComponent(match[1]);
+            if (match) return "./search?view=users&username=" + encodeURIComponent(match[1]);
+            if (match) return "./search?view=users&username=" + encodeURIComponent(match[1]);
             match = url.pathname.match(/^\/studios\/(\d+)(?:\/.*)?$/);
             if (match) return "/studio?id=" + encodeURIComponent(match[1]);
             if (url.pathname.startsWith("/search/projects")) return "./search?q=" + encodeURIComponent(url.searchParams.get("q") || "");
