@@ -49,12 +49,48 @@ body{background:#fff}
 
     if (projectIdIsValid) editorUrl.hash = projectId;
 
-    try {
-        var savedUser = localStorage.getItem("scratchExplorerUsername") || "";
-        if (/^[a-zA-Z0-9_-]{1,30}$/.test(savedUser)) username = savedUser;
-    } catch (error) {}
-
+    username = readScratchVbsUser();
     if (username) editorUrl.searchParams.set("username", username);
+
+    window.addEventListener("storage", function (event) {
+        if (event.key === "scratchExplorerUsername" || event.key === null) {
+            syncEditorSession(false);
+        }
+    });
+
+    function readScratchVbsUser() {
+        try {
+            var savedUser = localStorage.getItem("scratchExplorerUsername") || "";
+            return /^[a-zA-Z0-9_-]{1,30}$/.test(savedUser) ? savedUser : "";
+        } catch (error) {
+            return "";
+        }
+    }
+
+    async function syncEditorSession(force) {
+        var nextUsername = readScratchVbsUser();
+        if (!force && nextUsername === username) return;
+        username = nextUsername;
+        editorUrl.searchParams.delete("username");
+        editorUrl.searchParams.delete("avatarUrl");
+        if (username) {
+            editorUrl.searchParams.set("username", username);
+            if (window.ScratchAPI && typeof window.ScratchAPI.getUser === "function") {
+                try {
+                    var profile = await window.ScratchAPI.getUser(username);
+                    var images = profile && profile.profile && profile.profile.images;
+                    var avatar = images && (images["90x90"] || images["60x60"] || images["55x55"] || images["32x32"]);
+                    if (typeof avatar === "string") {
+                        var parsed = new URL(avatar);
+                        if (parsed.protocol === "https:" && parsed.hostname === "uploads.scratch.mit.edu") {
+                            editorUrl.searchParams.set("avatarUrl", parsed.href);
+                        }
+                    }
+                } catch (error) {}
+            }
+        }
+        if (frame.src) frame.src = editorUrl.href;
+    }
 
     async function getProjectTitle() {
         if (!projectIdIsValid || !window.ScratchAPI || typeof window.ScratchAPI.getProject !== "function") return;
@@ -66,19 +102,6 @@ body{background:#fff}
         } catch (error) {}
     }
 
-    async function getUserAvatar() {
-        if (!username || !window.ScratchAPI || typeof window.ScratchAPI.getUser !== "function") return;
-        try {
-            var profile = await window.ScratchAPI.getUser(username);
-            var images = profile && profile.profile && profile.profile.images;
-            var candidate = images && (images["90x90"] || images["60x60"] || images["55x55"] || images["32x32"]);
-            if (typeof candidate !== "string") return;
-            var parsedAvatar = new URL(candidate);
-            if (parsedAvatar.protocol === "https:" && parsedAvatar.hostname === "uploads.scratch.mit.edu") {
-                editorUrl.searchParams.set("avatarUrl", parsedAvatar.href);
-            }
-        } catch (error) {}
-    }
 
     frame.addEventListener("load", function () {
         loading.hidden = true;
@@ -103,7 +126,7 @@ body{background:#fff}
     });
 
     async function startEditor() {
-        await Promise.all([getProjectTitle(), getUserAvatar()]);
+        await getProjectTitle();
         if (projectTitle) {
             editorUrl.searchParams.set("title", projectTitle);
             document.title = projectTitle + " | Scratch Editor";
