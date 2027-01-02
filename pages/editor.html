@@ -89,7 +89,7 @@ body{background:#fff}
                 } catch (error) {}
             }
         }
-        if (frame.src) frame.src = editorUrl.href;
+        if (frame.dataset.editorStarted === "true") frame.src = editorUrl.href;
     }
 
     async function getProjectTitle() {
@@ -126,13 +126,14 @@ body{background:#fff}
     });
 
     async function startEditor() {
-        await getProjectTitle();
+        await Promise.all([getProjectTitle(), syncEditorSession(true)]);
         if (projectTitle) {
             editorUrl.searchParams.set("title", projectTitle);
             document.title = projectTitle + " | Scratch Editor";
         } else {
             document.title = projectIdIsValid ? "Scratch Editor · #" + projectId : "Scratch Editor";
         }
+        frame.dataset.editorStarted = "true";
         frame.src = editorUrl.href;
     }
 
