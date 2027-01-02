@@ -114,7 +114,7 @@
     }
 
     function profileUrl(username) {
-        return "./users?username=" + encode(username);
+        return "./search?view=users&username=" + encode(username);
     }
 
     function projectUrl(projectId) {

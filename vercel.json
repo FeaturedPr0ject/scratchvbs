@@ -3,10 +3,6 @@
   "trailingSlash": false,
   "rewrites": [
     {
-      "source": "/users",
-      "destination": "/pages/search?view=users"
-    },
-    {
       "source": "/account",
       "destination": "/pages/account"
     },
